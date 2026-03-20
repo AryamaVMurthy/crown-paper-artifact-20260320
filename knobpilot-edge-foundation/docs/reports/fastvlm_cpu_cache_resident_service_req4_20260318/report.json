@@ -1,0 +1,297 @@
+{
+  "modes": [
+    {
+      "max_output_tokens": 16,
+      "max_visual_tokens": 96,
+      "mean_request_latency_ms": 7088.02940849273,
+      "measured_total_latency_ms": 28352.11763397092,
+      "mode": "nocache",
+      "preload": null,
+      "preload_latency_ms": 0.0,
+      "request_count": 4,
+      "runs": [
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": ":nocache",
+            "cache_load_detected": false,
+            "cache_messages": [
+              "INVALID_ARGUMENT: Cache is explicitly disabled."
+            ],
+            "cache_paths": []
+          },
+          "latency_ms": 7091.024598979857,
+          "log_path": "docs/reports/fastvlm_cpu_cache_resident_service_req4_20260318/logs/nocache/request_01.log",
+          "mode": "nocache",
+          "response_text": "A man with a beard and dark hair, wearing a black jacket, is sitting",
+          "run_index": 1,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": ":nocache",
+            "cache_load_detected": false,
+            "cache_messages": [
+              "INVALID_ARGUMENT: Cache is explicitly disabled."
+            ],
+            "cache_paths": []
+          },
+          "latency_ms": 6985.77925900463,
+          "log_path": "docs/reports/fastvlm_cpu_cache_resident_service_req4_20260318/logs/nocache/request_02.log",
+          "mode": "nocache",
+          "response_text": "A man with a beard and dark hair, wearing a black jacket, is sitting",
+          "run_index": 2,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": ":nocache",
+            "cache_load_detected": false,
+            "cache_messages": [
+              "INVALID_ARGUMENT: Cache is explicitly disabled."
+            ],
+            "cache_paths": []
+          },
+          "latency_ms": 7096.368166967295,
+          "log_path": "docs/reports/fastvlm_cpu_cache_resident_service_req4_20260318/logs/nocache/request_03.log",
+          "mode": "nocache",
+          "response_text": "A man with a beard and dark hair, wearing a black jacket, is sitting",
+          "run_index": 3,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": ":nocache",
+            "cache_load_detected": false,
+            "cache_messages": [
+              "INVALID_ARGUMENT: Cache is explicitly disabled."
+            ],
+            "cache_paths": []
+          },
+          "latency_ms": 7178.945609019138,
+          "log_path": "docs/reports/fastvlm_cpu_cache_resident_service_req4_20260318/logs/nocache/request_04.log",
+          "mode": "nocache",
+          "response_text": "A man with a beard and dark hair, wearing a black jacket, is sitting",
+          "run_index": 4,
+          "status": "pass"
+        }
+      ],
+      "status": "pass",
+      "total_with_preload_latency_ms": 28352.11763397092
+    },
+    {
+      "max_output_tokens": 16,
+      "max_visual_tokens": 96,
+      "mean_request_latency_ms": 5549.1208697494585,
+      "measured_total_latency_ms": 22196.483478997834,
+      "mode": "cold_then_warm",
+      "preload": null,
+      "preload_latency_ms": 0.0,
+      "request_count": 4,
+      "runs": [
+        {
+          "cache": {
+            "cache_build_detected": true,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/fastvlm_cpu_service",
+            "cache_load_detected": false,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/fastvlm_cpu_service/FastVLM-0.5B.litertlm.vision_adapter.xnnpack_cache",
+              "/data/local/tmp/litert_matrix_20260314/cache/fastvlm_cpu_service/FastVLM-0.5B.litertlm.vision_encoder.xnnpack_cache",
+              "/data/local/tmp/litert_matrix_20260314/cache/fastvlm_cpu_service/FastVLM-0.5B.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 6078.572581987828,
+          "log_path": "docs/reports/fastvlm_cpu_cache_resident_service_req4_20260318/logs/cold_then_warm/request_01.log",
+          "mode": "cold_then_warm",
+          "response_text": "A man with a beard and dark hair, wearing a black jacket, is sitting",
+          "run_index": 1,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/fastvlm_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/fastvlm_cpu_service/FastVLM-0.5B.litertlm.vision_adapter.xnnpack_cache",
+              "/data/local/tmp/litert_matrix_20260314/cache/fastvlm_cpu_service/FastVLM-0.5B.litertlm.vision_encoder.xnnpack_cache",
+              "/data/local/tmp/litert_matrix_20260314/cache/fastvlm_cpu_service/FastVLM-0.5B.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 5342.0783809851855,
+          "log_path": "docs/reports/fastvlm_cpu_cache_resident_service_req4_20260318/logs/cold_then_warm/request_02.log",
+          "mode": "cold_then_warm",
+          "response_text": "A man with a beard and dark hair, wearing a black jacket, is sitting",
+          "run_index": 2,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/fastvlm_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/fastvlm_cpu_service/FastVLM-0.5B.litertlm.vision_adapter.xnnpack_cache",
+              "/data/local/tmp/litert_matrix_20260314/cache/fastvlm_cpu_service/FastVLM-0.5B.litertlm.vision_encoder.xnnpack_cache",
+              "/data/local/tmp/litert_matrix_20260314/cache/fastvlm_cpu_service/FastVLM-0.5B.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 5397.275299998,
+          "log_path": "docs/reports/fastvlm_cpu_cache_resident_service_req4_20260318/logs/cold_then_warm/request_03.log",
+          "mode": "cold_then_warm",
+          "response_text": "A man with a beard and dark hair, wearing a black jacket, is sitting",
+          "run_index": 3,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/fastvlm_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/fastvlm_cpu_service/FastVLM-0.5B.litertlm.vision_adapter.xnnpack_cache",
+              "/data/local/tmp/litert_matrix_20260314/cache/fastvlm_cpu_service/FastVLM-0.5B.litertlm.vision_encoder.xnnpack_cache",
+              "/data/local/tmp/litert_matrix_20260314/cache/fastvlm_cpu_service/FastVLM-0.5B.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 5378.55721602682,
+          "log_path": "docs/reports/fastvlm_cpu_cache_resident_service_req4_20260318/logs/cold_then_warm/request_04.log",
+          "mode": "cold_then_warm",
+          "response_text": "A man with a beard and dark hair, wearing a black jacket, is sitting",
+          "run_index": 4,
+          "status": "pass"
+        }
+      ],
+      "status": "pass",
+      "total_with_preload_latency_ms": 22196.483478997834
+    },
+    {
+      "max_output_tokens": 16,
+      "max_visual_tokens": 96,
+      "mean_request_latency_ms": 5539.526875742013,
+      "measured_total_latency_ms": 22158.10750296805,
+      "mode": "preloaded_warm",
+      "preload": {
+        "cache": {
+          "cache_build_detected": true,
+          "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/fastvlm_cpu_service",
+          "cache_load_detected": false,
+          "cache_messages": [],
+          "cache_paths": [
+            "/data/local/tmp/litert_matrix_20260314/cache/fastvlm_cpu_service/FastVLM-0.5B.litertlm.vision_adapter.xnnpack_cache",
+            "/data/local/tmp/litert_matrix_20260314/cache/fastvlm_cpu_service/FastVLM-0.5B.litertlm.vision_encoder.xnnpack_cache",
+            "/data/local/tmp/litert_matrix_20260314/cache/fastvlm_cpu_service/FastVLM-0.5B.litertlm.xnnpack_cache"
+          ]
+        },
+        "latency_ms": 6096.949387982022,
+        "log_path": "docs/reports/fastvlm_cpu_cache_resident_service_req4_20260318/logs/preloaded_warm/preload.log",
+        "mode": "preloaded_warm",
+        "response_text": "A man with a beard and dark hair, wearing a black jacket, is sitting",
+        "run_index": 0,
+        "status": "pass"
+      },
+      "preload_latency_ms": 6096.949387982022,
+      "request_count": 4,
+      "runs": [
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/fastvlm_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/fastvlm_cpu_service/FastVLM-0.5B.litertlm.vision_adapter.xnnpack_cache",
+              "/data/local/tmp/litert_matrix_20260314/cache/fastvlm_cpu_service/FastVLM-0.5B.litertlm.vision_encoder.xnnpack_cache",
+              "/data/local/tmp/litert_matrix_20260314/cache/fastvlm_cpu_service/FastVLM-0.5B.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 5452.424719987903,
+          "log_path": "docs/reports/fastvlm_cpu_cache_resident_service_req4_20260318/logs/preloaded_warm/request_01.log",
+          "mode": "preloaded_warm",
+          "response_text": "A man with a beard and dark hair, wearing a black jacket, is sitting",
+          "run_index": 1,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/fastvlm_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/fastvlm_cpu_service/FastVLM-0.5B.litertlm.vision_adapter.xnnpack_cache",
+              "/data/local/tmp/litert_matrix_20260314/cache/fastvlm_cpu_service/FastVLM-0.5B.litertlm.vision_encoder.xnnpack_cache",
+              "/data/local/tmp/litert_matrix_20260314/cache/fastvlm_cpu_service/FastVLM-0.5B.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 5582.447835011408,
+          "log_path": "docs/reports/fastvlm_cpu_cache_resident_service_req4_20260318/logs/preloaded_warm/request_02.log",
+          "mode": "preloaded_warm",
+          "response_text": "A man with a beard and dark hair, wearing a black jacket, is sitting",
+          "run_index": 2,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/fastvlm_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/fastvlm_cpu_service/FastVLM-0.5B.litertlm.vision_adapter.xnnpack_cache",
+              "/data/local/tmp/litert_matrix_20260314/cache/fastvlm_cpu_service/FastVLM-0.5B.litertlm.vision_encoder.xnnpack_cache",
+              "/data/local/tmp/litert_matrix_20260314/cache/fastvlm_cpu_service/FastVLM-0.5B.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 5525.77572100563,
+          "log_path": "docs/reports/fastvlm_cpu_cache_resident_service_req4_20260318/logs/preloaded_warm/request_03.log",
+          "mode": "preloaded_warm",
+          "response_text": "A man with a beard and dark hair, wearing a black jacket, is sitting",
+          "run_index": 3,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/fastvlm_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/fastvlm_cpu_service/FastVLM-0.5B.litertlm.vision_adapter.xnnpack_cache",
+              "/data/local/tmp/litert_matrix_20260314/cache/fastvlm_cpu_service/FastVLM-0.5B.litertlm.vision_encoder.xnnpack_cache",
+              "/data/local/tmp/litert_matrix_20260314/cache/fastvlm_cpu_service/FastVLM-0.5B.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 5597.45922696311,
+          "log_path": "docs/reports/fastvlm_cpu_cache_resident_service_req4_20260318/logs/preloaded_warm/request_04.log",
+          "mode": "preloaded_warm",
+          "response_text": "A man with a beard and dark hair, wearing a black jacket, is sitting",
+          "run_index": 4,
+          "status": "pass"
+        }
+      ],
+      "status": "pass",
+      "total_with_preload_latency_ms": 28255.056890950073
+    }
+  ],
+  "summary": {
+    "cold_then_warm_speedup_vs_nocache": 1.2773247465436364,
+    "cold_then_warm_total_latency_ms": 22196.483478997834,
+    "max_output_tokens": 16,
+    "max_visual_tokens": 96,
+    "nocache_total_latency_ms": 28352.11763397092,
+    "preloaded_warm_measured_total_latency_ms": 22158.10750296805,
+    "preloaded_warm_speedup_vs_nocache_including_preload": 1.003435163602588,
+    "preloaded_warm_speedup_vs_nocache_measured_only": 1.2795369654278097,
+    "preloaded_warm_total_with_preload_latency_ms": 28255.056890950073,
+    "request_count": 4,
+    "status": "pass"
+  }
+}

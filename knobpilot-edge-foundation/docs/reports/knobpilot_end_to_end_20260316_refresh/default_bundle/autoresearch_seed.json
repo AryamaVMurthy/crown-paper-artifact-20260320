@@ -1,0 +1,39 @@
+{
+  "architecture_summary": "KnobPilot-Edge control-plane seed bundle generated from repo defaults.",
+  "backend_matrix": {
+    "embeddinggemma": [
+      "cpu",
+      "gpu"
+    ],
+    "fastvlm": [
+      "cpu",
+      "npu"
+    ],
+    "gemma1b": [
+      "cpu",
+      "npu_hybrid"
+    ],
+    "gemma270": [
+      "cpu",
+      "npu_hybrid"
+    ],
+    "whisper": [
+      "cpu",
+      "npu_hybrid"
+    ]
+  },
+  "current_claim": "We build a support-aware heterogeneous runtime for multimodal agent pipelines on LiteRT/QNN, using a calibrated simulator to jointly optimize stage placement and inference knobs under latency, memory, and energy constraints.",
+  "experiment_results": {
+    "best_scheduler_gain": null
+  },
+  "min_autoresearch_loops": 25,
+  "open_problems": [
+    "gpu_qualification",
+    "simulator_calibration",
+    "support_aware_scheduler_evaluation"
+  ],
+  "simulator_error_report": {
+    "latency_mape": null,
+    "memory_mape": null
+  }
+}

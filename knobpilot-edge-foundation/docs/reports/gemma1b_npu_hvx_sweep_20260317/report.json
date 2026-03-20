@@ -1,0 +1,129 @@
+{
+  "rows": [
+    {
+      "latency_ms": 74.178,
+      "log_path": "docs/reports/gemma1b_npu_hvx_sweep_20260317/logs/gemma1b_npu_hvx_0.log",
+      "metadata": {
+        "benchmark": null,
+        "cache": {
+          "cache_build_detected": false,
+          "cache_dir": "",
+          "cache_load_detected": true,
+          "cache_messages": [],
+          "cache_paths": [
+            "/data/local/tmp/graphpilot_edge/Gemma3-1B-IT_q4_ekv1280_sm8750.litertlm.tf_lite_aux.xnnpack_cache",
+            "/data/local/tmp/graphpilot_edge/Gemma3-1B-IT_q4_ekv1280_sm8750.litertlm.tf_lite_embedder.xnnpack_cache"
+          ]
+        },
+        "decode_us": 46254.0,
+        "env_exports": {
+          "LITERT_LM_QNN_NUM_HVX_THREADS": "0"
+        },
+        "error_messages": [],
+        "prefill_us": 27924.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 74.178
+      },
+      "num_hvx_threads": 0,
+      "response_text": "OK",
+      "status": "pass"
+    },
+    {
+      "latency_ms": 76.193,
+      "log_path": "docs/reports/gemma1b_npu_hvx_sweep_20260317/logs/gemma1b_npu_hvx_1.log",
+      "metadata": {
+        "benchmark": null,
+        "cache": {
+          "cache_build_detected": false,
+          "cache_dir": "",
+          "cache_load_detected": true,
+          "cache_messages": [],
+          "cache_paths": [
+            "/data/local/tmp/graphpilot_edge/Gemma3-1B-IT_q4_ekv1280_sm8750.litertlm.tf_lite_aux.xnnpack_cache",
+            "/data/local/tmp/graphpilot_edge/Gemma3-1B-IT_q4_ekv1280_sm8750.litertlm.tf_lite_embedder.xnnpack_cache"
+          ]
+        },
+        "decode_us": 47586.0,
+        "env_exports": {
+          "LITERT_LM_QNN_NUM_HVX_THREADS": "1"
+        },
+        "error_messages": [],
+        "prefill_us": 28607.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 76.193
+      },
+      "num_hvx_threads": 1,
+      "response_text": "OK",
+      "status": "pass"
+    },
+    {
+      "latency_ms": 78.43,
+      "log_path": "docs/reports/gemma1b_npu_hvx_sweep_20260317/logs/gemma1b_npu_hvx_2.log",
+      "metadata": {
+        "benchmark": null,
+        "cache": {
+          "cache_build_detected": false,
+          "cache_dir": "",
+          "cache_load_detected": true,
+          "cache_messages": [],
+          "cache_paths": [
+            "/data/local/tmp/graphpilot_edge/Gemma3-1B-IT_q4_ekv1280_sm8750.litertlm.tf_lite_aux.xnnpack_cache",
+            "/data/local/tmp/graphpilot_edge/Gemma3-1B-IT_q4_ekv1280_sm8750.litertlm.tf_lite_embedder.xnnpack_cache"
+          ]
+        },
+        "decode_us": 50738.0,
+        "env_exports": {
+          "LITERT_LM_QNN_NUM_HVX_THREADS": "2"
+        },
+        "error_messages": [],
+        "prefill_us": 27692.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 78.43
+      },
+      "num_hvx_threads": 2,
+      "response_text": "OK",
+      "status": "pass"
+    },
+    {
+      "latency_ms": 72.646,
+      "log_path": "docs/reports/gemma1b_npu_hvx_sweep_20260317/logs/gemma1b_npu_hvx_4.log",
+      "metadata": {
+        "benchmark": null,
+        "cache": {
+          "cache_build_detected": false,
+          "cache_dir": "",
+          "cache_load_detected": true,
+          "cache_messages": [],
+          "cache_paths": [
+            "/data/local/tmp/graphpilot_edge/Gemma3-1B-IT_q4_ekv1280_sm8750.litertlm.tf_lite_aux.xnnpack_cache",
+            "/data/local/tmp/graphpilot_edge/Gemma3-1B-IT_q4_ekv1280_sm8750.litertlm.tf_lite_embedder.xnnpack_cache"
+          ]
+        },
+        "decode_us": 44793.0,
+        "env_exports": {
+          "LITERT_LM_QNN_NUM_HVX_THREADS": "4"
+        },
+        "error_messages": [],
+        "prefill_us": 27853.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 72.646
+      },
+      "num_hvx_threads": 4,
+      "response_text": "OK",
+      "status": "pass"
+    }
+  ],
+  "summary": {
+    "baseline_latency_ms": 74.178,
+    "baseline_num_hvx_threads": 0,
+    "best_latency_ms": 72.646,
+    "best_num_hvx_threads": 4,
+    "best_speedup_vs_baseline": 1.0210885664730336,
+    "row_count": 4,
+    "status": "pass"
+  }
+}

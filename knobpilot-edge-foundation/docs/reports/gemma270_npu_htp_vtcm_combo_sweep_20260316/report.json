@@ -1,0 +1,435 @@
+{
+  "rows": [
+    {
+      "latency_ms": 311.682,
+      "log_path": "docs/reports/gemma270_npu_htp_vtcm_combo_sweep_20260316/logs/gemma270_npu_default_0mb.log",
+      "metadata": {
+        "benchmark": null,
+        "decode_us": 218610.0,
+        "env_exports": {
+          "LITERT_LM_QNN_HTP_PERFORMANCE_MODE": "default",
+          "LITERT_LM_QNN_VTCM_SIZE_MB": "0"
+        },
+        "error_messages": [],
+        "prefill_us": 93072.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 311.682
+      },
+      "mode": "default",
+      "response_text": "OK",
+      "status": "pass",
+      "vtcm_size_mb": 0
+    },
+    {
+      "latency_ms": 262.608,
+      "log_path": "docs/reports/gemma270_npu_htp_vtcm_combo_sweep_20260316/logs/gemma270_npu_default_2mb.log",
+      "metadata": {
+        "benchmark": null,
+        "decode_us": 184688.0,
+        "env_exports": {
+          "LITERT_LM_QNN_HTP_PERFORMANCE_MODE": "default",
+          "LITERT_LM_QNN_VTCM_SIZE_MB": "2"
+        },
+        "error_messages": [],
+        "prefill_us": 77920.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 262.608
+      },
+      "mode": "default",
+      "response_text": "OK",
+      "status": "pass",
+      "vtcm_size_mb": 2
+    },
+    {
+      "latency_ms": 277.594,
+      "log_path": "docs/reports/gemma270_npu_htp_vtcm_combo_sweep_20260316/logs/gemma270_npu_default_4mb.log",
+      "metadata": {
+        "benchmark": null,
+        "decode_us": 196665.0,
+        "env_exports": {
+          "LITERT_LM_QNN_HTP_PERFORMANCE_MODE": "default",
+          "LITERT_LM_QNN_VTCM_SIZE_MB": "4"
+        },
+        "error_messages": [],
+        "prefill_us": 80929.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 277.594
+      },
+      "mode": "default",
+      "response_text": "OK",
+      "status": "pass",
+      "vtcm_size_mb": 4
+    },
+    {
+      "latency_ms": 264.47,
+      "log_path": "docs/reports/gemma270_npu_htp_vtcm_combo_sweep_20260316/logs/gemma270_npu_default_8mb.log",
+      "metadata": {
+        "benchmark": null,
+        "decode_us": 186295.0,
+        "env_exports": {
+          "LITERT_LM_QNN_HTP_PERFORMANCE_MODE": "default",
+          "LITERT_LM_QNN_VTCM_SIZE_MB": "8"
+        },
+        "error_messages": [],
+        "prefill_us": 78175.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 264.47
+      },
+      "mode": "default",
+      "response_text": "OK",
+      "status": "pass",
+      "vtcm_size_mb": 8
+    },
+    {
+      "latency_ms": 65.622,
+      "log_path": "docs/reports/gemma270_npu_htp_vtcm_combo_sweep_20260316/logs/gemma270_npu_sustained_high_performance_0mb.log",
+      "metadata": {
+        "benchmark": null,
+        "decode_us": 40629.0,
+        "env_exports": {
+          "LITERT_LM_QNN_HTP_PERFORMANCE_MODE": "sustained_high_performance",
+          "LITERT_LM_QNN_VTCM_SIZE_MB": "0"
+        },
+        "error_messages": [],
+        "prefill_us": 24993.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 65.622
+      },
+      "mode": "sustained_high_performance",
+      "response_text": "OK",
+      "status": "pass",
+      "vtcm_size_mb": 0
+    },
+    {
+      "latency_ms": 61.104,
+      "log_path": "docs/reports/gemma270_npu_htp_vtcm_combo_sweep_20260316/logs/gemma270_npu_sustained_high_performance_2mb.log",
+      "metadata": {
+        "benchmark": null,
+        "decode_us": 37781.0,
+        "env_exports": {
+          "LITERT_LM_QNN_HTP_PERFORMANCE_MODE": "sustained_high_performance",
+          "LITERT_LM_QNN_VTCM_SIZE_MB": "2"
+        },
+        "error_messages": [],
+        "prefill_us": 23323.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 61.104
+      },
+      "mode": "sustained_high_performance",
+      "response_text": "OK",
+      "status": "pass",
+      "vtcm_size_mb": 2
+    },
+    {
+      "latency_ms": 68.541,
+      "log_path": "docs/reports/gemma270_npu_htp_vtcm_combo_sweep_20260316/logs/gemma270_npu_sustained_high_performance_4mb.log",
+      "metadata": {
+        "benchmark": null,
+        "decode_us": 43255.0,
+        "env_exports": {
+          "LITERT_LM_QNN_HTP_PERFORMANCE_MODE": "sustained_high_performance",
+          "LITERT_LM_QNN_VTCM_SIZE_MB": "4"
+        },
+        "error_messages": [],
+        "prefill_us": 25286.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 68.541
+      },
+      "mode": "sustained_high_performance",
+      "response_text": "OK",
+      "status": "pass",
+      "vtcm_size_mb": 4
+    },
+    {
+      "latency_ms": 66.681,
+      "log_path": "docs/reports/gemma270_npu_htp_vtcm_combo_sweep_20260316/logs/gemma270_npu_sustained_high_performance_8mb.log",
+      "metadata": {
+        "benchmark": null,
+        "decode_us": 43188.0,
+        "env_exports": {
+          "LITERT_LM_QNN_HTP_PERFORMANCE_MODE": "sustained_high_performance",
+          "LITERT_LM_QNN_VTCM_SIZE_MB": "8"
+        },
+        "error_messages": [],
+        "prefill_us": 23493.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 66.681
+      },
+      "mode": "sustained_high_performance",
+      "response_text": "OK",
+      "status": "pass",
+      "vtcm_size_mb": 8
+    },
+    {
+      "latency_ms": 49.459,
+      "log_path": "docs/reports/gemma270_npu_htp_vtcm_combo_sweep_20260316/logs/gemma270_npu_burst_0mb.log",
+      "metadata": {
+        "benchmark": null,
+        "decode_us": 31156.0,
+        "env_exports": {
+          "LITERT_LM_QNN_HTP_PERFORMANCE_MODE": "burst",
+          "LITERT_LM_QNN_VTCM_SIZE_MB": "0"
+        },
+        "error_messages": [],
+        "prefill_us": 18303.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 49.459
+      },
+      "mode": "burst",
+      "response_text": "OK",
+      "status": "pass",
+      "vtcm_size_mb": 0
+    },
+    {
+      "latency_ms": 49.82,
+      "log_path": "docs/reports/gemma270_npu_htp_vtcm_combo_sweep_20260316/logs/gemma270_npu_burst_2mb.log",
+      "metadata": {
+        "benchmark": null,
+        "decode_us": 31435.0,
+        "env_exports": {
+          "LITERT_LM_QNN_HTP_PERFORMANCE_MODE": "burst",
+          "LITERT_LM_QNN_VTCM_SIZE_MB": "2"
+        },
+        "error_messages": [],
+        "prefill_us": 18385.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 49.82
+      },
+      "mode": "burst",
+      "response_text": "OK",
+      "status": "pass",
+      "vtcm_size_mb": 2
+    },
+    {
+      "latency_ms": 51.477,
+      "log_path": "docs/reports/gemma270_npu_htp_vtcm_combo_sweep_20260316/logs/gemma270_npu_burst_4mb.log",
+      "metadata": {
+        "benchmark": null,
+        "decode_us": 31407.0,
+        "env_exports": {
+          "LITERT_LM_QNN_HTP_PERFORMANCE_MODE": "burst",
+          "LITERT_LM_QNN_VTCM_SIZE_MB": "4"
+        },
+        "error_messages": [],
+        "prefill_us": 20070.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 51.477
+      },
+      "mode": "burst",
+      "response_text": "OK",
+      "status": "pass",
+      "vtcm_size_mb": 4
+    },
+    {
+      "latency_ms": 49.85,
+      "log_path": "docs/reports/gemma270_npu_htp_vtcm_combo_sweep_20260316/logs/gemma270_npu_burst_8mb.log",
+      "metadata": {
+        "benchmark": null,
+        "decode_us": 31492.0,
+        "env_exports": {
+          "LITERT_LM_QNN_HTP_PERFORMANCE_MODE": "burst",
+          "LITERT_LM_QNN_VTCM_SIZE_MB": "8"
+        },
+        "error_messages": [],
+        "prefill_us": 18358.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 49.85
+      },
+      "mode": "burst",
+      "response_text": "OK",
+      "status": "pass",
+      "vtcm_size_mb": 8
+    },
+    {
+      "latency_ms": 61.324,
+      "log_path": "docs/reports/gemma270_npu_htp_vtcm_combo_sweep_20260316/logs/gemma270_npu_high_performance_0mb.log",
+      "metadata": {
+        "benchmark": null,
+        "decode_us": 38977.0,
+        "env_exports": {
+          "LITERT_LM_QNN_HTP_PERFORMANCE_MODE": "high_performance",
+          "LITERT_LM_QNN_VTCM_SIZE_MB": "0"
+        },
+        "error_messages": [],
+        "prefill_us": 22347.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 61.324
+      },
+      "mode": "high_performance",
+      "response_text": "OK",
+      "status": "pass",
+      "vtcm_size_mb": 0
+    },
+    {
+      "latency_ms": 64.486,
+      "log_path": "docs/reports/gemma270_npu_htp_vtcm_combo_sweep_20260316/logs/gemma270_npu_high_performance_2mb.log",
+      "metadata": {
+        "benchmark": null,
+        "decode_us": 41212.0,
+        "env_exports": {
+          "LITERT_LM_QNN_HTP_PERFORMANCE_MODE": "high_performance",
+          "LITERT_LM_QNN_VTCM_SIZE_MB": "2"
+        },
+        "error_messages": [],
+        "prefill_us": 23274.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 64.486
+      },
+      "mode": "high_performance",
+      "response_text": "OK",
+      "status": "pass",
+      "vtcm_size_mb": 2
+    },
+    {
+      "latency_ms": 66.17,
+      "log_path": "docs/reports/gemma270_npu_htp_vtcm_combo_sweep_20260316/logs/gemma270_npu_high_performance_4mb.log",
+      "metadata": {
+        "benchmark": null,
+        "decode_us": 42308.0,
+        "env_exports": {
+          "LITERT_LM_QNN_HTP_PERFORMANCE_MODE": "high_performance",
+          "LITERT_LM_QNN_VTCM_SIZE_MB": "4"
+        },
+        "error_messages": [],
+        "prefill_us": 23862.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 66.17
+      },
+      "mode": "high_performance",
+      "response_text": "OK",
+      "status": "pass",
+      "vtcm_size_mb": 4
+    },
+    {
+      "latency_ms": 67.223,
+      "log_path": "docs/reports/gemma270_npu_htp_vtcm_combo_sweep_20260316/logs/gemma270_npu_high_performance_8mb.log",
+      "metadata": {
+        "benchmark": null,
+        "decode_us": 41766.0,
+        "env_exports": {
+          "LITERT_LM_QNN_HTP_PERFORMANCE_MODE": "high_performance",
+          "LITERT_LM_QNN_VTCM_SIZE_MB": "8"
+        },
+        "error_messages": [],
+        "prefill_us": 25457.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 67.223
+      },
+      "mode": "high_performance",
+      "response_text": "OK",
+      "status": "pass",
+      "vtcm_size_mb": 8
+    },
+    {
+      "latency_ms": 86.991,
+      "log_path": "docs/reports/gemma270_npu_htp_vtcm_combo_sweep_20260316/logs/gemma270_npu_balanced_0mb.log",
+      "metadata": {
+        "benchmark": null,
+        "decode_us": 58375.0,
+        "env_exports": {
+          "LITERT_LM_QNN_HTP_PERFORMANCE_MODE": "balanced",
+          "LITERT_LM_QNN_VTCM_SIZE_MB": "0"
+        },
+        "error_messages": [],
+        "prefill_us": 28616.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 86.991
+      },
+      "mode": "balanced",
+      "response_text": "OK",
+      "status": "pass",
+      "vtcm_size_mb": 0
+    },
+    {
+      "latency_ms": 88.464,
+      "log_path": "docs/reports/gemma270_npu_htp_vtcm_combo_sweep_20260316/logs/gemma270_npu_balanced_2mb.log",
+      "metadata": {
+        "benchmark": null,
+        "decode_us": 59389.0,
+        "env_exports": {
+          "LITERT_LM_QNN_HTP_PERFORMANCE_MODE": "balanced",
+          "LITERT_LM_QNN_VTCM_SIZE_MB": "2"
+        },
+        "error_messages": [],
+        "prefill_us": 29075.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 88.464
+      },
+      "mode": "balanced",
+      "response_text": "OK",
+      "status": "pass",
+      "vtcm_size_mb": 2
+    },
+    {
+      "latency_ms": 91.987,
+      "log_path": "docs/reports/gemma270_npu_htp_vtcm_combo_sweep_20260316/logs/gemma270_npu_balanced_4mb.log",
+      "metadata": {
+        "benchmark": null,
+        "decode_us": 61915.0,
+        "env_exports": {
+          "LITERT_LM_QNN_HTP_PERFORMANCE_MODE": "balanced",
+          "LITERT_LM_QNN_VTCM_SIZE_MB": "4"
+        },
+        "error_messages": [],
+        "prefill_us": 30072.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 91.987
+      },
+      "mode": "balanced",
+      "response_text": "OK",
+      "status": "pass",
+      "vtcm_size_mb": 4
+    },
+    {
+      "latency_ms": 91.004,
+      "log_path": "docs/reports/gemma270_npu_htp_vtcm_combo_sweep_20260316/logs/gemma270_npu_balanced_8mb.log",
+      "metadata": {
+        "benchmark": null,
+        "decode_us": 61771.0,
+        "env_exports": {
+          "LITERT_LM_QNN_HTP_PERFORMANCE_MODE": "balanced",
+          "LITERT_LM_QNN_VTCM_SIZE_MB": "8"
+        },
+        "error_messages": [],
+        "prefill_us": 29233.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 91.004
+      },
+      "mode": "balanced",
+      "response_text": "OK",
+      "status": "pass",
+      "vtcm_size_mb": 8
+    }
+  ],
+  "summary": {
+    "baseline_latency_ms": 311.682,
+    "baseline_mode": "default",
+    "baseline_vtcm_size_mb": 0,
+    "best_latency_ms": 49.459,
+    "best_mode": "burst",
+    "best_speedup_vs_baseline": 6.30182575466548,
+    "best_vtcm_size_mb": 0,
+    "row_count": 20,
+    "status": "pass"
+  }
+}

@@ -1,0 +1,8 @@
+workload_id,manifest_id,policy,stage_count,ownership_class,backend_pattern,predicted_latency_ms,predicted_transfer_mb,measured_latency_ms,selected_by_scheduler,measured_best,source_report_path
+voice_assistant,voice-assistant-cpu-small,static_cpu,2,homogeneous,cpu->cpu,1154.4262,4.0,1474.343402989325,False,False,docs/reports/live_scheduler_baselines_voice_small_20260316/report.json
+voice_assistant,voice-assistant-hybrid-small,support_aware,2,heterogeneous,cpu->npu,696.864,4.0,644.907,True,True,docs/reports/live_scheduler_baselines_voice_small_20260316/report.json
+voice_assistant,voice-assistant-npu-small,latency_first,2,homogeneous,npu->npu,4763.864,4.0,4765.487,False,False,docs/reports/live_scheduler_baselines_voice_small_20260316/report.json
+multimodal_rag,multimodal-rag-mixed-gpu,support_aware,3,heterogeneous,npu->gpu->npu,8480.618,38.5,8248.27671700191,False,False,docs/reports/live_scheduler_baselines_rag_mixed_20260316/report.json
+multimodal_rag,multimodal-rag-mixed-cpu,fallback_retrieval_cpu,3,heterogeneous,npu->cpu->npu,6794.3615,38.5,6506.124271004319,True,True,docs/reports/live_scheduler_baselines_rag_mixed_20260316/report.json
+vlm_one_shot,vlm-one-shot-cpu-small,static_cpu,1,homogeneous,cpu,4883.267,26.0,4847.489641993889,True,True,docs/reports/live_scheduler_baselines_vlm_20260316/report.json
+vlm_one_shot,vlm-one-shot-npu-small,support_aware,1,homogeneous,npu,5869.1915,26.0,5803.170202998444,False,False,docs/reports/live_scheduler_baselines_vlm_20260316/report.json

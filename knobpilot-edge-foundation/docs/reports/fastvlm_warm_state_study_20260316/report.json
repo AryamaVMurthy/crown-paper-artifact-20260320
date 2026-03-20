@@ -1,0 +1,115 @@
+{
+  "rows": [
+    {
+      "backend": "cpu",
+      "log_dir": "docs/reports/fastvlm_warm_state_study_20260316/logs/vlm-one-shot-cpu-small/run_00_cold",
+      "manifest_id": "vlm-one-shot-cpu-small",
+      "output_text": "A man with short brown hair, dressed in a blue shirt and a dark suit",
+      "primary_latency_ms": 4819.388359988807,
+      "run_index": 0,
+      "run_kind": "cold",
+      "semantic_pass": true,
+      "status": "pass",
+      "total_latency_ms": 4819.388359988807,
+      "validation_latency_ms": 104.82
+    },
+    {
+      "backend": "cpu",
+      "log_dir": "docs/reports/fastvlm_warm_state_study_20260316/logs/vlm-one-shot-cpu-small/run_01_warm",
+      "manifest_id": "vlm-one-shot-cpu-small",
+      "output_text": "A man with short brown hair, dressed in a blue shirt and a dark suit",
+      "primary_latency_ms": 4971.008945998619,
+      "run_index": 1,
+      "run_kind": "warm",
+      "semantic_pass": true,
+      "status": "pass",
+      "total_latency_ms": 4971.008945998619,
+      "validation_latency_ms": 101.57900000000001
+    },
+    {
+      "backend": "cpu",
+      "log_dir": "docs/reports/fastvlm_warm_state_study_20260316/logs/vlm-one-shot-cpu-small/run_02_warm",
+      "manifest_id": "vlm-one-shot-cpu-small",
+      "output_text": "A man with short brown hair, dressed in a blue shirt and a dark suit",
+      "primary_latency_ms": 5038.2755560131045,
+      "run_index": 2,
+      "run_kind": "warm",
+      "semantic_pass": true,
+      "status": "pass",
+      "total_latency_ms": 5038.2755560131045,
+      "validation_latency_ms": 102.03899999999999
+    },
+    {
+      "backend": "npu",
+      "log_dir": "docs/reports/fastvlm_warm_state_study_20260316/logs/vlm-one-shot-npu-small/run_00_cold",
+      "manifest_id": "vlm-one-shot-npu-small",
+      "output_text": "A man with short brown hair, dressed in a blue shirt and a dark suit",
+      "primary_latency_ms": 5671.631943012471,
+      "run_index": 0,
+      "run_kind": "cold",
+      "semantic_pass": true,
+      "status": "pass",
+      "total_latency_ms": 5671.631943012471,
+      "validation_latency_ms": 103.869
+    },
+    {
+      "backend": "npu",
+      "log_dir": "docs/reports/fastvlm_warm_state_study_20260316/logs/vlm-one-shot-npu-small/run_01_warm",
+      "manifest_id": "vlm-one-shot-npu-small",
+      "output_text": "A man with short brown hair, dressed in a blue shirt and a dark suit",
+      "primary_latency_ms": 5665.634504999616,
+      "run_index": 1,
+      "run_kind": "warm",
+      "semantic_pass": true,
+      "status": "pass",
+      "total_latency_ms": 5665.634504999616,
+      "validation_latency_ms": 107.66
+    },
+    {
+      "backend": "npu",
+      "log_dir": "docs/reports/fastvlm_warm_state_study_20260316/logs/vlm-one-shot-npu-small/run_02_warm",
+      "manifest_id": "vlm-one-shot-npu-small",
+      "output_text": "A man with short brown hair, dressed in a blue shirt and a dark suit",
+      "primary_latency_ms": 5656.485961997532,
+      "run_index": 2,
+      "run_kind": "warm",
+      "semantic_pass": true,
+      "status": "pass",
+      "total_latency_ms": 5656.485961997532,
+      "validation_latency_ms": 107.566
+    }
+  ],
+  "summary": {
+    "best_cold_manifest_id": "vlm-one-shot-cpu-small",
+    "best_warm_manifest_id": "vlm-one-shot-cpu-small",
+    "manifest_count": 2,
+    "manifests": {
+      "vlm-one-shot-cpu-small": {
+        "backend": "cpu",
+        "cold_primary_latency_ms": 4819.388359988807,
+        "cold_total_latency_ms": 4819.388359988807,
+        "cold_validation_latency_ms": 104.82,
+        "semantic_pass_all_runs": true,
+        "warm_primary_latency_ms": 5004.642251005862,
+        "warm_primary_speedup": 0.9629835896901878,
+        "warm_total_latency_ms": 5004.642251005862,
+        "warm_total_speedup": 0.9629835896901878,
+        "warm_validation_latency_ms": 101.809
+      },
+      "vlm-one-shot-npu-small": {
+        "backend": "npu",
+        "cold_primary_latency_ms": 5671.631943012471,
+        "cold_total_latency_ms": 5671.631943012471,
+        "cold_validation_latency_ms": 103.869,
+        "semantic_pass_all_runs": true,
+        "warm_primary_latency_ms": 5661.060233498574,
+        "warm_primary_speedup": 1.001867443390081,
+        "warm_total_latency_ms": 5661.060233498574,
+        "warm_total_speedup": 1.001867443390081,
+        "warm_validation_latency_ms": 107.613
+      }
+    },
+    "run_count": 6,
+    "status": "pass"
+  }
+}

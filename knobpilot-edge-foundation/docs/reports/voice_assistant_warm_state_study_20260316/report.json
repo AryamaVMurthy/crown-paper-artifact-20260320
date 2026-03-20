@@ -1,0 +1,202 @@
+{
+  "rows": [
+    {
+      "log_dir": "docs/reports/voice_assistant_warm_state_study_20260316/logs/voice-assistant-cpu-small/run_00_cold",
+      "manifest_id": "voice-assistant-cpu-small",
+      "output_text": "Yes",
+      "primary_latency_ms": 1512.9113130050246,
+      "primary_stage_ids": [
+        "whisper.cpu",
+        "gemma270.cpu"
+      ],
+      "run_index": 0,
+      "run_kind": "cold",
+      "semantic_pass": true,
+      "status": "pass",
+      "total_latency_ms": 1512.9113130050246,
+      "validation_latency_ms": 751.4362759975484
+    },
+    {
+      "log_dir": "docs/reports/voice_assistant_warm_state_study_20260316/logs/voice-assistant-cpu-small/run_01_warm",
+      "manifest_id": "voice-assistant-cpu-small",
+      "output_text": "Yes",
+      "primary_latency_ms": 1493.0340130027616,
+      "primary_stage_ids": [
+        "whisper.cpu",
+        "gemma270.cpu"
+      ],
+      "run_index": 1,
+      "run_kind": "warm",
+      "semantic_pass": true,
+      "status": "pass",
+      "total_latency_ms": 1493.0340130027616,
+      "validation_latency_ms": 717.0072890003212
+    },
+    {
+      "log_dir": "docs/reports/voice_assistant_warm_state_study_20260316/logs/voice-assistant-cpu-small/run_02_warm",
+      "manifest_id": "voice-assistant-cpu-small",
+      "output_text": "Yes",
+      "primary_latency_ms": 1479.492885986925,
+      "primary_stage_ids": [
+        "whisper.cpu",
+        "gemma270.cpu"
+      ],
+      "run_index": 2,
+      "run_kind": "warm",
+      "semantic_pass": true,
+      "status": "pass",
+      "total_latency_ms": 1479.492885986925,
+      "validation_latency_ms": 734.1392629896291
+    },
+    {
+      "log_dir": "docs/reports/voice_assistant_warm_state_study_20260316/logs/voice-assistant-hybrid-small/run_00_cold",
+      "manifest_id": "voice-assistant-hybrid-small",
+      "output_text": "Yes",
+      "primary_latency_ms": 661.064,
+      "primary_stage_ids": [
+        "whisper.cpu",
+        "gemma270.npu"
+      ],
+      "run_index": 0,
+      "run_kind": "cold",
+      "semantic_pass": true,
+      "status": "pass",
+      "total_latency_ms": 661.064,
+      "validation_latency_ms": 54.398
+    },
+    {
+      "log_dir": "docs/reports/voice_assistant_warm_state_study_20260316/logs/voice-assistant-hybrid-small/run_01_warm",
+      "manifest_id": "voice-assistant-hybrid-small",
+      "output_text": "Yes",
+      "primary_latency_ms": 656.962,
+      "primary_stage_ids": [
+        "whisper.cpu",
+        "gemma270.npu"
+      ],
+      "run_index": 1,
+      "run_kind": "warm",
+      "semantic_pass": true,
+      "status": "pass",
+      "total_latency_ms": 656.962,
+      "validation_latency_ms": 55.899
+    },
+    {
+      "log_dir": "docs/reports/voice_assistant_warm_state_study_20260316/logs/voice-assistant-hybrid-small/run_02_warm",
+      "manifest_id": "voice-assistant-hybrid-small",
+      "output_text": "Yes",
+      "primary_latency_ms": 676.881,
+      "primary_stage_ids": [
+        "whisper.cpu",
+        "gemma270.npu"
+      ],
+      "run_index": 2,
+      "run_kind": "warm",
+      "semantic_pass": true,
+      "status": "pass",
+      "total_latency_ms": 676.881,
+      "validation_latency_ms": 55.474
+    },
+    {
+      "log_dir": "docs/reports/voice_assistant_warm_state_study_20260316/logs/voice-assistant-npu-small/run_00_cold",
+      "manifest_id": "voice-assistant-npu-small",
+      "output_text": "Yes",
+      "primary_latency_ms": 4768.985,
+      "primary_stage_ids": [
+        "whisper.npu",
+        "gemma270.npu"
+      ],
+      "run_index": 0,
+      "run_kind": "cold",
+      "semantic_pass": true,
+      "status": "pass",
+      "total_latency_ms": 4768.985,
+      "validation_latency_ms": 52.651
+    },
+    {
+      "log_dir": "docs/reports/voice_assistant_warm_state_study_20260316/logs/voice-assistant-npu-small/run_01_warm",
+      "manifest_id": "voice-assistant-npu-small",
+      "output_text": "Yes",
+      "primary_latency_ms": 4769.999,
+      "primary_stage_ids": [
+        "whisper.npu",
+        "gemma270.npu"
+      ],
+      "run_index": 1,
+      "run_kind": "warm",
+      "semantic_pass": true,
+      "status": "pass",
+      "total_latency_ms": 4769.999,
+      "validation_latency_ms": 52.921
+    },
+    {
+      "log_dir": "docs/reports/voice_assistant_warm_state_study_20260316/logs/voice-assistant-npu-small/run_02_warm",
+      "manifest_id": "voice-assistant-npu-small",
+      "output_text": "Yes",
+      "primary_latency_ms": 4770.481,
+      "primary_stage_ids": [
+        "whisper.npu",
+        "gemma270.npu"
+      ],
+      "run_index": 2,
+      "run_kind": "warm",
+      "semantic_pass": true,
+      "status": "pass",
+      "total_latency_ms": 4770.481,
+      "validation_latency_ms": 54.705
+    }
+  ],
+  "summary": {
+    "best_cold_manifest_id": "voice-assistant-hybrid-small",
+    "best_warm_manifest_id": "voice-assistant-hybrid-small",
+    "manifest_count": 3,
+    "manifests": {
+      "voice-assistant-cpu-small": {
+        "cold_primary_latency_ms": 1512.9113130050246,
+        "cold_total_latency_ms": 1512.9113130050246,
+        "cold_validation_latency_ms": 751.4362759975484,
+        "primary_stage_ids": [
+          "whisper.cpu",
+          "gemma270.cpu"
+        ],
+        "semantic_pass_all_runs": true,
+        "warm_primary_latency_ms": 1486.2634494948434,
+        "warm_primary_speedup": 1.0179294347305912,
+        "warm_total_latency_ms": 1486.2634494948434,
+        "warm_total_speedup": 1.0179294347305912,
+        "warm_validation_latency_ms": 725.5732759949751
+      },
+      "voice-assistant-hybrid-small": {
+        "cold_primary_latency_ms": 661.064,
+        "cold_total_latency_ms": 661.064,
+        "cold_validation_latency_ms": 54.398,
+        "primary_stage_ids": [
+          "whisper.cpu",
+          "gemma270.npu"
+        ],
+        "semantic_pass_all_runs": true,
+        "warm_primary_latency_ms": 666.9214999999999,
+        "warm_primary_speedup": 0.9912171072607496,
+        "warm_total_latency_ms": 666.9214999999999,
+        "warm_total_speedup": 0.9912171072607496,
+        "warm_validation_latency_ms": 55.686499999999995
+      },
+      "voice-assistant-npu-small": {
+        "cold_primary_latency_ms": 4768.985,
+        "cold_total_latency_ms": 4768.985,
+        "cold_validation_latency_ms": 52.651,
+        "primary_stage_ids": [
+          "whisper.npu",
+          "gemma270.npu"
+        ],
+        "semantic_pass_all_runs": true,
+        "warm_primary_latency_ms": 4770.24,
+        "warm_primary_speedup": 0.9997369105118401,
+        "warm_total_latency_ms": 4770.24,
+        "warm_total_speedup": 0.9997369105118401,
+        "warm_validation_latency_ms": 53.813
+      }
+    },
+    "run_count": 9,
+    "status": "pass"
+  }
+}

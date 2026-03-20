@@ -1,0 +1,131 @@
+{
+  "row_count": 12,
+  "rows": [
+    {
+      "evidence_class": "direct_live",
+      "headline_speedup": 1.0,
+      "interpretation": "retained bounded live baseline winner",
+      "state_regime": "cold_cache",
+      "winner_backend_family": "cpu",
+      "winner_id": "vlm-one-shot-cpu-small",
+      "winner_latency_ms": 4847.489641993889,
+      "workload_id": "vlm_one_shot"
+    },
+    {
+      "evidence_class": "direct_live",
+      "headline_speedup": 2.28613335409497,
+      "interpretation": "retained bounded live baseline winner",
+      "state_regime": "cold_cache",
+      "winner_backend_family": "heterogeneous_cpu_npu",
+      "winner_id": "voice-assistant-hybrid-small",
+      "winner_latency_ms": 644.907,
+      "workload_id": "voice_assistant"
+    },
+    {
+      "evidence_class": "direct_live",
+      "headline_speedup": 1.267771160437528,
+      "interpretation": "retained bounded live baseline winner",
+      "state_regime": "cold_cache",
+      "winner_backend_family": "heterogeneous_npu_cpu_npu",
+      "winner_id": "multimodal-rag-mixed-cpu",
+      "winner_latency_ms": 6506.124271004319,
+      "workload_id": "multimodal_rag"
+    },
+    {
+      "evidence_class": "direct_live",
+      "headline_speedup": 0.9629835896901878,
+      "interpretation": "direct isolated warm-state winner among retained VLM manifests",
+      "state_regime": "warm_cache",
+      "winner_backend_family": "cpu",
+      "winner_id": "vlm-one-shot-cpu-small",
+      "winner_latency_ms": 5004.642251005862,
+      "workload_id": "vlm_one_shot"
+    },
+    {
+      "evidence_class": "direct_live",
+      "headline_speedup": 1.0,
+      "interpretation": "direct repeated reset winner among retained VLM manifests",
+      "state_regime": "true_reset",
+      "winner_backend_family": "npu_only",
+      "winner_id": "vlm-one-shot-npu-small",
+      "winner_latency_ms": 5637.013664803817,
+      "workload_id": "vlm_one_shot"
+    },
+    {
+      "evidence_class": "direct_live",
+      "headline_speedup": 0.9912171072607496,
+      "interpretation": "voice winner remains unchanged under isolated warm-state study",
+      "state_regime": "warm_cache",
+      "winner_backend_family": "heterogeneous_cpu_npu",
+      "winner_id": "voice-assistant-hybrid-small",
+      "winner_latency_ms": 666.9214999999999,
+      "workload_id": "voice_assistant"
+    },
+    {
+      "evidence_class": "modeled_profile",
+      "headline_speedup": 2.194209845395368,
+      "interpretation": "profile-search thermal-pressure winner",
+      "state_regime": "thermal_pressure",
+      "winner_backend_family": "heterogeneous_npu_cpu_npu",
+      "winner_id": "multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk16.rerank8.chunk256__gemma1b.npu@gemma.beam4.ctx1024.out128",
+      "winner_latency_ms": 2883.153204,
+      "workload_id": "multimodal_rag"
+    },
+    {
+      "evidence_class": "modeled_profile",
+      "headline_speedup": 2.063372001316215,
+      "interpretation": "profile-search thermal-pressure winner",
+      "state_regime": "thermal_pressure",
+      "winner_backend_family": "cpu",
+      "winner_id": "vlm_one_shot__fastvlm.cpu@fastvlm.img384.tokens256.frames1",
+      "winner_latency_ms": 2359.966908,
+      "workload_id": "vlm_one_shot"
+    },
+    {
+      "evidence_class": "modeled_profile",
+      "headline_speedup": 3.0300337609890655,
+      "interpretation": "profile-search thermal-pressure winner",
+      "state_regime": "thermal_pressure",
+      "winner_backend_family": "heterogeneous_cpu_npu",
+      "winner_id": "voice_assistant__whisper.cpu@whisper.chunk2.overlap_medium__gemma1b.npu@gemma.beam2.ctx1024.out128",
+      "winner_latency_ms": 390.235309,
+      "workload_id": "voice_assistant"
+    },
+    {
+      "evidence_class": "modeled_profile",
+      "headline_speedup": 8.534493198983379,
+      "interpretation": "profile-search warm-cache headroom winner",
+      "state_regime": "warm_cache_headroom",
+      "winner_backend_family": "heterogeneous_npu_cpu_npu",
+      "winner_id": "multimodal_rag__fastvlm.npu@fastvlm.img512.tokens96.frames1__embeddinggemma.cpu@embedding.topk16.rerank8.chunk256__gemma270.npu@gemma.beam4.ctx1024.out128",
+      "winner_latency_ms": 733.522542,
+      "workload_id": "multimodal_rag"
+    },
+    {
+      "evidence_class": "modeled_profile",
+      "headline_speedup": 19.276353685973373,
+      "interpretation": "profile-search warm-cache headroom winner",
+      "state_regime": "warm_cache_headroom",
+      "winner_backend_family": "npu_only",
+      "winner_id": "vlm_one_shot__fastvlm.npu@fastvlm.img512.tokens96.frames1",
+      "winner_latency_ms": 251.473371,
+      "workload_id": "vlm_one_shot"
+    },
+    {
+      "evidence_class": "modeled_profile",
+      "headline_speedup": 3.32241547537627,
+      "interpretation": "profile-search warm-cache headroom winner",
+      "state_regime": "warm_cache_headroom",
+      "winner_backend_family": "heterogeneous_cpu_npu",
+      "winner_id": "voice_assistant__whisper.cpu@whisper.chunk2.overlap_medium__gemma270.npu@gemma.beam2.ctx1024.out128",
+      "winner_latency_ms": 342.65015,
+      "workload_id": "voice_assistant"
+    }
+  ],
+  "status": "pass",
+  "summary": {
+    "direct_live_flips": 1,
+    "headline_conclusion": "Direct live warm-state does not universally flip retained winners, but true reset and profile-modeled warm-cache headroom can shift the best backend family for VLM.",
+    "modeled_headroom_flips": 1
+  }
+}

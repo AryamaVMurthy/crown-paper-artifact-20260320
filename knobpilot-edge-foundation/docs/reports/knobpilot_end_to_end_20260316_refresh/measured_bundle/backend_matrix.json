@@ -1,0 +1,27 @@
+{
+  "FastVLM-0.5B": {
+    "cpu": "PASS",
+    "gpu": "FAIL",
+    "npu": "PASS"
+  },
+  "Gemma3-1B-IT": {
+    "cpu": "PASS with caveat",
+    "gpu": "FAIL",
+    "npu": "PASS (hybrid)"
+  },
+  "Whisper Tiny STT": {
+    "cpu": "PASS",
+    "gpu": "n/a",
+    "npu": "PASS (hybrid)"
+  },
+  "embeddinggemma-300m retrieval": {
+    "cpu": "PASS",
+    "gpu": "PASS",
+    "npu": "FAIL"
+  },
+  "gemma-3-270m-it": {
+    "cpu": "PASS",
+    "gpu": "BLOCKED",
+    "npu": "PASS (hybrid)"
+  }
+}

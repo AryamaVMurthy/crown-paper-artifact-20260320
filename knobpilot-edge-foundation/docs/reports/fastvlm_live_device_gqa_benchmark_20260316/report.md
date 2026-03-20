@@ -1,0 +1,62 @@
+# FastVLM Live Device GQA Benchmark
+
+- status: `pass`
+- case count: `50`
+- correct count: `32`
+- incorrect count: `18`
+- accuracy: `0.64`
+- minimum accuracy: `0.55`
+- latency mean ms: `157.64184368`
+
+## Cases
+
+- `gqa_study.02112498`: correct=`False` expected=`no` observed=`yes` latency_ms=`112.32510500000001`
+- `gqa_study.14146980`: correct=`False` expected=`van` observed=`car` latency_ms=`111.836771`
+- `gqa_study.02497729`: correct=`False` expected=`lady` observed=`Surfer` latency_ms=`122.87604200000001`
+- `gqa_study.07429187`: correct=`True` expected=`no` observed=`no` latency_ms=`112.30197899999999`
+- `gqa_study.10579961`: correct=`True` expected=`yes` observed=`yes` latency_ms=`200.40270900000002`
+- `gqa_study.06460482`: correct=`True` expected=`yes` observed=`yes` latency_ms=`112.958906`
+- `gqa_study.03993870`: correct=`False` expected=`left` observed=`right` latency_ms=`203.56437499999998`
+- `gqa_study.16648936`: correct=`True` expected=`surfer` observed=`surfer` latency_ms=`122.430208`
+- `gqa_study.00803712`: correct=`False` expected=`truck` observed=`Ford Ranger` latency_ms=`123.657344`
+- `gqa_study.02813110`: correct=`True` expected=`carriage` observed=`Horse and carriage` latency_ms=`234.413749`
+- `gqa_study.13326990`: correct=`False` expected=`brown` observed=`Blue` latency_ms=`112.583958`
+- `gqa_study.001017606`: correct=`True` expected=`bottom` observed=`bottom` latency_ms=`200.828229`
+- `gqa_study.11734253`: correct=`True` expected=`suit` observed=`suit` latency_ms=`203.46276`
+- `gqa_study.14195512`: correct=`True` expected=`no` observed=`no` latency_ms=`113.066823`
+- `gqa_study.00581491`: correct=`False` expected=`right` observed=`Left` latency_ms=`204.738386`
+- `gqa_study.07877676`: correct=`True` expected=`no` observed=`no` latency_ms=`204.357709`
+- `gqa_study.18396952`: correct=`False` expected=`bottom` observed=`top` latency_ms=`204.211511`
+- `gqa_study.12278875`: correct=`True` expected=`no` observed=`no` latency_ms=`113.228802`
+- `gqa_study.01109414`: correct=`True` expected=`no` observed=`no` latency_ms=`204.968594`
+- `gqa_study.12603227`: correct=`True` expected=`green` observed=`green` latency_ms=`113.32718799999999`
+- `gqa_study.17898055`: correct=`False` expected=`yes` observed=`no` latency_ms=`201.037343`
+- `gqa_study.05404022`: correct=`True` expected=`ducks` observed=`ducks` latency_ms=`122.441354`
+- `gqa_study.18686969`: correct=`True` expected=`giraffe` observed=`giraffe` latency_ms=`134.203073`
+- `gqa_study.05490127`: correct=`True` expected=`desk` observed=`desk` latency_ms=`113.926197`
+- `gqa_study.05537049`: correct=`True` expected=`no` observed=`no` latency_ms=`112.220937`
+- `gqa_study.01588199`: correct=`False` expected=`left` observed=`right` latency_ms=`202.79906300000002`
+- `gqa_study.12268184`: correct=`False` expected=`yes` observed=`no` latency_ms=`204.51135399999998`
+- `gqa_study.19308342`: correct=`True` expected=`right` observed=`right` latency_ms=`203.82385399999998`
+- `gqa_study.06852930`: correct=`True` expected=`yes` observed=`yes` latency_ms=`113.384271`
+- `gqa_study.01998374`: correct=`True` expected=`yes` observed=`Yes` latency_ms=`112.95135400000001`
+- `gqa_study.07886861`: correct=`True` expected=`right` observed=`right` latency_ms=`205.147239`
+- `gqa_study.13146077`: correct=`False` expected=`yes` observed=`no` latency_ms=`112.458489`
+- `gqa_study.18486243`: correct=`True` expected=`yes` observed=`Yes` latency_ms=`113.946718`
+- `gqa_study.06504361`: correct=`False` expected=`yes` observed=`no` latency_ms=`204.408906`
+- `gqa_study.11766078`: correct=`True` expected=`table` observed=`Table` latency_ms=`112.380104`
+- `gqa_study.121052755`: correct=`True` expected=`pink` observed=`pink` latency_ms=`113.259375`
+- `gqa_study.1838796`: correct=`True` expected=`dirty` observed=`Dirty` latency_ms=`113.637812`
+- `gqa_study.16534357`: correct=`True` expected=`kite` observed=`kite` latency_ms=`214.44072999999997`
+- `gqa_study.01104744`: correct=`True` expected=`right` observed=`Right` latency_ms=`204.22099`
+- `gqa_study.09963474`: correct=`False` expected=`statue` observed=`Giraffe` latency_ms=`133.78145899999998`
+- `gqa_study.06235347`: correct=`True` expected=`right` observed=`right` latency_ms=`204.682083`
+- `gqa_study.07884249`: correct=`True` expected=`soup` observed=`Soup` latency_ms=`204.472343`
+- `gqa_study.17465146`: correct=`True` expected=`no` observed=`no` latency_ms=`204.274427`
+- `gqa_study.16575148`: correct=`True` expected=`no` observed=`no` latency_ms=`203.846823`
+- `gqa_study.16642960`: correct=`False` expected=`no` observed=`yes` latency_ms=`112.676771`
+- `gqa_study.00227072`: correct=`False` expected=`suit` observed=`The kind of clothing that is` latency_ms=`246.444167`
+- `gqa_study.17843772`: correct=`False` expected=`yes` observed=`no` latency_ms=`113.441249`
+- `gqa_study.02214611`: correct=`True` expected=`hot dog` observed=`hot dog` latency_ms=`123.825781`
+- `gqa_study.16954388`: correct=`True` expected=`bench` observed=`wooden bench` latency_ms=`133.120677`
+- `gqa_study.04599127`: correct=`False` expected=`fence` observed=`The batter is in front of` latency_ms=`154.786093`

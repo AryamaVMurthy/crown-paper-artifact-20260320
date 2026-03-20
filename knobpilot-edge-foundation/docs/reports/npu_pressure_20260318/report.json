@@ -1,0 +1,30 @@
+{
+  "row_count": 3,
+  "rows": [
+    {
+      "interpretation": "retained live baseline winner prefers CPU retrieval helper over the more accelerator-heavy GPU retrieval lane",
+      "signal_id": "baseline_winner",
+      "value": 6506.124271004319,
+      "winner_backend_pattern": "npu->cpu->npu",
+      "winner_manifest_id": "multimodal-rag-mixed-cpu"
+    },
+    {
+      "interpretation": "measured bundle shows mixed CPU retrieval beating mixed GPU retrieval by a meaningful margin",
+      "signal_id": "gpu_vs_cpu_retrieval_speedup",
+      "value": 1.2490644701911413,
+      "winner_backend_pattern": "npu->cpu->npu",
+      "winner_manifest_id": "multimodal-rag-mixed-cpu"
+    },
+    {
+      "interpretation": "the same mixed CPU retrieval path stays stable under repeated mixed-stream pressure",
+      "signal_id": "mixed_stream_stability",
+      "value": 25.61973000609214,
+      "winner_backend_pattern": "npu->cpu->npu",
+      "winner_manifest_id": "multimodal-rag-mixed-cpu"
+    }
+  ],
+  "status": "pass",
+  "summary": {
+    "bounded_claim": "This is bounded NPU-pressure avoidance evidence, not a standalone concurrent accelerator contention microbenchmark."
+  }
+}

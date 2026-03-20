@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>KnobPilot measured_bundle acceptance</title>
+  <style>
+    body { font-family: sans-serif; margin: 2rem; line-height: 1.4; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 0.5rem; text-align: left; vertical-align: top; }
+    th { background: #f2f2f2; }
+    code { background: #f7f7f7; padding: 0.1rem 0.25rem; }
+  </style>
+</head>
+<body>
+  <h1>KnobPilot Measured Bundle Acceptance Report</h1>
+  <p>Overall status: <strong>pass</strong></p>
+  <p>Pass count: <strong>15</strong> | Fail count: <strong>0</strong></p>
+  <table>
+    <thead><tr><th>Check</th><th>Status</th><th>Expected</th><th>Observed</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr><td><code>stage_calibration_coverage</code></td><td>pass</td><td><code>["embeddinggemma.cpu", "embeddinggemma.gpu", "fastvlm.cpu", "fastvlm.npu", "gemma1b.cpu", "gemma1b.npu", "gemma270.cpu", "gemma270.npu", "whisper.cpu", "whisper.npu"]</code></td><td><code>["embeddinggemma.cpu", "embeddinggemma.gpu", "fastvlm.cpu", "fastvlm.npu", "gemma1b.cpu", "gemma1b.npu", "gemma270.cpu", "gemma270.npu", "whisper.cpu", "whisper.npu"]</code></td><td>All expected verified stage lanes must be present in calibration samples.</td></tr>
+      <tr><td><code>fastvlm_variant_observation_coverage</code></td><td>pass</td><td><code>["fastvlm.img512.tokens96.frames1", "fastvlm.img512.tokens128.frames1", "fastvlm.img512.tokens160.frames1", "fastvlm.img512.tokens192.frames1", "fastvlm.img512.tokens224.frames1", "fastvlm.img512.tokens256.frames1"]</code></td><td><code>["fastvlm.img512.tokens128.frames1", "fastvlm.img512.tokens160.frames1", "fastvlm.img512.tokens192.frames1", "fastvlm.img512.tokens224.frames1", "fastvlm.img512.tokens256.frames1", "fastvlm.img512.tokens96.frames1"]</code></td><td>All expected FastVLM visual-token sweep variants are present.</td></tr>
+      <tr><td><code>backend_matrix_model_coverage</code></td><td>pass</td><td><code>["FastVLM-0.5B", "Gemma3-1B-IT", "gemma-3-270m-it", "embeddinggemma-300m retrieval", "Whisper Tiny STT"]</code></td><td><code>["FastVLM-0.5B", "Gemma3-1B-IT", "Whisper Tiny STT", "embeddinggemma-300m retrieval", "gemma-3-270m-it"]</code></td><td>The verified backend matrix includes every retained model family.</td></tr>
+      <tr><td><code>simulator_status_scope</code></td><td>pass</td><td><code>"calibrated_variant_holdout_or_better"</code></td><td><code>"calibrated_variant_holdout"</code></td><td>The measured bundle must include variant holdout evidence, not only analytic stage backtests.</td></tr>
+      <tr><td><code>simulator_stage_verification_rows</code></td><td>pass</td><td><code>10</code></td><td><code>10</code></td><td>Stage verification rows cover all retained stage lanes.</td></tr>
+      <tr><td><code>simulator_variant_holdout_rows</code></td><td>pass</td><td><code>6</code></td><td><code>6</code></td><td>The simulator holdout includes the full current FastVLM variant sweep.</td></tr>
+      <tr><td><code>simulator_variant_best_match_rate</code></td><td>pass</td><td><code>1.0</code></td><td><code>1.0</code></td><td>The best predicted FastVLM variant matches the best observed variant.</td></tr>
+      <tr><td><code>simulator_variant_latency_mape</code></td><td>pass</td><td><code>"<= 0.35"</code></td><td><code>0.1744963212824348</code></td><td>Leave-one-out FastVLM variant holdout stays within the current latency error budget.</td></tr>
+      <tr><td><code>simulator_variant_top3_recall</code></td><td>pass</td><td><code>">= 1.0"</code></td><td><code>1.0</code></td><td>The calibrated holdout recovers the full observed FastVLM top-3 variant set.</td></tr>
+      <tr><td><code>scored_workload_coverage</code></td><td>pass</td><td><code>["vlm_one_shot", "voice_assistant", "multimodal_rag"]</code></td><td><code>["multimodal_rag", "vlm_one_shot", "voice_assistant"]</code></td><td>All retained workloads have selected manifests and scores.</td></tr>
+      <tr><td><code>selected_manifests_fully_calibrated</code></td><td>pass</td><td><code>3</code></td><td><code>3</code></td><td>Each selected workload manifest remains fully calibrated with no analytic-only stage fallback.</td></tr>
+      <tr><td><code>workload_comparison_coverage</code></td><td>pass</td><td><code>3</code></td><td><code>3</code></td><td>Each retained workload has a before/after comparison row.</td></tr>
+      <tr><td><code>workload_comparison_sanity</code></td><td>pass</td><td><code>{"all_failure_counts_zero": true, "all_speedups_positive": true}</code></td><td><code>{"all_failure_counts_zero": true, "all_speedups_positive": true}</code></td><td>Workload comparisons keep positive speedup math and zero counted failures.</td></tr>
+      <tr><td><code>workload_comparison_evidence_binding</code></td><td>pass</td><td><code>3</code></td><td><code>3</code></td><td>Every retained workload comparison is composed from measured stage evidence and exposes its provenance sources.</td></tr>
+      <tr><td><code>scheduler_robustness_scenarios</code></td><td>pass</td><td><code>4</code></td><td><code>4</code></td><td>The measured bundle includes the four configured robustness scenarios.</td></tr>
+    </tbody>
+  </table>
+</body>
+</html>

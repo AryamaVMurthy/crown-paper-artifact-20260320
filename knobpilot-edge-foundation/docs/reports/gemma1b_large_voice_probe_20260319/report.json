@@ -1,0 +1,200 @@
+{
+  "failing_policy_count": 3,
+  "policies": [
+    {
+      "cache_aware": true,
+      "description": "Current retained voice winner.",
+      "failed_step_id": "step-001-voice-cold",
+      "failure_reason": "Policy static_retained_voice selected manifest voice-assistant-hybrid-small for step step-001-voice-cold, and the device run failed with status error: Command failed with rc=1: adb install -r /home/aryamavmurthy/work/VLM_App/android-app/app/build/outputs/apk/debug/app-debug.apk\nSee log: /home/aryamavmurthy/work/VLM_App/android-app/app/build/outputs/apk/debug/install_app_debug.log",
+      "policy_id": "static_retained_voice",
+      "selection_mode": "static",
+      "status": "fail",
+      "step_count": 1,
+      "steps": [
+        {
+          "effective_hot_stage_ids_before": [],
+          "effective_warm_stage_states_before": [],
+          "energy_available": false,
+          "energy_mj": null,
+          "error": "Command failed with rc=1: adb install -r /home/aryamavmurthy/work/VLM_App/android-app/app/build/outputs/apk/debug/app-debug.apk\nSee log: /home/aryamavmurthy/work/VLM_App/android-app/app/build/outputs/apk/debug/install_app_debug.log",
+          "executed_preloads": [],
+          "fallback_reason": null,
+          "hot_stage_ids_after": [],
+          "mean_power_mw": null,
+          "measured_latency_ms": 0.0,
+          "oracle_best_latency_ms": null,
+          "oracle_best_manifest_id": null,
+          "planned_evictions": [],
+          "planned_preloads": [],
+          "predicted_latency_ms": 696.864,
+          "predicted_warm_stage_ids_after": [],
+          "prediction_error_ms": 696.864,
+          "preload_results": [],
+          "preload_skip_reason": null,
+          "preload_total_latency_ms": 0.0,
+          "queue_depth": 1,
+          "regret_ms": null,
+          "selected_bundle_kind": "serial",
+          "selected_estimate": {
+            "evidence_sources": [
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/benchmarks/stt_matrix_20260315/logs/whisperkit_cpu_connected_strict_20260315.log",
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/litert_matrix_20260315_status_workspace.md"
+            ],
+            "fully_calibrated": true,
+            "peak_memory_mb": 833.0,
+            "quality_score": 0.8556,
+            "total_latency_ms": 696.864,
+            "total_transfer_mb": 4.0
+          },
+          "selected_manifest_id": "voice-assistant-hybrid-small",
+          "selected_manifest_metadata": {
+            "policy": "support_aware"
+          },
+          "selected_policy_mode": "static",
+          "selected_resident_decisions": {},
+          "skipped_preloads": [],
+          "status": "error",
+          "step_id": "step-001-voice-cold",
+          "thermal_headroom": 0.8,
+          "tracked_hot_stage_ids_before": [],
+          "upcoming_stage_ids": [],
+          "warm_stage_states_after": [],
+          "workload_id": "voice_assistant"
+        }
+      ],
+      "total_latency_ms": 0.0,
+      "total_regret_ms": 0.0
+    },
+    {
+      "cache_aware": true,
+      "description": "Gemma1B large NPU voice lane probe.",
+      "failed_step_id": "step-001-voice-cold",
+      "failure_reason": "Policy static_large_gemma1b_npu selected manifest voice-assistant-npu-large for step step-001-voice-cold, and the device run failed with status error: Command failed with rc=1: adb install -r /home/aryamavmurthy/work/VLM_App/android-app/app/build/outputs/apk/debug/app-debug.apk\nSee log: /home/aryamavmurthy/work/VLM_App/android-app/app/build/outputs/apk/debug/install_app_debug.log",
+      "policy_id": "static_large_gemma1b_npu",
+      "selection_mode": "static",
+      "status": "fail",
+      "step_count": 1,
+      "steps": [
+        {
+          "effective_hot_stage_ids_before": [],
+          "effective_warm_stage_states_before": [],
+          "energy_available": false,
+          "energy_mj": null,
+          "error": "Command failed with rc=1: adb install -r /home/aryamavmurthy/work/VLM_App/android-app/app/build/outputs/apk/debug/app-debug.apk\nSee log: /home/aryamavmurthy/work/VLM_App/android-app/app/build/outputs/apk/debug/install_app_debug.log",
+          "executed_preloads": [],
+          "fallback_reason": null,
+          "hot_stage_ids_after": [],
+          "mean_power_mw": null,
+          "measured_latency_ms": 0.0,
+          "oracle_best_latency_ms": null,
+          "oracle_best_manifest_id": null,
+          "planned_evictions": [],
+          "planned_preloads": [],
+          "predicted_latency_ms": 4758.787,
+          "predicted_warm_stage_ids_after": [],
+          "prediction_error_ms": 4758.787,
+          "preload_results": [],
+          "preload_skip_reason": null,
+          "preload_total_latency_ms": 0.0,
+          "queue_depth": 1,
+          "regret_ms": null,
+          "selected_bundle_kind": "serial",
+          "selected_estimate": {
+            "evidence_sources": [
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/benchmarks/stt_matrix_20260315/logs/whisperkit_npu_connected_strict_20260315.log",
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/litert_matrix_20260315_status_workspace.md"
+            ],
+            "fully_calibrated": true,
+            "peak_memory_mb": 833.0,
+            "quality_score": 0.8556,
+            "total_latency_ms": 4758.787,
+            "total_transfer_mb": 4.0
+          },
+          "selected_manifest_id": "voice-assistant-npu-large",
+          "selected_manifest_metadata": {
+            "policy": "quality_first"
+          },
+          "selected_policy_mode": "static",
+          "selected_resident_decisions": {},
+          "skipped_preloads": [],
+          "status": "error",
+          "step_id": "step-001-voice-cold",
+          "thermal_headroom": 0.8,
+          "tracked_hot_stage_ids_before": [],
+          "upcoming_stage_ids": [],
+          "warm_stage_states_after": [],
+          "workload_id": "voice_assistant"
+        }
+      ],
+      "total_latency_ms": 0.0,
+      "total_regret_ms": 0.0
+    },
+    {
+      "cache_aware": true,
+      "description": "Gemma1B large CPU voice lane probe.",
+      "failed_step_id": "step-001-voice-cold",
+      "failure_reason": "Policy static_large_gemma1b_cpu selected manifest voice-assistant-cpu-large for step step-001-voice-cold, and the device run failed with status error: Command failed with rc=1: adb install -r /home/aryamavmurthy/work/VLM_App/android-app/app/build/outputs/apk/debug/app-debug.apk\nSee log: /home/aryamavmurthy/work/VLM_App/android-app/app/build/outputs/apk/debug/install_app_debug.log",
+      "policy_id": "static_large_gemma1b_cpu",
+      "selection_mode": "static",
+      "status": "fail",
+      "step_count": 1,
+      "steps": [
+        {
+          "effective_hot_stage_ids_before": [],
+          "effective_warm_stage_states_before": [],
+          "energy_available": false,
+          "energy_mj": null,
+          "error": "Command failed with rc=1: adb install -r /home/aryamavmurthy/work/VLM_App/android-app/app/build/outputs/apk/debug/app-debug.apk\nSee log: /home/aryamavmurthy/work/VLM_App/android-app/app/build/outputs/apk/debug/install_app_debug.log",
+          "executed_preloads": [],
+          "fallback_reason": null,
+          "hot_stage_ids_after": [],
+          "mean_power_mw": null,
+          "measured_latency_ms": 0.0,
+          "oracle_best_latency_ms": null,
+          "oracle_best_manifest_id": null,
+          "planned_evictions": [],
+          "planned_preloads": [],
+          "predicted_latency_ms": 3167.5908,
+          "predicted_warm_stage_ids_after": [],
+          "prediction_error_ms": 3167.5908,
+          "preload_results": [],
+          "preload_skip_reason": null,
+          "preload_total_latency_ms": 0.0,
+          "queue_depth": 1,
+          "regret_ms": null,
+          "selected_bundle_kind": "serial",
+          "selected_estimate": {
+            "evidence_sources": [
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/benchmarks/stt_matrix_20260315/logs/whisperkit_cpu_connected_strict_20260315.log",
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/litert_matrix_20260315_status_workspace.md"
+            ],
+            "fully_calibrated": true,
+            "peak_memory_mb": 1864.7,
+            "quality_score": 0.8556,
+            "total_latency_ms": 3167.5908,
+            "total_transfer_mb": 4.0
+          },
+          "selected_manifest_id": "voice-assistant-cpu-large",
+          "selected_manifest_metadata": {
+            "policy": "static_quality"
+          },
+          "selected_policy_mode": "static",
+          "selected_resident_decisions": {},
+          "skipped_preloads": [],
+          "status": "error",
+          "step_id": "step-001-voice-cold",
+          "thermal_headroom": 0.8,
+          "tracked_hot_stage_ids_before": [],
+          "upcoming_stage_ids": [],
+          "warm_stage_states_after": [],
+          "workload_id": "voice_assistant"
+        }
+      ],
+      "total_latency_ms": 0.0,
+      "total_regret_ms": 0.0
+    }
+  ],
+  "policy_count": 3,
+  "status": "pass",
+  "stream_length": 1
+}

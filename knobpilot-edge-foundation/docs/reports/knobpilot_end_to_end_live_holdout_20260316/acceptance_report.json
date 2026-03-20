@@ -1,0 +1,542 @@
+{
+  "checks": [
+    {
+      "check_id": "stage_calibration_coverage",
+      "detail": "All expected verified stage lanes must be present in calibration samples.",
+      "expected": [
+        "embeddinggemma.cpu",
+        "embeddinggemma.gpu",
+        "fastvlm.cpu",
+        "fastvlm.npu",
+        "gemma1b.cpu",
+        "gemma1b.npu",
+        "gemma270.cpu",
+        "gemma270.npu",
+        "whisper.cpu",
+        "whisper.npu"
+      ],
+      "observed": [
+        "embeddinggemma.cpu",
+        "embeddinggemma.gpu",
+        "fastvlm.cpu",
+        "fastvlm.npu",
+        "gemma1b.cpu",
+        "gemma1b.npu",
+        "gemma270.cpu",
+        "gemma270.npu",
+        "whisper.cpu",
+        "whisper.npu"
+      ],
+      "status": "pass"
+    },
+    {
+      "check_id": "fastvlm_variant_observation_coverage",
+      "detail": "All expected FastVLM visual-token sweep variants are present.",
+      "expected": [
+        "fastvlm.img512.tokens96.frames1",
+        "fastvlm.img512.tokens128.frames1",
+        "fastvlm.img512.tokens160.frames1",
+        "fastvlm.img512.tokens192.frames1",
+        "fastvlm.img512.tokens224.frames1",
+        "fastvlm.img512.tokens256.frames1"
+      ],
+      "observed": [
+        "fastvlm.img512.tokens128.frames1",
+        "fastvlm.img512.tokens160.frames1",
+        "fastvlm.img512.tokens192.frames1",
+        "fastvlm.img512.tokens224.frames1",
+        "fastvlm.img512.tokens256.frames1",
+        "fastvlm.img512.tokens96.frames1"
+      ],
+      "status": "pass"
+    },
+    {
+      "check_id": "backend_matrix_model_coverage",
+      "detail": "The verified backend matrix includes every retained model family.",
+      "expected": [
+        "FastVLM-0.5B",
+        "Gemma3-1B-IT",
+        "gemma-3-270m-it",
+        "embeddinggemma-300m retrieval",
+        "Whisper Tiny STT"
+      ],
+      "observed": [
+        "FastVLM-0.5B",
+        "Gemma3-1B-IT",
+        "Whisper Tiny STT",
+        "embeddinggemma-300m retrieval",
+        "gemma-3-270m-it"
+      ],
+      "status": "pass"
+    },
+    {
+      "check_id": "simulator_status_scope",
+      "detail": "The measured bundle must include variant holdout evidence, not only analytic stage backtests.",
+      "expected": "calibrated_variant_holdout_or_better",
+      "observed": "calibrated_variant_holdout",
+      "status": "pass"
+    },
+    {
+      "check_id": "simulator_stage_verification_rows",
+      "detail": "Stage verification rows cover all retained stage lanes.",
+      "expected": 10,
+      "observed": 10,
+      "status": "pass"
+    },
+    {
+      "check_id": "simulator_variant_holdout_rows",
+      "detail": "The simulator holdout includes the full current FastVLM variant sweep.",
+      "expected": 6,
+      "observed": 6,
+      "status": "pass"
+    },
+    {
+      "check_id": "simulator_variant_best_match_rate",
+      "detail": "The best predicted FastVLM variant matches the best observed variant.",
+      "expected": 1.0,
+      "observed": 1.0,
+      "status": "pass"
+    },
+    {
+      "check_id": "simulator_variant_latency_mape",
+      "detail": "Leave-one-out FastVLM variant holdout stays within the current latency error budget.",
+      "expected": "<= 0.35",
+      "observed": 0.1744963212824348,
+      "status": "pass"
+    },
+    {
+      "check_id": "simulator_variant_top3_recall",
+      "detail": "The calibrated holdout recovers the full observed FastVLM top-3 variant set.",
+      "expected": ">= 1.0",
+      "observed": 1.0,
+      "status": "pass"
+    },
+    {
+      "check_id": "scored_workload_coverage",
+      "detail": "All retained workloads have selected manifests and scores.",
+      "expected": [
+        "vlm_one_shot",
+        "voice_assistant",
+        "multimodal_rag"
+      ],
+      "observed": [
+        "multimodal_rag",
+        "vlm_one_shot",
+        "voice_assistant"
+      ],
+      "status": "pass"
+    },
+    {
+      "check_id": "selected_manifests_fully_calibrated",
+      "detail": "Each selected workload manifest remains fully calibrated with no analytic-only stage fallback.",
+      "expected": 3,
+      "observed": 3,
+      "status": "pass"
+    },
+    {
+      "check_id": "workload_comparison_coverage",
+      "detail": "Each retained workload has a before/after comparison row.",
+      "expected": 3,
+      "observed": 3,
+      "status": "pass"
+    },
+    {
+      "check_id": "workload_comparison_sanity",
+      "detail": "Workload comparisons keep positive speedup math and zero counted failures.",
+      "expected": {
+        "all_failure_counts_zero": true,
+        "all_speedups_positive": true
+      },
+      "observed": {
+        "all_failure_counts_zero": true,
+        "all_speedups_positive": true
+      },
+      "status": "pass"
+    },
+    {
+      "check_id": "workload_comparison_evidence_binding",
+      "detail": "Every retained workload comparison is composed from measured stage evidence and exposes its provenance sources.",
+      "expected": 3,
+      "observed": 3,
+      "status": "pass"
+    },
+    {
+      "check_id": "scheduler_robustness_scenarios",
+      "detail": "The measured bundle includes the four configured robustness scenarios.",
+      "expected": 4,
+      "observed": 4,
+      "status": "pass"
+    },
+    {
+      "check_id": "autoresearch_loop_budget",
+      "detail": "The bounded autoresearch ledger preserves the requested minimum 25 loops.",
+      "expected": 25,
+      "observed": 25,
+      "status": "pass"
+    },
+    {
+      "check_id": "autoresearch_measurement_required_budget",
+      "detail": "The current repo-seeded measured run stays evidence-backed for every bounded loop.",
+      "expected": 0,
+      "observed": 0,
+      "status": "pass"
+    },
+    {
+      "check_id": "autoresearch_evidence_binding",
+      "detail": "Every non-paused autoresearch loop cites explicit evidence in idea, experiment, and implementation delta.",
+      "expected": 0,
+      "observed": 0,
+      "status": "pass"
+    },
+    {
+      "check_id": "interval_schedule_loop_budget",
+      "detail": "The 10-minute interval schedule preserves the requested minimum 25 loops.",
+      "expected": 25,
+      "observed": 25,
+      "status": "pass"
+    },
+    {
+      "check_id": "interval_schedule_measurement_required_budget",
+      "detail": "The current interval schedule remains evidence-backed for every scheduled loop.",
+      "expected": 0,
+      "observed": 0,
+      "status": "pass"
+    },
+    {
+      "check_id": "interval_schedule_evidence_binding",
+      "detail": "Every scheduled research loop cites explicit evidence in idea, experiment, and implementation delta.",
+      "expected": 0,
+      "observed": 0,
+      "status": "pass"
+    },
+    {
+      "check_id": "interval_schedule_spacing",
+      "detail": "Scheduled interval timestamps stay aligned to the configured minute spacing.",
+      "expected": 10,
+      "observed": 10,
+      "status": "pass"
+    },
+    {
+      "check_id": "live_device_holdout_run_budget",
+      "detail": "The repeated live-device holdout includes at least two sequential runs.",
+      "expected": ">= 2",
+      "observed": 2,
+      "status": "pass"
+    },
+    {
+      "check_id": "live_device_holdout_run_passes",
+      "detail": "Every repeated live-device run finished successfully.",
+      "expected": [
+        "pass",
+        "pass"
+      ],
+      "observed": [
+        "pass",
+        "pass"
+      ],
+      "status": "pass"
+    },
+    {
+      "check_id": "live_device_holdout_workload_stability",
+      "detail": "Repeated live-device workload outputs remain stable across the holdout runs.",
+      "expected": "all workloads all_pass=true and stable_output=true",
+      "observed": [
+        {
+          "all_pass": true,
+          "stable_output": true,
+          "workload_id": "multimodal_rag"
+        },
+        {
+          "all_pass": true,
+          "stable_output": true,
+          "workload_id": "vlm_one_shot"
+        },
+        {
+          "all_pass": true,
+          "stable_output": true,
+          "workload_id": "voice_assistant"
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "check_id": "live_device_holdout_workload_semantic_passes",
+      "detail": "Repeated live-device workload reports remain semantically valid across the holdout runs.",
+      "expected": "all workloads all_semantic_pass=true",
+      "observed": [
+        {
+          "all_semantic_pass": true,
+          "semantic_pass_count": 2,
+          "workload_id": "multimodal_rag"
+        },
+        {
+          "all_semantic_pass": true,
+          "semantic_pass_count": 2,
+          "workload_id": "vlm_one_shot"
+        },
+        {
+          "all_semantic_pass": true,
+          "semantic_pass_count": 2,
+          "workload_id": "voice_assistant"
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "check_id": "live_device_holdout_stage_probe_stability",
+      "detail": "Repeated live-device stage probes remain stable across the holdout runs.",
+      "expected": "all stage probes all_pass=true and stable_output=true",
+      "observed": [
+        {
+          "all_pass": true,
+          "stable_output": true,
+          "stage_id": "embeddinggemma.cpu"
+        },
+        {
+          "all_pass": true,
+          "stable_output": true,
+          "stage_id": "embeddinggemma.gpu"
+        },
+        {
+          "all_pass": true,
+          "stable_output": true,
+          "stage_id": "fastvlm.npu"
+        },
+        {
+          "all_pass": true,
+          "stable_output": true,
+          "stage_id": "gemma270.cpu"
+        },
+        {
+          "all_pass": true,
+          "stable_output": true,
+          "stage_id": "gemma270.npu"
+        },
+        {
+          "all_pass": true,
+          "stable_output": true,
+          "stage_id": "whisper.cpu"
+        },
+        {
+          "all_pass": true,
+          "stable_output": true,
+          "stage_id": "whisper.npu"
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "check_id": "live_device_holdout_quality_suite_stability",
+      "detail": "Repeated live-device quality-suite cases remain stable across the holdout runs.",
+      "expected": "all quality cases all_pass=true and stable_output=true",
+      "observed": [
+        {
+          "all_pass": true,
+          "case_id": "multimodal_rag.caption_mentions_dog",
+          "stable_output": true
+        },
+        {
+          "all_pass": true,
+          "case_id": "multimodal_rag.caption_mentions_man",
+          "stable_output": true
+        },
+        {
+          "all_pass": true,
+          "case_id": "multimodal_rag.vision_encoder_hardware",
+          "stable_output": true
+        },
+        {
+          "all_pass": true,
+          "case_id": "vlm_one_shot.caption_mentions_dog",
+          "stable_output": true
+        },
+        {
+          "all_pass": true,
+          "case_id": "vlm_one_shot.caption_mentions_man",
+          "stable_output": true
+        },
+        {
+          "all_pass": true,
+          "case_id": "vlm_one_shot.caption_mentions_suit",
+          "stable_output": true
+        },
+        {
+          "all_pass": true,
+          "case_id": "vlm_one_shot.caption_shirt_color",
+          "stable_output": true
+        },
+        {
+          "all_pass": true,
+          "case_id": "voice_assistant.contains_begin",
+          "stable_output": true
+        },
+        {
+          "all_pass": true,
+          "case_id": "voice_assistant.statement_ends_with_fella",
+          "stable_output": true
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "check_id": "live_device_holdout_gqa_slice_stability",
+      "detail": "Repeated live-device GQA slice cases remain stable across the holdout runs.",
+      "expected": "all GQA slice cases all_pass=true and stable_output=true",
+      "observed": [
+        {
+          "all_pass": true,
+          "case_id": "gqa.001017606",
+          "stable_output": true
+        },
+        {
+          "all_pass": true,
+          "case_id": "gqa.07429187",
+          "stable_output": true
+        },
+        {
+          "all_pass": true,
+          "case_id": "gqa.10579961",
+          "stable_output": true
+        },
+        {
+          "all_pass": true,
+          "case_id": "gqa.11734253",
+          "stable_output": true
+        },
+        {
+          "all_pass": true,
+          "case_id": "gqa.16648936",
+          "stable_output": true
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "check_id": "live_device_holdout_gqa_study_minimum_accuracy",
+      "detail": "Repeated live-device GQA study runs stay above the measured minimum accuracy floor.",
+      "expected": {
+        "accuracy_min": ">= 0.55",
+        "status": "pass"
+      },
+      "observed": {
+        "accuracy_mean": 0.6,
+        "accuracy_min": 0.6,
+        "minimum_accuracy": 0.55,
+        "status": "pass"
+      },
+      "status": "pass"
+    },
+    {
+      "check_id": "live_device_holdout_gqa_study_stability",
+      "detail": "Repeated live-device GQA study cases remain output-stable and correctness-stable across the holdout runs.",
+      "expected": "all GQA study cases stable_output=true and stable_correctness=true",
+      "observed": [
+        {
+          "case_id": "gqa_study.001017606",
+          "stable_correctness": true,
+          "stable_output": true
+        },
+        {
+          "case_id": "gqa_study.00581491",
+          "stable_correctness": true,
+          "stable_output": true
+        },
+        {
+          "case_id": "gqa_study.00803712",
+          "stable_correctness": true,
+          "stable_output": true
+        },
+        {
+          "case_id": "gqa_study.01109414",
+          "stable_correctness": true,
+          "stable_output": true
+        },
+        {
+          "case_id": "gqa_study.02112498",
+          "stable_correctness": true,
+          "stable_output": true
+        },
+        {
+          "case_id": "gqa_study.02497729",
+          "stable_correctness": true,
+          "stable_output": true
+        },
+        {
+          "case_id": "gqa_study.02813110",
+          "stable_correctness": true,
+          "stable_output": true
+        },
+        {
+          "case_id": "gqa_study.03993870",
+          "stable_correctness": true,
+          "stable_output": true
+        },
+        {
+          "case_id": "gqa_study.06460482",
+          "stable_correctness": true,
+          "stable_output": true
+        },
+        {
+          "case_id": "gqa_study.07429187",
+          "stable_correctness": true,
+          "stable_output": true
+        },
+        {
+          "case_id": "gqa_study.07877676",
+          "stable_correctness": true,
+          "stable_output": true
+        },
+        {
+          "case_id": "gqa_study.10579961",
+          "stable_correctness": true,
+          "stable_output": true
+        },
+        {
+          "case_id": "gqa_study.11734253",
+          "stable_correctness": true,
+          "stable_output": true
+        },
+        {
+          "case_id": "gqa_study.12278875",
+          "stable_correctness": true,
+          "stable_output": true
+        },
+        {
+          "case_id": "gqa_study.12603227",
+          "stable_correctness": true,
+          "stable_output": true
+        },
+        {
+          "case_id": "gqa_study.13326990",
+          "stable_correctness": true,
+          "stable_output": true
+        },
+        {
+          "case_id": "gqa_study.14146980",
+          "stable_correctness": true,
+          "stable_output": true
+        },
+        {
+          "case_id": "gqa_study.14195512",
+          "stable_correctness": true,
+          "stable_output": true
+        },
+        {
+          "case_id": "gqa_study.16648936",
+          "stable_correctness": true,
+          "stable_output": true
+        },
+        {
+          "case_id": "gqa_study.18396952",
+          "stable_correctness": true,
+          "stable_output": true
+        }
+      ],
+      "status": "pass"
+    }
+  ],
+  "fail_count": 0,
+  "overall_status": "pass",
+  "pass_count": 31,
+  "scope": "end_to_end"
+}

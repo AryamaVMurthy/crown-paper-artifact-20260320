@@ -1,0 +1,81 @@
+{
+  "failing_policy_count": 1,
+  "policies": [
+    {
+      "cache_aware": true,
+      "description": "legacy bounded scheduler",
+      "failed_step_id": "step-001-voice-cold",
+      "failure_reason": "Policy scheduler_support_cache_aware selected manifest voice-assistant-hybrid-small for step step-001-voice-cold, and the device run failed with status error: Whisper instrumentation completed but did not emit both CPU and NPU transcript lines after explicit app-state reset. See log: /home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/resident_scheduler_compare_voice_repeat_hot_guarded_holdout_20260318/legacy/runs/run_003/logs/scheduler_support_cache_aware/step-001-voice-cold/voice-assistant-hybrid-small/voice-assistant-hybrid-small_whisper_bundle.log. Remediation: inspect the captured logcat for partial execution, native crashes, or missing model seeds.",
+      "policy_id": "scheduler_support_cache_aware",
+      "selection_mode": "scheduler",
+      "status": "fail",
+      "step_count": 1,
+      "steps": [
+        {
+          "effective_hot_stage_ids_before": [],
+          "effective_warm_stage_states_before": [],
+          "energy_available": false,
+          "energy_mj": null,
+          "error": "Whisper instrumentation completed but did not emit both CPU and NPU transcript lines after explicit app-state reset. See log: /home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/resident_scheduler_compare_voice_repeat_hot_guarded_holdout_20260318/legacy/runs/run_003/logs/scheduler_support_cache_aware/step-001-voice-cold/voice-assistant-hybrid-small/voice-assistant-hybrid-small_whisper_bundle.log. Remediation: inspect the captured logcat for partial execution, native crashes, or missing model seeds.",
+          "executed_preloads": [],
+          "fallback_reason": null,
+          "hot_stage_ids_after": [],
+          "mean_power_mw": null,
+          "measured_latency_ms": 0.0,
+          "oracle_best_latency_ms": null,
+          "oracle_best_manifest_id": null,
+          "planned_evictions": [],
+          "planned_preloads": [
+            "whisper.npu"
+          ],
+          "predicted_latency_ms": 696.864,
+          "predicted_warm_stage_ids_after": [
+            "whisper.cpu",
+            "gemma270.npu",
+            "whisper.npu"
+          ],
+          "prediction_error_ms": 696.864,
+          "preload_results": [],
+          "preload_skip_reason": null,
+          "preload_total_latency_ms": 0.0,
+          "queue_depth": 1,
+          "regret_ms": null,
+          "selected_bundle_kind": "serial_with_preload",
+          "selected_estimate": {
+            "evidence_sources": [
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/benchmarks/stt_matrix_20260315/logs/whisperkit_cpu_connected_strict_20260315.log",
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/litert_matrix_20260315_status_workspace.md"
+            ],
+            "fully_calibrated": true,
+            "peak_memory_mb": 833.0,
+            "quality_score": 0.8556,
+            "total_latency_ms": 696.864,
+            "total_transfer_mb": 4.0
+          },
+          "selected_manifest_id": "voice-assistant-hybrid-small",
+          "selected_manifest_metadata": {
+            "policy": "support_aware"
+          },
+          "selected_policy_mode": "scheduler",
+          "skipped_preloads": [],
+          "status": "error",
+          "step_id": "step-001-voice-cold",
+          "thermal_headroom": 0.8,
+          "tracked_hot_stage_ids_before": [],
+          "upcoming_stage_ids": [
+            "whisper.cpu",
+            "gemma270.npu",
+            "whisper.npu"
+          ],
+          "warm_stage_states_after": [],
+          "workload_id": "voice_assistant"
+        }
+      ],
+      "total_latency_ms": 0.0,
+      "total_regret_ms": 0.0
+    }
+  ],
+  "policy_count": 1,
+  "status": "pass",
+  "stream_length": 3
+}

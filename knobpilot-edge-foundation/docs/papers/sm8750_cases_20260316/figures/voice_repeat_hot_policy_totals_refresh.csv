@@ -1,0 +1,5 @@
+policy_id,status,total_latency_ms,total_regret_ms
+scheduler_support_cache_aware,pass,1979.384,0.0
+scheduler_support_cache_oblivious,pass,1999.096,0.0
+scheduler_support_oblivious,pass,2000.394,0.0
+static_isolated_best,pass,2001.109,0.0

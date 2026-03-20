@@ -1,0 +1,4 @@
+workload_id,baseline_label,baseline_latency_ms,candidate_label,candidate_latency_ms,latency_speedup
+vlm_one_shot,vlm-one-shot-cpu-small,4847.4896,vlm-one-shot-cpu-small,4847.4896,1.0
+voice_assistant,voice-assistant-cpu-small,1138.4262,voice-assistant-hybrid-small,680.864,1.6720317126474598
+multimodal_rag,multimodal-rag-mixed-gpu,8456.618,multimodal-rag-mixed-cpu,6770.3615,1.2490644701911413

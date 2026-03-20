@@ -1,0 +1,2 @@
+bucket_id,scenario_count,stable_workload_count,mean_pressure_delta_pct,interpretation
+pressure_sensitivity,4,3,0.01081432960176924,queue/thermal pressure changes latency modestly but keeps retained winners stable

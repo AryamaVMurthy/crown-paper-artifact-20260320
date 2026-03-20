@@ -1,0 +1,13 @@
+evidence_class,headline_speedup,interpretation,state_regime,winner_backend_family,winner_id,winner_latency_ms,workload_id
+direct_live,1.0,retained bounded live baseline winner,cold_cache,cpu,vlm-one-shot-cpu-small,4847.489641993889,vlm_one_shot
+direct_live,2.28613335409497,retained bounded live baseline winner,cold_cache,heterogeneous_cpu_npu,voice-assistant-hybrid-small,644.907,voice_assistant
+direct_live,1.267771160437528,retained bounded live baseline winner,cold_cache,heterogeneous_npu_cpu_npu,multimodal-rag-mixed-cpu,6506.124271004319,multimodal_rag
+direct_live,0.9629835896901878,direct isolated warm-state winner among retained VLM manifests,warm_cache,cpu,vlm-one-shot-cpu-small,5004.642251005862,vlm_one_shot
+direct_live,1.0,direct repeated reset winner among retained VLM manifests,true_reset,npu_only,vlm-one-shot-npu-small,5637.013664803817,vlm_one_shot
+direct_live,0.9912171072607496,voice winner remains unchanged under isolated warm-state study,warm_cache,heterogeneous_cpu_npu,voice-assistant-hybrid-small,666.9214999999999,voice_assistant
+modeled_profile,2.194209845395368,profile-search thermal-pressure winner,thermal_pressure,heterogeneous_npu_cpu_npu,multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk16.rerank8.chunk256__gemma1b.npu@gemma.beam4.ctx1024.out128,2883.153204,multimodal_rag
+modeled_profile,2.063372001316215,profile-search thermal-pressure winner,thermal_pressure,cpu,vlm_one_shot__fastvlm.cpu@fastvlm.img384.tokens256.frames1,2359.966908,vlm_one_shot
+modeled_profile,3.0300337609890655,profile-search thermal-pressure winner,thermal_pressure,heterogeneous_cpu_npu,voice_assistant__whisper.cpu@whisper.chunk2.overlap_medium__gemma1b.npu@gemma.beam2.ctx1024.out128,390.235309,voice_assistant
+modeled_profile,8.534493198983379,profile-search warm-cache headroom winner,warm_cache_headroom,heterogeneous_npu_cpu_npu,multimodal_rag__fastvlm.npu@fastvlm.img512.tokens96.frames1__embeddinggemma.cpu@embedding.topk16.rerank8.chunk256__gemma270.npu@gemma.beam4.ctx1024.out128,733.522542,multimodal_rag
+modeled_profile,19.276353685973373,profile-search warm-cache headroom winner,warm_cache_headroom,npu_only,vlm_one_shot__fastvlm.npu@fastvlm.img512.tokens96.frames1,251.473371,vlm_one_shot
+modeled_profile,3.32241547537627,profile-search warm-cache headroom winner,warm_cache_headroom,heterogeneous_cpu_npu,voice_assistant__whisper.cpu@whisper.chunk2.overlap_medium__gemma270.npu@gemma.beam2.ctx1024.out128,342.65015,voice_assistant

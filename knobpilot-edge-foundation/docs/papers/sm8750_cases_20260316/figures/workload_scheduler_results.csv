@@ -1,0 +1,4 @@
+workload_id,scheduler_manifest,scheduler_latency_ms,baseline_label,baseline_latency_ms,speedup_vs_baseline,prediction_error_ms,regret_ms,predicted_latency_ms,abs_error_pct
+vlm_one_shot,vlm-one-shot-cpu-small,4847.489641993889,static_cpu,4847.489641993889,1.0,35.77735800611117,0.0,4883.267,0.7380595039579102
+voice_assistant,voice-assistant-hybrid-small,644.907,static_cpu,1474.343402989325,2.28613335409497,51.956999999999994,0.0,696.864,8.056510473603169
+multimodal_rag,multimodal-rag-mixed-cpu,6506.124271004319,best_alternative,8248.27671700191,1.267771160437528,288.2372289956811,0.0,6794.3615,4.430244750784438

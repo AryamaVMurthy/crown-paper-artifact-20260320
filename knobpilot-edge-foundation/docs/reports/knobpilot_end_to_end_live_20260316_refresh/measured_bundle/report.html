@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>KnobPilot Measured Bundle</title>
+  <style>
+    body { font-family: sans-serif; margin: 2rem; line-height: 1.4; }
+    table { border-collapse: collapse; width: 100%; margin-bottom: 1.5rem; }
+    th, td { border: 1px solid #ccc; padding: 0.5rem; text-align: left; }
+    th { background: #f2f2f2; }
+    code { background: #f7f7f7; padding: 0.1rem 0.25rem; }
+  </style>
+</head>
+<body>
+  <h1>KnobPilot Measured Bundle</h1>
+  <p>Calibration samples: <strong>18</strong></p>
+  <p>FastVLM variant observations: <strong>6</strong></p>
+  <p>Open problems: <strong>5</strong></p>
+  <p>Stage verification rows: <strong>10</strong></p>
+  <p>Variant latency MAPE: <strong>0.1744963212824348</strong></p>
+  <p>Variant top-3 recall: <strong>1.0</strong></p>
+  <h2>Default Workloads</h2>
+  <ul>
+    <li><code>vlm_one_shot</code>: <code>fastvlm.npu@fastvlm.img512.tokens96.frames1</code></li>
+    <li><code>voice_assistant</code>: <code>whisper.cpu@whisper.chunk1.overlap_small</code>, <code>gemma270.npu@gemma.greedy.ctx1024.out32</code></li>
+    <li><code>multimodal_rag</code>: <code>fastvlm.npu@fastvlm.img512.tokens96.frames1</code>, <code>embeddinggemma.gpu@embedding.topk8.rerank4.chunk256</code>, <code>gemma270.npu@gemma.greedy.ctx1024.out32</code></li>
+  </ul>
+  <h2>Workload Comparisons</h2>
+  <table>
+    <thead><tr><th>Workload</th><th>Baseline</th><th>Candidate</th><th>Latency speedup</th><th>Quality delta</th><th>Memory delta MB</th></tr></thead>
+    <tbody>
+      <tr><td><code>vlm_one_shot</code></td><td><code>vlm-one-shot-cpu-small</code></td><td><code>vlm-one-shot-cpu-small</code></td><td>1.000x</td><td>0.0000</td><td>0.0000</td></tr>
+      <tr><td><code>voice_assistant</code></td><td><code>voice-assistant-cpu-small</code></td><td><code>voice-assistant-hybrid-small</code></td><td>1.672x</td><td>0.0000</td><td>0.0000</td></tr>
+      <tr><td><code>multimodal_rag</code></td><td><code>multimodal-rag-mixed-gpu</code></td><td><code>multimodal-rag-mixed-cpu</code></td><td>1.249x</td><td>0.0000</td><td>0.0000</td></tr>
+    </tbody>
+  </table>
+  <h2>Scored Workloads</h2>
+  <table>
+    <thead><tr><th>Workload</th><th>Selected manifest</th><th>Score</th><th>Latency ms</th></tr></thead>
+    <tbody>
+      <tr><td><code>vlm_one_shot</code></td><td><code>vlm-one-shot-cpu-small</code></td><td>-159.3365</td><td>4847.4896</td></tr>
+      <tr><td><code>voice_assistant</code></td><td><code>voice-assistant-hybrid-small</code></td><td>46.3868</td><td>680.8640</td></tr>
+      <tr><td><code>multimodal_rag</code></td><td><code>multimodal-rag-mixed-cpu</code></td><td>-268.0901</td><td>6770.3615</td></tr>
+    </tbody>
+  </table>
+</body>
+</html>

@@ -1,0 +1,9 @@
+policy_id,step_id,selected_manifest_id,measured_latency_ms,regret_ms
+scheduler_support_cache_aware,step-002-voice-reset,voice-assistant-hybrid-small,689.295,0.0
+scheduler_support_cache_aware,step-003-voice-reset,voice-assistant-hybrid-small,677.298,0.0
+scheduler_support_cache_oblivious,step-002-voice-reset,voice-assistant-hybrid-small,666.302,0.0
+scheduler_support_cache_oblivious,step-003-voice-reset,voice-assistant-hybrid-small,671.072,0.0
+scheduler_support_oblivious,step-002-voice-reset,voice-assistant-hybrid-small,663.618,0.0
+scheduler_support_oblivious,step-003-voice-reset,voice-assistant-hybrid-small,675.795,0.0
+static_isolated_best,step-002-voice-reset,voice-assistant-hybrid-small,677.624,0.0
+static_isolated_best,step-003-voice-reset,voice-assistant-hybrid-small,674.367,0.0

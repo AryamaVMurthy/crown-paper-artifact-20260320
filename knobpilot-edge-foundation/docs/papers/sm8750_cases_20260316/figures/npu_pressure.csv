@@ -1,0 +1,4 @@
+interpretation,signal_id,value,winner_backend_pattern,winner_manifest_id
+retained live baseline winner prefers CPU retrieval helper over the more accelerator-heavy GPU retrieval lane,baseline_winner,6506.124271004319,npu->cpu->npu,multimodal-rag-mixed-cpu
+measured bundle shows mixed CPU retrieval beating mixed GPU retrieval by a meaningful margin,gpu_vs_cpu_retrieval_speedup,1.2490644701911413,npu->cpu->npu,multimodal-rag-mixed-cpu
+the same mixed CPU retrieval path stays stable under repeated mixed-stream pressure,mixed_stream_stability,25.61973000609214,npu->cpu->npu,multimodal-rag-mixed-cpu

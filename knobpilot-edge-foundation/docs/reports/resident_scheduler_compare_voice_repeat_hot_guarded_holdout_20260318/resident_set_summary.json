@@ -1,0 +1,149 @@
+{
+  "status": "fail",
+  "repeat_count": 3,
+  "pass_count": 1,
+  "fail_count": 2,
+  "policy_count": 1,
+  "runs": [
+    {
+      "run_id": "run_001",
+      "status": "fail",
+      "policy_count": 1,
+      "failing_policy_count": 1
+    },
+    {
+      "run_id": "run_002",
+      "status": "fail",
+      "policy_count": 1,
+      "failing_policy_count": 1
+    },
+    {
+      "run_id": "run_003",
+      "status": "pass",
+      "policy_count": 1,
+      "failing_policy_count": 0
+    }
+  ],
+  "policies": [
+    {
+      "policy_id": "scheduler_support_cache_aware",
+      "selection_mode": "scheduler",
+      "cache_aware": true,
+      "description": "guarded validated cache tuner",
+      "repeat_count": 3,
+      "pass_count": 1,
+      "fail_count": 2,
+      "all_pass": false,
+      "pass_rate": 0.3333333333333333,
+      "total_latency_ms": {
+        "min": 1988.219,
+        "max": 1988.219,
+        "mean": 1988.219
+      },
+      "total_regret_ms": {
+        "min": 0.0,
+        "max": 0.0,
+        "mean": 0.0
+      },
+      "failed_step_ids": [
+        "step-001-voice-cold"
+      ],
+      "failure_reasons": [
+        "Policy scheduler_support_cache_aware selected manifest voice-assistant-hybrid-small for step step-001-voice-cold, and the device run failed with status error: Whisper instrumentation completed but did not emit both CPU and NPU transcript lines after explicit app-state reset. See log: /home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/resident_scheduler_compare_voice_repeat_hot_guarded_holdout_20260318/resident_set/runs/run_001/logs/scheduler_support_cache_aware/step-001-voice-cold/voice-assistant-hybrid-small/voice-assistant-hybrid-small_whisper_bundle.log. Remediation: inspect the captured logcat for partial execution, native crashes, or missing model seeds.",
+        "Policy scheduler_support_cache_aware selected manifest voice-assistant-hybrid-small for step step-001-voice-cold, and the device run failed with status error: Whisper instrumentation completed but did not emit both CPU and NPU transcript lines after explicit app-state reset. See log: /home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/resident_scheduler_compare_voice_repeat_hot_guarded_holdout_20260318/resident_set/runs/run_002/logs/scheduler_support_cache_aware/step-001-voice-cold/voice-assistant-hybrid-small/voice-assistant-hybrid-small_whisper_bundle.log. Remediation: inspect the captured logcat for partial execution, native crashes, or missing model seeds."
+      ],
+      "oracle_flip_count": 0,
+      "oracle_observation_count": 0,
+      "oracle_flip_rate": null,
+      "steps": [
+        {
+          "step_id": "step-001-voice-cold",
+          "workload_id": "voice_assistant",
+          "repeat_count": 3,
+          "pass_count": 1,
+          "fail_count": 2,
+          "all_pass": false,
+          "selected_manifest_ids": [
+            "voice-assistant-hybrid-small"
+          ],
+          "stable_selected_manifest": true,
+          "oracle_best_manifest_counts": {},
+          "oracle_observation_count": 0,
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "measured_latency_ms": {
+            "min": 660.408,
+            "max": 660.408,
+            "mean": 660.408
+          },
+          "regret_ms": null,
+          "prediction_error_ms": {
+            "min": 36.45600000000002,
+            "max": 696.864,
+            "mean": 476.72800000000007
+          },
+          "unique_errors": [
+            "Whisper instrumentation completed but did not emit both CPU and NPU transcript lines after explicit app-state reset. See log: /home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/resident_scheduler_compare_voice_repeat_hot_guarded_holdout_20260318/resident_set/runs/run_001/logs/scheduler_support_cache_aware/step-001-voice-cold/voice-assistant-hybrid-small/voice-assistant-hybrid-small_whisper_bundle.log. Remediation: inspect the captured logcat for partial execution, native crashes, or missing model seeds.",
+            "Whisper instrumentation completed but did not emit both CPU and NPU transcript lines after explicit app-state reset. See log: /home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/resident_scheduler_compare_voice_repeat_hot_guarded_holdout_20260318/resident_set/runs/run_002/logs/scheduler_support_cache_aware/step-001-voice-cold/voice-assistant-hybrid-small/voice-assistant-hybrid-small_whisper_bundle.log. Remediation: inspect the captured logcat for partial execution, native crashes, or missing model seeds."
+          ]
+        },
+        {
+          "step_id": "step-002-voice-repeat",
+          "workload_id": "voice_assistant",
+          "repeat_count": 1,
+          "pass_count": 1,
+          "fail_count": 0,
+          "all_pass": true,
+          "selected_manifest_ids": [
+            "voice-assistant-hybrid-small"
+          ],
+          "stable_selected_manifest": true,
+          "oracle_best_manifest_counts": {},
+          "oracle_observation_count": 0,
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "measured_latency_ms": {
+            "min": 658.447,
+            "max": 658.447,
+            "mean": 658.447
+          },
+          "regret_ms": null,
+          "prediction_error_ms": {
+            "min": 18.41700000000003,
+            "max": 18.41700000000003,
+            "mean": 18.41700000000003
+          },
+          "unique_errors": []
+        },
+        {
+          "step_id": "step-003-voice-repeat",
+          "workload_id": "voice_assistant",
+          "repeat_count": 1,
+          "pass_count": 1,
+          "fail_count": 0,
+          "all_pass": true,
+          "selected_manifest_ids": [
+            "voice-assistant-hybrid-small"
+          ],
+          "stable_selected_manifest": true,
+          "oracle_best_manifest_counts": {},
+          "oracle_observation_count": 0,
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "measured_latency_ms": {
+            "min": 669.364,
+            "max": 669.364,
+            "mean": 669.364
+          },
+          "regret_ms": null,
+          "prediction_error_ms": {
+            "min": 7.5,
+            "max": 7.5,
+            "mean": 7.5
+          },
+          "unique_errors": []
+        }
+      ]
+    }
+  ]
+}

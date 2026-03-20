@@ -1,0 +1,72 @@
+{
+  "baseline_total_latency_ms": 45284.24455,
+  "counterfactual_total_latency_ms": 28492.858313,
+  "evaluation_mode": "replay",
+  "policy_id": "scheduler_support_warmset_preload",
+  "source_report_policy_total_latency_ms": 45284.2446,
+  "speedup_vs_baseline": 1.589319,
+  "status": "pass",
+  "steps": [
+    {
+      "recorded_measured_latency_ms": 11427.169472995682,
+      "recorded_preload_latency_ms": 7941.470237012254,
+      "recorded_preloads": [
+        "fastvlm.cpu"
+      ],
+      "recorded_selected_manifest_id": "multimodal-rag-mixed-cpu",
+      "recorded_total_latency_ms": 19368.639710007934,
+      "replayed_preloads": [],
+      "replayed_selected_manifest_id": "multimodal-rag-mixed-cpu",
+      "replayed_total_latency_ms": 11427.169472995682,
+      "selected_bundle_kind": "resident_set",
+      "step_id": "step-001-rag-cold",
+      "suppressed_preloads": true,
+      "workload_id": "multimodal_rag"
+    },
+    {
+      "recorded_measured_latency_ms": 7960.812183009693,
+      "recorded_preload_latency_ms": 8849.916,
+      "recorded_preloads": [
+        "whisper.npu"
+      ],
+      "recorded_selected_manifest_id": "vlm-one-shot-cpu-small",
+      "recorded_total_latency_ms": 16810.72818300969,
+      "replayed_preloads": [],
+      "replayed_selected_manifest_id": "vlm-one-shot-cpu-small",
+      "replayed_total_latency_ms": 7960.812183009693,
+      "selected_bundle_kind": "resident_set",
+      "step_id": "step-002-vlm-after-rag",
+      "suppressed_preloads": true,
+      "workload_id": "vlm_one_shot"
+    },
+    {
+      "recorded_measured_latency_ms": 1291.078,
+      "recorded_preload_latency_ms": 0.0,
+      "recorded_preloads": [],
+      "recorded_selected_manifest_id": "voice-assistant-hybrid-small",
+      "recorded_total_latency_ms": 1291.078,
+      "replayed_preloads": [],
+      "replayed_selected_manifest_id": "voice-assistant-hybrid-small",
+      "replayed_total_latency_ms": 1291.078,
+      "selected_bundle_kind": "resident_set",
+      "step_id": "step-003-voice-after-vlm",
+      "suppressed_preloads": false,
+      "workload_id": "voice_assistant"
+    },
+    {
+      "recorded_measured_latency_ms": 7813.798657007283,
+      "recorded_preload_latency_ms": 0.0,
+      "recorded_preloads": [],
+      "recorded_selected_manifest_id": "vlm-one-shot-cpu-small",
+      "recorded_total_latency_ms": 7813.798657007283,
+      "replayed_preloads": [],
+      "replayed_selected_manifest_id": "vlm-one-shot-cpu-small",
+      "replayed_total_latency_ms": 7813.798657007283,
+      "selected_bundle_kind": "resident_set",
+      "step_id": "step-004-vlm-repeat",
+      "suppressed_preloads": false,
+      "workload_id": "vlm_one_shot"
+    }
+  ],
+  "suppressed_preload_count": 2
+}

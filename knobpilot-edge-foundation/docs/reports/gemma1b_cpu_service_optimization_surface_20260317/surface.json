@@ -1,0 +1,106 @@
+{
+  "best_num_cpu_threads": 8,
+  "best_preload_inclusive_speedup": 16.050009211767804,
+  "best_report_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req64_20260317/report.json",
+  "best_request_count": 64,
+  "row_count": 8,
+  "rows": [
+    {
+      "cold_then_warm_speedup_vs_nocache": 10.996652986854818,
+      "cold_then_warm_total_latency_ms": 10416.249828005675,
+      "nocache_total_latency_ms": 114543.8847829646,
+      "num_cpu_threads": null,
+      "preloaded_warm_measured_total_latency_ms": 6895.376436004881,
+      "preloaded_warm_speedup_vs_nocache_including_preload": 9.503230483138966,
+      "preloaded_warm_speedup_vs_nocache_measured_only": 16.611694204954862,
+      "preloaded_warm_total_with_preload_latency_ms": 12053.152345004492,
+      "report_path": "docs/reports/gemma1b_cpu_cache_resident_service_20260317/report.json",
+      "request_count": 4
+    },
+    {
+      "cold_then_warm_speedup_vs_nocache": 13.58456012437828,
+      "cold_then_warm_total_latency_ms": 16890.544030000456,
+      "nocache_total_latency_ms": 229450.6109089998,
+      "num_cpu_threads": 8,
+      "preloaded_warm_measured_total_latency_ms": 13567.842406977434,
+      "preloaded_warm_speedup_vs_nocache_including_preload": 12.2450863055926,
+      "preloaded_warm_speedup_vs_nocache_measured_only": 16.911355838788484,
+      "preloaded_warm_total_with_preload_latency_ms": 18738.17833396606,
+      "report_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req8_20260317/report.json",
+      "request_count": 8
+    },
+    {
+      "cold_then_warm_speedup_vs_nocache": 14.443941605983225,
+      "cold_then_warm_total_latency_ms": 23820.42396705947,
+      "nocache_total_latency_ms": 344060.81280997023,
+      "num_cpu_threads": 8,
+      "preloaded_warm_measured_total_latency_ms": 20308.89163192478,
+      "preloaded_warm_speedup_vs_nocache_including_preload": 13.511966578697653,
+      "preloaded_warm_speedup_vs_nocache_measured_only": 16.941387991313132,
+      "preloaded_warm_total_with_preload_latency_ms": 25463.415025937138,
+      "report_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req12_20260317/report.json",
+      "request_count": 12
+    },
+    {
+      "cold_then_warm_speedup_vs_nocache": 14.977180213080521,
+      "cold_then_warm_total_latency_ms": 30653.26847700635,
+      "nocache_total_latency_ms": 459099.5261000644,
+      "num_cpu_threads": 8,
+      "preloaded_warm_measured_total_latency_ms": 27115.085208031815,
+      "preloaded_warm_speedup_vs_nocache_including_preload": 14.22566938632456,
+      "preloaded_warm_speedup_vs_nocache_measured_only": 16.93151699792828,
+      "preloaded_warm_total_with_preload_latency_ms": 32272.61323403218,
+      "report_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req16_20260317/report.json",
+      "request_count": 16
+    },
+    {
+      "cold_then_warm_speedup_vs_nocache": 15.542073350553451,
+      "cold_then_warm_total_latency_ms": 44309.2120620131,
+      "nocache_total_latency_ms": 688657.0239730354,
+      "num_cpu_threads": 8,
+      "preloaded_warm_measured_total_latency_ms": 40928.32121101674,
+      "preloaded_warm_speedup_vs_nocache_including_preload": 14.92519375848094,
+      "preloaded_warm_speedup_vs_nocache_measured_only": 16.825928931276774,
+      "preloaded_warm_total_with_preload_latency_ms": 46140.5751320126,
+      "report_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/report.json",
+      "request_count": 24
+    },
+    {
+      "cold_then_warm_speedup_vs_nocache": 15.859579640563236,
+      "cold_then_warm_total_latency_ms": 57963.06743696914,
+      "nocache_total_latency_ms": 919269.8842279497,
+      "num_cpu_threads": 8,
+      "preloaded_warm_measured_total_latency_ms": 54570.01046999358,
+      "preloaded_warm_speedup_vs_nocache_including_preload": 15.376625229483437,
+      "preloaded_warm_speedup_vs_nocache_measured_only": 16.845697413480043,
+      "preloaded_warm_total_with_preload_latency_ms": 59783.59168599127,
+      "report_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req32_20260317/report.json",
+      "request_count": 32
+    },
+    {
+      "cold_then_warm_speedup_vs_nocache": 16.146296749863886,
+      "cold_then_warm_total_latency_ms": 85356.36453793268,
+      "nocache_total_latency_ms": 1378189.1913190193,
+      "num_cpu_threads": 8,
+      "preloaded_warm_measured_total_latency_ms": 81625.23422998493,
+      "preloaded_warm_speedup_vs_nocache_including_preload": 15.88716111012418,
+      "preloaded_warm_speedup_vs_nocache_measured_only": 16.88435205509944,
+      "preloaded_warm_total_with_preload_latency_ms": 86748.6130319885,
+      "report_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req48_20260317/report.json",
+      "request_count": 48
+    },
+    {
+      "cold_then_warm_speedup_vs_nocache": 16.227838617568473,
+      "cold_then_warm_total_latency_ms": 113317.07118704799,
+      "nocache_total_latency_ms": 1838891.1438389332,
+      "num_cpu_threads": 8,
+      "preloaded_warm_measured_total_latency_ms": 109382.28264899226,
+      "preloaded_warm_speedup_vs_nocache_including_preload": 16.050009211767804,
+      "preloaded_warm_speedup_vs_nocache_measured_only": 16.811599642146206,
+      "preloaded_warm_total_with_preload_latency_ms": 114572.5911789923,
+      "report_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req64_20260317/report.json",
+      "request_count": 64
+    }
+  ],
+  "status": "pass"
+}

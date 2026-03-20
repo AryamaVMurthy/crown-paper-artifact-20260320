@@ -1,0 +1,16 @@
+<html><body>
+<h1>Gemma1B NPU Cache Sweep</h1>
+<ul>
+<li>baseline_cache_state: <code>nocache</code></li>
+<li>best_cache_state: <code>warm_cache</code></li>
+<li>best_latency_ms: <code>61.734</code></li>
+<li>best_speedup_vs_baseline: <code>1.043866</code></li>
+<li>warm_vs_cold_speedup: <code>1.023439</code></li>
+</ul>
+<table border='1'>
+<tr><th>cache_state</th><th>status</th><th>latency_ms</th><th>energy_mj</th><th>mean_power_mw</th><th>response_text</th><th>log_path</th></tr>
+<tr><td>nocache</td><td>pass</td><td>64.442</td><td>None</td><td>None</td><td>OK</td><td>docs/reports/gemma1b_npu_cache_sweep_20260317/logs/gemma1b_npu_nocache.log</td></tr>
+<tr><td>cold_cache</td><td>pass</td><td>63.181</td><td>None</td><td>None</td><td>OK</td><td>docs/reports/gemma1b_npu_cache_sweep_20260317/logs/gemma1b_npu_cold_cache.log</td></tr>
+<tr><td>warm_cache</td><td>pass</td><td>61.734</td><td>None</td><td>None</td><td>OK</td><td>docs/reports/gemma1b_npu_cache_sweep_20260317/logs/gemma1b_npu_warm_cache.log</td></tr>
+</table>
+</body></html>

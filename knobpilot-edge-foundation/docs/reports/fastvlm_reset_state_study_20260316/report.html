@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FastVLM Reset-State Study</title>
+<style>body{font-family:sans-serif;margin:2rem;}table{border-collapse:collapse;width:100%;}th,td{border:1px solid #ccc;padding:0.4rem;text-align:left;}th{background:#f2f2f2;}</style>
+</head>
+<body>
+<h1>FastVLM Reset-State Study</h1>
+<p>Status: <strong>pass</strong></p>
+<p>Best reset manifest: <code>vlm-one-shot-npu-small</code></p>
+<p>Reset stage ids: <code>fastvlm.cpu, fastvlm.npu</code></p>
+<table>
+<thead><tr><th>Manifest</th><th>Backend</th><th>Passes</th><th>Fails</th><th>Crashes</th><th>Mean total ms</th><th>Mean primary ms</th><th>Mean validation ms</th><th>All semantic pass</th></tr></thead>
+<tbody>
+<tr><td><code>vlm-one-shot-cpu-small</code></td><td>cpu</td><td>5</td><td>0</td><td>0</td><td>5640.6114792014705</td><td>5640.6114792014705</td><td>102.9588</td><td>True</td></tr>
+<tr><td><code>vlm-one-shot-npu-small</code></td><td>npu</td><td>5</td><td>0</td><td>0</td><td>5637.013664803817</td><td>5637.013664803817</td><td>103.76200000000001</td><td>True</td></tr>
+</tbody>
+</table>
+</body>
+</html>

@@ -1,0 +1,45 @@
+{
+  "error_buckets": [
+    {
+      "bucket_id": "support_feasibility",
+      "interpretation": "retained measured bundle already filters to feasible supported lanes",
+      "max_latency_ape": "",
+      "mean_latency_ape": "",
+      "sample_count": 0
+    },
+    {
+      "bucket_id": "state_proxy",
+      "interpretation": "largest scalar error bucket; state-sensitive FastVLM proxy lanes dominate residual error",
+      "max_latency_ape": 20.948780139243556,
+      "mean_latency_ape": 17.582808148075507,
+      "sample_count": 2
+    },
+    {
+      "bucket_id": "transfer_retrieval",
+      "interpretation": "retrieval/transfer modeling is the next-largest bounded error bucket",
+      "max_latency_ape": 0.9881916901925362,
+      "mean_latency_ape": 0.970685614622116,
+      "sample_count": 2
+    },
+    {
+      "bucket_id": "core_stage_models",
+      "interpretation": "core STT/Gemma stage models remain relatively well behaved",
+      "max_latency_ape": 0.8651334772479534,
+      "mean_latency_ape": 0.5455347679743777,
+      "sample_count": 6
+    }
+  ],
+  "scenario_buckets": [
+    {
+      "bucket_id": "pressure_sensitivity",
+      "interpretation": "queue/thermal pressure changes latency modestly but keeps retained winners stable",
+      "mean_pressure_delta_pct": 0.01081432960176924,
+      "scenario_count": 4,
+      "stable_workload_count": 3
+    }
+  ],
+  "status": "pass",
+  "summary": {
+    "headline": "Support error is zero on the retained measured bundle, scalar error is concentrated in state-sensitive FastVLM proxy and retrieval buckets, and queue/thermal pressure changes latency without changing winners."
+  }
+}

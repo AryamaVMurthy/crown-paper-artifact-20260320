@@ -1,0 +1,4 @@
+workload_id,cache_hot_ms,vtcm_ms,hvx_ms,htp_ms
+vlm_one_shot,251.4734,235.8236,251.4734,251.4734
+voice_assistant,342.6501,638.5674,638.5674,638.5674
+multimodal_rag,733.5225,1157.5714,1158.8816,1158.8816

@@ -1,0 +1,95 @@
+{
+  "rows": [
+    {
+      "cache_state": "nocache",
+      "energy_available": false,
+      "energy_mj": null,
+      "latency_ms": 11986.00898499717,
+      "log_path": "docs/reports/gemma1b_cpu_cache_sweep_20260317/logs/gemma1b_cpu_nocache.log",
+      "mean_power_mw": null,
+      "metadata": {
+        "benchmark": null,
+        "cache": {
+          "cache_build_detected": false,
+          "cache_dir": ":nocache",
+          "cache_load_detected": false,
+          "cache_messages": [
+            "INVALID_ARGUMENT: Cache is explicitly disabled."
+          ],
+          "cache_paths": []
+        },
+        "error_messages": [],
+        "num_cpu_threads": null,
+        "response_text": "OK.",
+        "token_count": 3,
+        "wall_latency_ms": 11986.00898499717
+      },
+      "response_text": "OK.",
+      "status": "pass"
+    },
+    {
+      "cache_state": "cold_cache",
+      "energy_available": false,
+      "energy_mj": null,
+      "latency_ms": 2777.649105992168,
+      "log_path": "docs/reports/gemma1b_cpu_cache_sweep_20260317/logs/gemma1b_cpu_cold_cache.log",
+      "mean_power_mw": null,
+      "metadata": {
+        "benchmark": null,
+        "cache": {
+          "cache_build_detected": true,
+          "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu",
+          "cache_load_detected": false,
+          "cache_messages": [],
+          "cache_paths": [
+            "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+          ]
+        },
+        "error_messages": [],
+        "num_cpu_threads": null,
+        "response_text": "OK.",
+        "token_count": 3,
+        "wall_latency_ms": 2777.649105992168
+      },
+      "response_text": "OK.",
+      "status": "pass"
+    },
+    {
+      "cache_state": "warm_cache",
+      "energy_available": false,
+      "energy_mj": null,
+      "latency_ms": 1428.670499008149,
+      "log_path": "docs/reports/gemma1b_cpu_cache_sweep_20260317/logs/gemma1b_cpu_warm_cache.log",
+      "mean_power_mw": null,
+      "metadata": {
+        "benchmark": null,
+        "cache": {
+          "cache_build_detected": false,
+          "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu",
+          "cache_load_detected": true,
+          "cache_messages": [],
+          "cache_paths": [
+            "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+          ]
+        },
+        "error_messages": [],
+        "num_cpu_threads": null,
+        "response_text": "OK.",
+        "token_count": 3,
+        "wall_latency_ms": 1428.670499008149
+      },
+      "response_text": "OK.",
+      "status": "pass"
+    }
+  ],
+  "summary": {
+    "baseline_cache_state": "nocache",
+    "baseline_latency_ms": 11986.00898499717,
+    "best_cache_state": "warm_cache",
+    "best_latency_ms": 1428.670499008149,
+    "best_speedup_vs_baseline": 8.389624474865569,
+    "row_count": 3,
+    "status": "pass",
+    "warm_vs_cold_speedup": 1.9442195439190104
+  }
+}

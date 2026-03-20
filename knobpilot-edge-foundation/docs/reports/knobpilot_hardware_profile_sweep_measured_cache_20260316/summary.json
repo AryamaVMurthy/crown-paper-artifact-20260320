@@ -1,0 +1,178 @@
+{
+  "row_count": 864432,
+  "scenario_count": 4,
+  "scenarios": {
+    "nominal": {
+      "workloads": {
+        "multimodal_rag": {
+          "baseline_profile_id": "baseline",
+          "best_profile": {
+            "latency_ms": 2839.828886,
+            "manifest_id": "multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk16.rerank8.chunk256__gemma1b.npu@gemma.beam4.ctx1024.out128",
+            "peak_memory_mb": 1520.0,
+            "profile_id": "measured_cpu_cache_warm",
+            "provenance": "measured_device",
+            "quality_score": 0.9363
+          },
+          "best_speedup_vs_baseline": 2.2044437877444705,
+          "row_count": 209952
+        },
+        "vlm_one_shot": {
+          "baseline_profile_id": "baseline",
+          "best_profile": {
+            "latency_ms": 2349.30475,
+            "manifest_id": "vlm_one_shot__fastvlm.cpu@fastvlm.img384.tokens256.frames1",
+            "peak_memory_mb": 1303.2,
+            "profile_id": "measured_cpu_cache_warm",
+            "provenance": "measured_device",
+            "quality_score": 0.99
+          },
+          "best_speedup_vs_baseline": 2.063372000588685,
+          "row_count": 324
+        },
+        "voice_assistant": {
+          "baseline_profile_id": "baseline",
+          "best_profile": {
+            "latency_ms": 357.57315,
+            "manifest_id": "voice_assistant__whisper.cpu@whisper.chunk2.overlap_medium__gemma1b.npu@gemma.beam2.ctx1024.out128",
+            "peak_memory_mb": 1238.0,
+            "profile_id": "measured_cpu_cache_warm",
+            "provenance": "measured_device",
+            "quality_score": 0.92
+          },
+          "best_speedup_vs_baseline": 3.1837573962138936,
+          "row_count": 5832
+        }
+      }
+    },
+    "queue_backlog": {
+      "workloads": {
+        "multimodal_rag": {
+          "baseline_profile_id": "baseline",
+          "best_profile": {
+            "latency_ms": 2879.214629,
+            "manifest_id": "multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk16.rerank8.chunk256__gemma1b.npu@gemma.beam4.ctx1024.out128",
+            "peak_memory_mb": 1520.0,
+            "profile_id": "measured_cpu_cache_warm",
+            "provenance": "measured_device",
+            "quality_score": 0.9363
+          },
+          "best_speedup_vs_baseline": 2.1951274775910425,
+          "row_count": 209952
+        },
+        "vlm_one_shot": {
+          "baseline_profile_id": "baseline",
+          "best_profile": {
+            "latency_ms": 2358.997621,
+            "manifest_id": "vlm_one_shot__fastvlm.cpu@fastvlm.img384.tokens256.frames1",
+            "peak_memory_mb": 1303.2,
+            "profile_id": "measured_cpu_cache_warm",
+            "provenance": "measured_device",
+            "quality_score": 0.99
+          },
+          "best_speedup_vs_baseline": 2.063372001170831,
+          "row_count": 324
+        },
+        "voice_assistant": {
+          "baseline_profile_id": "baseline",
+          "best_profile": {
+            "latency_ms": 387.266022,
+            "manifest_id": "voice_assistant__whisper.cpu@whisper.chunk2.overlap_medium__gemma1b.npu@gemma.beam2.ctx1024.out128",
+            "peak_memory_mb": 1238.0,
+            "profile_id": "measured_cpu_cache_warm",
+            "provenance": "measured_device",
+            "quality_score": 0.92
+          },
+          "best_speedup_vs_baseline": 3.0429371389571584,
+          "row_count": 5832
+        }
+      }
+    },
+    "thermal_pressure": {
+      "workloads": {
+        "multimodal_rag": {
+          "baseline_profile_id": "baseline",
+          "best_profile": {
+            "latency_ms": 2883.153204,
+            "manifest_id": "multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk16.rerank8.chunk256__gemma1b.npu@gemma.beam4.ctx1024.out128",
+            "peak_memory_mb": 1520.0,
+            "profile_id": "measured_cpu_cache_warm",
+            "provenance": "measured_device",
+            "quality_score": 0.9363
+          },
+          "best_speedup_vs_baseline": 2.194209845395368,
+          "row_count": 209952
+        },
+        "vlm_one_shot": {
+          "baseline_profile_id": "baseline",
+          "best_profile": {
+            "latency_ms": 2359.966908,
+            "manifest_id": "vlm_one_shot__fastvlm.cpu@fastvlm.img384.tokens256.frames1",
+            "peak_memory_mb": 1303.2,
+            "profile_id": "measured_cpu_cache_warm",
+            "provenance": "measured_device",
+            "quality_score": 0.99
+          },
+          "best_speedup_vs_baseline": 2.063372001316215,
+          "row_count": 324
+        },
+        "voice_assistant": {
+          "baseline_profile_id": "baseline",
+          "best_profile": {
+            "latency_ms": 390.235309,
+            "manifest_id": "voice_assistant__whisper.cpu@whisper.chunk2.overlap_medium__gemma1b.npu@gemma.beam2.ctx1024.out128",
+            "peak_memory_mb": 1238.0,
+            "profile_id": "measured_cpu_cache_warm",
+            "provenance": "measured_device",
+            "quality_score": 0.92
+          },
+          "best_speedup_vs_baseline": 3.0300337609890655,
+          "row_count": 5832
+        }
+      }
+    },
+    "warm_cache": {
+      "workloads": {
+        "multimodal_rag": {
+          "baseline_profile_id": "baseline",
+          "best_profile": {
+            "latency_ms": 733.522542,
+            "manifest_id": "multimodal_rag__fastvlm.npu@fastvlm.img512.tokens96.frames1__embeddinggemma.cpu@embedding.topk16.rerank8.chunk256__gemma270.npu@gemma.beam4.ctx1024.out128",
+            "peak_memory_mb": 1520.0,
+            "profile_id": "measured_cpu_cache_warm",
+            "provenance": "measured_device",
+            "quality_score": 0.9363
+          },
+          "best_speedup_vs_baseline": 8.534493198983379,
+          "row_count": 209952
+        },
+        "vlm_one_shot": {
+          "baseline_profile_id": "baseline",
+          "best_profile": {
+            "latency_ms": 251.473371,
+            "manifest_id": "vlm_one_shot__fastvlm.npu@fastvlm.img512.tokens96.frames1",
+            "peak_memory_mb": 1143.2,
+            "profile_id": "doc_modeled_cache_hot",
+            "provenance": "doc_modeled",
+            "quality_score": 0.9567
+          },
+          "best_speedup_vs_baseline": 19.276353685973373,
+          "row_count": 324
+        },
+        "voice_assistant": {
+          "baseline_profile_id": "baseline",
+          "best_profile": {
+            "latency_ms": 342.65015,
+            "manifest_id": "voice_assistant__whisper.cpu@whisper.chunk2.overlap_medium__gemma270.npu@gemma.beam2.ctx1024.out128",
+            "peak_memory_mb": 1238.0,
+            "profile_id": "measured_cpu_cache_warm",
+            "provenance": "measured_device",
+            "quality_score": 0.92
+          },
+          "best_speedup_vs_baseline": 3.32241547537627,
+          "row_count": 5832
+        }
+      }
+    }
+  }
+}

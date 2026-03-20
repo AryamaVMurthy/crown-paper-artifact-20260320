@@ -1,0 +1,3 @@
+control,baseline_latency_ms,optimized_latency_ms,difference_ms
+Gemma1B CPU cache,11986.008985,1428.670499,10557.338486
+Gemma1B CPU threads,6366.412001,1699.426631,4666.985370

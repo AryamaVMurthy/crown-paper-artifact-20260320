@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Simulator Verification</title></head>
+<body>
+  <h1>Simulator Verification</h1>
+  <p>Status: <strong>calibrated_variant_holdout</strong></p>
+  <p>Latency MAPE: <strong>0.5992710494498685</strong></p>
+  <p>Memory MAPE: <strong>0.5474547726408432</strong></p>
+  <p>Variant latency MAPE: <strong>0.1744963212824348</strong></p>
+  <p>Variant top-3 recall: <strong>1.0</strong></p>
+  <p>Blocking reason: The repo now has calibrated leave-one-out FastVLM variant holdout checks plus stage backtesting, but it still lacks repeated measured end-to-end workload sweeps for full simulator closure.</p>
+  <h2>Scheduler Robustness Scenarios</h2>
+  <ul>
+    <li><code>nominal</code>: vlm_one_shot -> vlm-one-shot-cpu-small, voice_assistant -> voice-assistant-hybrid-small, multimodal_rag -> multimodal-rag-mixed-cpu</li>
+    <li><code>warm_cache</code>: vlm_one_shot -> vlm-one-shot-npu-small, voice_assistant -> voice-assistant-hybrid-small, multimodal_rag -> multimodal-rag-mixed-cpu</li>
+    <li><code>thermal_pressure</code>: vlm_one_shot -> vlm-one-shot-cpu-small, voice_assistant -> voice-assistant-hybrid-small, multimodal_rag -> multimodal-rag-mixed-cpu</li>
+    <li><code>queue_backlog</code>: vlm_one_shot -> vlm-one-shot-cpu-small, voice_assistant -> voice-assistant-hybrid-small, multimodal_rag -> multimodal-rag-mixed-cpu</li>
+  </ul>
+</body>
+</html>

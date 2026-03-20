@@ -1,0 +1,643 @@
+{
+  "fail_count": 3,
+  "pass_count": 0,
+  "policies": [
+    {
+      "all_pass": true,
+      "cache_aware": true,
+      "description": "Support-aware scheduler using bounded-quality candidates and warm-state tracking.",
+      "fail_count": 0,
+      "failed_step_ids": [],
+      "failure_reasons": [],
+      "oracle_flip_count": 0,
+      "oracle_flip_rate": null,
+      "oracle_observation_count": 0,
+      "pass_count": 3,
+      "pass_rate": 1.0,
+      "policy_id": "scheduler_support_cache_aware",
+      "repeat_count": 3,
+      "selection_mode": "scheduler",
+      "steps": [
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 6510.114521976847,
+            "mean": 6450.888265001082,
+            "min": 6389.401515027079
+          },
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 3,
+          "prediction_error_ms": {
+            "max": 404.9599849729211,
+            "mean": 343.4732349989184,
+            "min": 284.24697802315313
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "multimodal-rag-mixed-cpu"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-001-rag-cold",
+          "unique_errors": [],
+          "workload_id": "multimodal_rag"
+        },
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 6439.891689007896,
+            "mean": 6425.779396659975,
+            "min": 6399.075556983735
+          },
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 3,
+          "prediction_error_ms": {
+            "max": 213.17604301626488,
+            "mean": 186.47220334002486,
+            "min": 172.35991099210332
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "multimodal-rag-mixed-cpu"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-002-rag-repeat",
+          "unique_errors": [],
+          "workload_id": "multimodal_rag"
+        },
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 6414.545775022253,
+            "mean": 6403.185422010579,
+            "min": 6386.8994029988025
+          },
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 3,
+          "prediction_error_ms": {
+            "max": 225.35219700119706,
+            "mean": 209.0661779894208,
+            "min": 197.7058249777465
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "multimodal-rag-mixed-cpu"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-003-rag-repeat",
+          "unique_errors": [],
+          "workload_id": "multimodal_rag"
+        }
+      ],
+      "total_latency_ms": {
+        "max": 19323.7359,
+        "mean": 19279.853099999997,
+        "min": 19216.1926
+      },
+      "total_regret_ms": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0
+      }
+    },
+    {
+      "all_pass": true,
+      "cache_aware": false,
+      "description": "Same bounded candidate set, but hot-stage state is ignored between requests.",
+      "fail_count": 0,
+      "failed_step_ids": [],
+      "failure_reasons": [],
+      "oracle_flip_count": 0,
+      "oracle_flip_rate": null,
+      "oracle_observation_count": 0,
+      "pass_count": 3,
+      "pass_rate": 1.0,
+      "policy_id": "scheduler_support_cache_oblivious",
+      "repeat_count": 3,
+      "selection_mode": "scheduler",
+      "steps": [
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 6427.1786660087155,
+            "mean": 6402.105458007529,
+            "min": 6374.033465016807
+          },
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 3,
+          "prediction_error_ms": {
+            "max": 420.328034983193,
+            "mean": 392.2560419924718,
+            "min": 367.1828339912845
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "multimodal-rag-mixed-cpu"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-001-rag-cold",
+          "unique_errors": [],
+          "workload_id": "multimodal_rag"
+        },
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 6422.147393991999,
+            "mean": 6396.9121016742765,
+            "min": 6357.49463800328
+          },
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 3,
+          "prediction_error_ms": {
+            "max": 436.8668619967202,
+            "mean": 397.44939832572317,
+            "min": 372.2141060080012
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "multimodal-rag-mixed-cpu"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-002-rag-repeat",
+          "unique_errors": [],
+          "workload_id": "multimodal_rag"
+        },
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 6394.629762999539,
+            "mean": 6385.430560664087,
+            "min": 6371.8158589856
+          },
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 3,
+          "prediction_error_ms": {
+            "max": 422.54564101439973,
+            "mean": 408.9309393359126,
+            "min": 399.7317370004612
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "multimodal-rag-mixed-cpu"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-003-rag-repeat",
+          "unique_errors": [],
+          "workload_id": "multimodal_rag"
+        }
+      ],
+      "total_latency_ms": {
+        "max": 19243.9558,
+        "mean": 19184.448099999998,
+        "min": 19152.4449
+      },
+      "total_regret_ms": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0
+      }
+    },
+    {
+      "all_pass": false,
+      "cache_aware": true,
+      "description": "Scheduler sees the broader candidate set, including quality-excluded manifests.",
+      "fail_count": 3,
+      "failed_step_ids": [
+        "step-001-rag-cold"
+      ],
+      "failure_reasons": [
+        "Policy scheduler_support_oblivious selected manifest multimodal-rag-cpu for step step-001-rag-cold, and the device run failed with status error: Command failed with rc=134: adb shell 'cd /data/local/tmp/litert_matrix_20260314 && export LD_LIBRARY_PATH=/data/local/tmp/litert_matrix_20260314/bin:/data/local/tmp/litert_matrix_20260314/runtime_clean/dispatch_libs && export LITERT_LM_EVENT_MODE=1 && ./bin/litert_lm_advanced_main --backend=cpu --model_path=/data/local/tmp/litert_matrix_20260314/models/gemma3-270m-it-q8.litertlm --input_prompt='\"'\"'Caption: A man with short brown hair, dressed in a blue shirt and a dark suit\nDoes the caption describe a dog? Reply exactly with yes or no.'\"'\"' --max_num_tokens=128 --max_output_tokens=4 --expected_output=no'\nSee log: docs/reports/live_scheduler_streams_rag_repeat_hot_20260318_rerun/runs/run_001/logs/scheduler_support_oblivious/step-001-rag-cold/multimodal-rag-cpu/multimodal-rag-cpu_gemma_negative.log",
+        "Policy scheduler_support_oblivious selected manifest multimodal-rag-cpu for step step-001-rag-cold, and the device run failed with status error: Command failed with rc=134: adb shell 'cd /data/local/tmp/litert_matrix_20260314 && export LD_LIBRARY_PATH=/data/local/tmp/litert_matrix_20260314/bin:/data/local/tmp/litert_matrix_20260314/runtime_clean/dispatch_libs && export LITERT_LM_EVENT_MODE=1 && ./bin/litert_lm_advanced_main --backend=cpu --model_path=/data/local/tmp/litert_matrix_20260314/models/gemma3-270m-it-q8.litertlm --input_prompt='\"'\"'Caption: A man with short brown hair, dressed in a blue shirt and a dark suit\nDoes the caption describe a dog? Reply exactly with yes or no.'\"'\"' --max_num_tokens=128 --max_output_tokens=4 --expected_output=no'\nSee log: docs/reports/live_scheduler_streams_rag_repeat_hot_20260318_rerun/runs/run_002/logs/scheduler_support_oblivious/step-001-rag-cold/multimodal-rag-cpu/multimodal-rag-cpu_gemma_negative.log",
+        "Policy scheduler_support_oblivious selected manifest multimodal-rag-cpu for step step-001-rag-cold, and the device run failed with status error: Command failed with rc=134: adb shell 'cd /data/local/tmp/litert_matrix_20260314 && export LD_LIBRARY_PATH=/data/local/tmp/litert_matrix_20260314/bin:/data/local/tmp/litert_matrix_20260314/runtime_clean/dispatch_libs && export LITERT_LM_EVENT_MODE=1 && ./bin/litert_lm_advanced_main --backend=cpu --model_path=/data/local/tmp/litert_matrix_20260314/models/gemma3-270m-it-q8.litertlm --input_prompt='\"'\"'Caption: A man with short brown hair, dressed in a blue shirt and a dark suit\nDoes the caption describe a dog? Reply exactly with yes or no.'\"'\"' --max_num_tokens=128 --max_output_tokens=4 --expected_output=no'\nSee log: docs/reports/live_scheduler_streams_rag_repeat_hot_20260318_rerun/runs/run_003/logs/scheduler_support_oblivious/step-001-rag-cold/multimodal-rag-cpu/multimodal-rag-cpu_gemma_negative.log"
+      ],
+      "oracle_flip_count": 0,
+      "oracle_flip_rate": null,
+      "oracle_observation_count": 0,
+      "pass_count": 0,
+      "pass_rate": 0.0,
+      "policy_id": "scheduler_support_oblivious",
+      "repeat_count": 3,
+      "selection_mode": "scheduler",
+      "steps": [
+        {
+          "all_pass": false,
+          "fail_count": 3,
+          "measured_latency_ms": null,
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 0,
+          "prediction_error_ms": {
+            "max": 6284.2431,
+            "mean": 6284.2431,
+            "min": 6284.2431
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "multimodal-rag-cpu"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-001-rag-cold",
+          "unique_errors": [
+            "Command failed with rc=134: adb shell 'cd /data/local/tmp/litert_matrix_20260314 && export LD_LIBRARY_PATH=/data/local/tmp/litert_matrix_20260314/bin:/data/local/tmp/litert_matrix_20260314/runtime_clean/dispatch_libs && export LITERT_LM_EVENT_MODE=1 && ./bin/litert_lm_advanced_main --backend=cpu --model_path=/data/local/tmp/litert_matrix_20260314/models/gemma3-270m-it-q8.litertlm --input_prompt='\"'\"'Caption: A man with short brown hair, dressed in a blue shirt and a dark suit\nDoes the caption describe a dog? Reply exactly with yes or no.'\"'\"' --max_num_tokens=128 --max_output_tokens=4 --expected_output=no'\nSee log: docs/reports/live_scheduler_streams_rag_repeat_hot_20260318_rerun/runs/run_001/logs/scheduler_support_oblivious/step-001-rag-cold/multimodal-rag-cpu/multimodal-rag-cpu_gemma_negative.log",
+            "Command failed with rc=134: adb shell 'cd /data/local/tmp/litert_matrix_20260314 && export LD_LIBRARY_PATH=/data/local/tmp/litert_matrix_20260314/bin:/data/local/tmp/litert_matrix_20260314/runtime_clean/dispatch_libs && export LITERT_LM_EVENT_MODE=1 && ./bin/litert_lm_advanced_main --backend=cpu --model_path=/data/local/tmp/litert_matrix_20260314/models/gemma3-270m-it-q8.litertlm --input_prompt='\"'\"'Caption: A man with short brown hair, dressed in a blue shirt and a dark suit\nDoes the caption describe a dog? Reply exactly with yes or no.'\"'\"' --max_num_tokens=128 --max_output_tokens=4 --expected_output=no'\nSee log: docs/reports/live_scheduler_streams_rag_repeat_hot_20260318_rerun/runs/run_002/logs/scheduler_support_oblivious/step-001-rag-cold/multimodal-rag-cpu/multimodal-rag-cpu_gemma_negative.log",
+            "Command failed with rc=134: adb shell 'cd /data/local/tmp/litert_matrix_20260314 && export LD_LIBRARY_PATH=/data/local/tmp/litert_matrix_20260314/bin:/data/local/tmp/litert_matrix_20260314/runtime_clean/dispatch_libs && export LITERT_LM_EVENT_MODE=1 && ./bin/litert_lm_advanced_main --backend=cpu --model_path=/data/local/tmp/litert_matrix_20260314/models/gemma3-270m-it-q8.litertlm --input_prompt='\"'\"'Caption: A man with short brown hair, dressed in a blue shirt and a dark suit\nDoes the caption describe a dog? Reply exactly with yes or no.'\"'\"' --max_num_tokens=128 --max_output_tokens=4 --expected_output=no'\nSee log: docs/reports/live_scheduler_streams_rag_repeat_hot_20260318_rerun/runs/run_003/logs/scheduler_support_oblivious/step-001-rag-cold/multimodal-rag-cpu/multimodal-rag-cpu_gemma_negative.log"
+          ],
+          "workload_id": "multimodal_rag"
+        }
+      ],
+      "total_latency_ms": null,
+      "total_regret_ms": null
+    },
+    {
+      "all_pass": true,
+      "cache_aware": true,
+      "description": "Support-aware scheduler with warm-state tracking and explicit preload gating; serialized preloads execute only when predicted warm benefit clears a strict cost budget.",
+      "fail_count": 0,
+      "failed_step_ids": [],
+      "failure_reasons": [],
+      "oracle_flip_count": 0,
+      "oracle_flip_rate": null,
+      "oracle_observation_count": 0,
+      "pass_count": 3,
+      "pass_rate": 1.0,
+      "policy_id": "scheduler_support_warmset_budgeted",
+      "repeat_count": 3,
+      "selection_mode": "scheduler",
+      "steps": [
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 6456.119591997249,
+            "mean": 6427.892230992656,
+            "min": 6404.252349989149
+          },
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 3,
+          "prediction_error_ms": {
+            "max": 390.1091500108514,
+            "mean": 366.46926900734434,
+            "min": 338.2419080027512
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "multimodal-rag-mixed-cpu"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-001-rag-cold",
+          "unique_errors": [],
+          "workload_id": "multimodal_rag"
+        },
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 6442.559606002771,
+            "mean": 6419.138492992218,
+            "min": 6388.477946975993
+          },
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 3,
+          "prediction_error_ms": {
+            "max": 223.7736530240063,
+            "mean": 193.11310700778208,
+            "min": 169.69199399722856
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "multimodal-rag-mixed-cpu"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-002-rag-repeat",
+          "unique_errors": [],
+          "workload_id": "multimodal_rag"
+        },
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 6432.9924739959815,
+            "mean": 6412.301750333226,
+            "min": 6383.006822992797
+          },
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 3,
+          "prediction_error_ms": {
+            "max": 229.24477700720217,
+            "mean": 199.94984966677416,
+            "min": 179.25912600401807
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "multimodal-rag-mixed-cpu"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-003-rag-repeat",
+          "unique_errors": [],
+          "workload_id": "multimodal_rag"
+        }
+      ],
+      "total_latency_ms": {
+        "max": 19331.6717,
+        "mean": 19259.332466666663,
+        "min": 19175.7371
+      },
+      "total_regret_ms": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0
+      }
+    },
+    {
+      "all_pass": true,
+      "cache_aware": true,
+      "description": "Support-aware scheduler with warm-state tracking and explicit serialized preload execution for predicted next-use stages.",
+      "fail_count": 0,
+      "failed_step_ids": [],
+      "failure_reasons": [],
+      "oracle_flip_count": 0,
+      "oracle_flip_rate": null,
+      "oracle_observation_count": 0,
+      "pass_count": 3,
+      "pass_rate": 1.0,
+      "policy_id": "scheduler_support_warmset_preload",
+      "repeat_count": 3,
+      "selection_mode": "scheduler",
+      "steps": [
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 6448.338022985706,
+            "mean": 6416.49917732085,
+            "min": 6395.206625984753
+          },
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 3,
+          "prediction_error_ms": {
+            "max": 399.1548740152466,
+            "mean": 377.8623226791494,
+            "min": 346.02347701429426
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "multimodal-rag-mixed-cpu"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-001-rag-cold",
+          "unique_errors": [],
+          "workload_id": "multimodal_rag"
+        },
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 6436.917217014691,
+            "mean": 6408.776392669611,
+            "min": 6369.721899022571
+          },
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 3,
+          "prediction_error_ms": {
+            "max": 242.52970097742855,
+            "mean": 203.47520733038832,
+            "min": 175.33438298530837
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "multimodal-rag-mixed-cpu"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-002-rag-repeat",
+          "unique_errors": [],
+          "workload_id": "multimodal_rag"
+        },
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 6448.980734996976,
+            "mean": 6417.295505999519,
+            "min": 6400.006809987358
+          },
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 3,
+          "prediction_error_ms": {
+            "max": 212.24479001264172,
+            "mean": 194.95609400047974,
+            "min": 163.27086500302357
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "multimodal-rag-mixed-cpu"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-003-rag-repeat",
+          "unique_errors": [],
+          "workload_id": "multimodal_rag"
+        }
+      ],
+      "total_latency_ms": {
+        "max": 19334.236,
+        "mean": 19242.5711,
+        "min": 19167.8275
+      },
+      "total_regret_ms": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0
+      }
+    },
+    {
+      "all_pass": true,
+      "cache_aware": true,
+      "description": "Fixed baseline using the current isolated-workload winners.",
+      "fail_count": 0,
+      "failed_step_ids": [],
+      "failure_reasons": [],
+      "oracle_flip_count": 0,
+      "oracle_flip_rate": null,
+      "oracle_observation_count": 0,
+      "pass_count": 3,
+      "pass_rate": 1.0,
+      "policy_id": "static_isolated_best",
+      "repeat_count": 3,
+      "selection_mode": "static",
+      "steps": [
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 6416.483907982674,
+            "mean": 6385.571240322031,
+            "min": 6353.893796982862
+          },
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 3,
+          "prediction_error_ms": {
+            "max": 440.46770301713786,
+            "mean": 408.7902596779686,
+            "min": 377.8775920173257
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "multimodal-rag-mixed-cpu"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-001-rag-cold",
+          "unique_errors": [],
+          "workload_id": "multimodal_rag"
+        },
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 6406.826839019067,
+            "mean": 6393.1848836589115,
+            "min": 6384.58589298399
+          },
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 3,
+          "prediction_error_ms": {
+            "max": 227.66570701600995,
+            "mean": 219.06671634108866,
+            "min": 205.42476098093266
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "multimodal-rag-mixed-cpu"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-002-rag-repeat",
+          "unique_errors": [],
+          "workload_id": "multimodal_rag"
+        },
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 6417.971210999014,
+            "mean": 6394.67815466431,
+            "min": 6380.178043992903
+          },
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 3,
+          "prediction_error_ms": {
+            "max": 232.07355600709616,
+            "mean": 217.57344533569054,
+            "min": 194.28038900098545
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "multimodal-rag-mixed-cpu"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-003-rag-repeat",
+          "unique_errors": [],
+          "workload_id": "multimodal_rag"
+        }
+      ],
+      "total_latency_ms": {
+        "max": 19211.1341,
+        "mean": 19173.4343,
+        "min": 19122.2138
+      },
+      "total_regret_ms": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0
+      }
+    }
+  ],
+  "policy_count": 6,
+  "repeat_count": 3,
+  "runs": [
+    {
+      "failing_policy_count": 1,
+      "policy_count": 6,
+      "run_id": "run_001",
+      "status": "fail"
+    },
+    {
+      "failing_policy_count": 1,
+      "policy_count": 6,
+      "run_id": "run_002",
+      "status": "fail"
+    },
+    {
+      "failing_policy_count": 1,
+      "policy_count": 6,
+      "run_id": "run_003",
+      "status": "fail"
+    }
+  ],
+  "status": "fail"
+}

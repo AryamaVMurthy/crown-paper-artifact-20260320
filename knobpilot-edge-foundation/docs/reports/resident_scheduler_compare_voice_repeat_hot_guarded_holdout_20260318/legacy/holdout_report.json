@@ -1,0 +1,83 @@
+{
+  "fail_count": 3,
+  "pass_count": 0,
+  "policies": [
+    {
+      "all_pass": false,
+      "cache_aware": true,
+      "description": "legacy bounded scheduler",
+      "fail_count": 3,
+      "failed_step_ids": [
+        "step-001-voice-cold"
+      ],
+      "failure_reasons": [
+        "Policy scheduler_support_cache_aware selected manifest voice-assistant-hybrid-small for step step-001-voice-cold, and the device run failed with status error: Whisper instrumentation completed but did not emit both CPU and NPU transcript lines after explicit app-state reset. See log: /home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/resident_scheduler_compare_voice_repeat_hot_guarded_holdout_20260318/legacy/runs/run_001/logs/scheduler_support_cache_aware/step-001-voice-cold/voice-assistant-hybrid-small/voice-assistant-hybrid-small_whisper_bundle.log. Remediation: inspect the captured logcat for partial execution, native crashes, or missing model seeds.",
+        "Policy scheduler_support_cache_aware selected manifest voice-assistant-hybrid-small for step step-001-voice-cold, and the device run failed with status error: Whisper instrumentation completed but did not emit both CPU and NPU transcript lines after explicit app-state reset. See log: /home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/resident_scheduler_compare_voice_repeat_hot_guarded_holdout_20260318/legacy/runs/run_002/logs/scheduler_support_cache_aware/step-001-voice-cold/voice-assistant-hybrid-small/voice-assistant-hybrid-small_whisper_bundle.log. Remediation: inspect the captured logcat for partial execution, native crashes, or missing model seeds.",
+        "Policy scheduler_support_cache_aware selected manifest voice-assistant-hybrid-small for step step-001-voice-cold, and the device run failed with status error: Whisper instrumentation completed but did not emit both CPU and NPU transcript lines after explicit app-state reset. See log: /home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/resident_scheduler_compare_voice_repeat_hot_guarded_holdout_20260318/legacy/runs/run_003/logs/scheduler_support_cache_aware/step-001-voice-cold/voice-assistant-hybrid-small/voice-assistant-hybrid-small_whisper_bundle.log. Remediation: inspect the captured logcat for partial execution, native crashes, or missing model seeds."
+      ],
+      "oracle_flip_count": 0,
+      "oracle_flip_rate": null,
+      "oracle_observation_count": 0,
+      "pass_count": 0,
+      "pass_rate": 0.0,
+      "policy_id": "scheduler_support_cache_aware",
+      "repeat_count": 3,
+      "selection_mode": "scheduler",
+      "steps": [
+        {
+          "all_pass": false,
+          "fail_count": 3,
+          "measured_latency_ms": null,
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 0,
+          "prediction_error_ms": {
+            "max": 696.864,
+            "mean": 696.864,
+            "min": 696.864
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "voice-assistant-hybrid-small"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-001-voice-cold",
+          "unique_errors": [
+            "Whisper instrumentation completed but did not emit both CPU and NPU transcript lines after explicit app-state reset. See log: /home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/resident_scheduler_compare_voice_repeat_hot_guarded_holdout_20260318/legacy/runs/run_001/logs/scheduler_support_cache_aware/step-001-voice-cold/voice-assistant-hybrid-small/voice-assistant-hybrid-small_whisper_bundle.log. Remediation: inspect the captured logcat for partial execution, native crashes, or missing model seeds.",
+            "Whisper instrumentation completed but did not emit both CPU and NPU transcript lines after explicit app-state reset. See log: /home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/resident_scheduler_compare_voice_repeat_hot_guarded_holdout_20260318/legacy/runs/run_002/logs/scheduler_support_cache_aware/step-001-voice-cold/voice-assistant-hybrid-small/voice-assistant-hybrid-small_whisper_bundle.log. Remediation: inspect the captured logcat for partial execution, native crashes, or missing model seeds.",
+            "Whisper instrumentation completed but did not emit both CPU and NPU transcript lines after explicit app-state reset. See log: /home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/resident_scheduler_compare_voice_repeat_hot_guarded_holdout_20260318/legacy/runs/run_003/logs/scheduler_support_cache_aware/step-001-voice-cold/voice-assistant-hybrid-small/voice-assistant-hybrid-small_whisper_bundle.log. Remediation: inspect the captured logcat for partial execution, native crashes, or missing model seeds."
+          ],
+          "workload_id": "voice_assistant"
+        }
+      ],
+      "total_latency_ms": null,
+      "total_regret_ms": null
+    }
+  ],
+  "policy_count": 1,
+  "repeat_count": 3,
+  "runs": [
+    {
+      "failing_policy_count": 1,
+      "policy_count": 1,
+      "run_id": "run_001",
+      "status": "fail"
+    },
+    {
+      "failing_policy_count": 1,
+      "policy_count": 1,
+      "run_id": "run_002",
+      "status": "fail"
+    },
+    {
+      "failing_policy_count": 1,
+      "policy_count": 1,
+      "run_id": "run_003",
+      "status": "fail"
+    }
+  ],
+  "status": "fail"
+}

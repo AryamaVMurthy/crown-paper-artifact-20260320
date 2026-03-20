@@ -1,0 +1,357 @@
+{
+  "interval_minutes": 10,
+  "loops": [
+    {
+      "index": 1,
+      "measurement_required": false,
+      "output": {
+        "changed_metrics": true,
+        "critique": "The paper claim must stay anchored to measured evidence. FastVLM budget 96 materially reduces TTFT versus budget 256.",
+        "decision": "tighten_claim",
+        "experiment": "evidence:fastvlm_budget_96_ttft Re-run the decisive comparison that best supports this claim and keep the unsupported backends explicit.",
+        "idea": "evidence:fastvlm_budget_96_ttft Tighten the novelty statement around measured support-aware control, not around unsupported GPU claims.",
+        "implementation_delta": "evidence:fastvlm_budget_96_ttft Update the abstract/contribution text to cite this evidence item directly."
+      },
+      "role": "novelty_critic",
+      "scheduled_at": "2026-03-16T10:00:00+05:30"
+    },
+    {
+      "index": 2,
+      "measurement_required": false,
+      "output": {
+        "changed_metrics": true,
+        "critique": "The dominant current bottleneck is: Adaptive pruning picks the 96-token bucket when the prefill window dominates.",
+        "decision": "prioritize_bottleneck",
+        "experiment": "evidence:fastvlm_adaptive_policy Collect one bounded measurement that isolates this bottleneck from the rest of the pipeline.",
+        "idea": "evidence:fastvlm_adaptive_policy Rank this issue above lower-leverage tuning until its artifact path is closed.",
+        "implementation_delta": "evidence:fastvlm_adaptive_policy Promote this bottleneck into the top-level open-problems report ordering."
+      },
+      "role": "bottleneck_finder",
+      "scheduled_at": "2026-03-16T10:10:00+05:30"
+    },
+    {
+      "index": 3,
+      "measurement_required": false,
+      "output": {
+        "changed_metrics": true,
+        "critique": "The next decisive experiment should target: The constrained Answer: contract improves exact-match GQA accuracy over the earlier decode contract.",
+        "decision": "accept",
+        "experiment": "evidence:fastvlm_gqa_contract Run the minimal experiment that can falsify the expected speedup or quality claim.",
+        "idea": "evidence:fastvlm_gqa_contract Use a matched before/after manifest pair so the comparison is defensible.",
+        "implementation_delta": "evidence:fastvlm_gqa_contract Add this experiment to the measured bundle report as a required next run."
+      },
+      "role": "experiment_designer",
+      "scheduled_at": "2026-03-16T10:20:00+05:30"
+    },
+    {
+      "index": 4,
+      "measurement_required": false,
+      "output": {
+        "changed_metrics": true,
+        "critique": "The simulator remains limited by evidence coverage. fastvlm.img512.tokens96.frames1 observed TTFT is 101.029 ms.",
+        "decision": "collect_holdout",
+        "experiment": "evidence:variant_ttft.fastvlm.img512.tokens96.frames1 Collect at least one holdout-calibration sweep for the stage family implicated by this evidence.",
+        "idea": "evidence:variant_ttft.fastvlm.img512.tokens96.frames1 Add more repeated variant sweeps before tuning the simulator model family.",
+        "implementation_delta": "evidence:variant_ttft.fastvlm.img512.tokens96.frames1 Keep simulator error status explicit until holdout data exists."
+      },
+      "role": "simulator_improver",
+      "scheduled_at": "2026-03-16T10:30:00+05:30"
+    },
+    {
+      "index": 5,
+      "measurement_required": false,
+      "output": {
+        "changed_metrics": true,
+        "critique": "Integrate only one change at a time. Current anchor: fastvlm.img512.tokens96.frames1 observed accuracy is 0.3100.",
+        "decision": "accept",
+        "experiment": "evidence:variant_accuracy.fastvlm.img512.tokens96.frames1 Validate the integration with the same artifact path that produced this evidence.",
+        "idea": "evidence:variant_accuracy.fastvlm.img512.tokens96.frames1 Accept the next delta only if it improves the measured bundle or closes a named blocker.",
+        "implementation_delta": "evidence:variant_accuracy.fastvlm.img512.tokens96.frames1 Wire this evidence item into the canonical bundle instead of creating a parallel report."
+      },
+      "role": "integration_planner",
+      "scheduled_at": "2026-03-16T10:40:00+05:30"
+    },
+    {
+      "index": 6,
+      "measurement_required": false,
+      "output": {
+        "changed_metrics": true,
+        "critique": "The paper narrative must not outrun the artifacts. fastvlm.img512.tokens128.frames1 observed TTFT is 190.511 ms.",
+        "decision": "draft_update",
+        "experiment": "evidence:variant_ttft.fastvlm.img512.tokens128.frames1 Cite the strongest corroborating artifact in the paper outline and keep the caveat alongside it.",
+        "idea": "evidence:variant_ttft.fastvlm.img512.tokens128.frames1 Draft the evaluation story around measured speedups and explicit unsupported lanes.",
+        "implementation_delta": "evidence:variant_ttft.fastvlm.img512.tokens128.frames1 Update the paper bundle summary to reference this measured evidence item."
+      },
+      "role": "paper_drafter",
+      "scheduled_at": "2026-03-16T10:50:00+05:30"
+    },
+    {
+      "index": 7,
+      "measurement_required": false,
+      "output": {
+        "changed_metrics": true,
+        "critique": "The paper claim must stay anchored to measured evidence. fastvlm.img512.tokens160.frames1 observed TTFT is 189.917 ms.",
+        "decision": "tighten_claim",
+        "experiment": "evidence:variant_ttft.fastvlm.img512.tokens160.frames1 Re-run the decisive comparison that best supports this claim and keep the unsupported backends explicit.",
+        "idea": "evidence:variant_ttft.fastvlm.img512.tokens160.frames1 Tighten the novelty statement around measured support-aware control, not around unsupported GPU claims.",
+        "implementation_delta": "evidence:variant_ttft.fastvlm.img512.tokens160.frames1 Update the abstract/contribution text to cite this evidence item directly."
+      },
+      "role": "novelty_critic",
+      "scheduled_at": "2026-03-16T11:00:00+05:30"
+    },
+    {
+      "index": 8,
+      "measurement_required": false,
+      "output": {
+        "changed_metrics": true,
+        "critique": "The dominant current bottleneck is: fastvlm.img512.tokens160.frames1 observed accuracy is 0.2885.",
+        "decision": "prioritize_bottleneck",
+        "experiment": "evidence:variant_accuracy.fastvlm.img512.tokens160.frames1 Collect one bounded measurement that isolates this bottleneck from the rest of the pipeline.",
+        "idea": "evidence:variant_accuracy.fastvlm.img512.tokens160.frames1 Rank this issue above lower-leverage tuning until its artifact path is closed.",
+        "implementation_delta": "evidence:variant_accuracy.fastvlm.img512.tokens160.frames1 Promote this bottleneck into the top-level open-problems report ordering."
+      },
+      "role": "bottleneck_finder",
+      "scheduled_at": "2026-03-16T11:10:00+05:30"
+    },
+    {
+      "index": 9,
+      "measurement_required": false,
+      "output": {
+        "changed_metrics": true,
+        "critique": "The next decisive experiment should target: fastvlm.img512.tokens192.frames1 observed TTFT is 190.882 ms.",
+        "decision": "accept",
+        "experiment": "evidence:variant_ttft.fastvlm.img512.tokens192.frames1 Run the minimal experiment that can falsify the expected speedup or quality claim.",
+        "idea": "evidence:variant_ttft.fastvlm.img512.tokens192.frames1 Use a matched before/after manifest pair so the comparison is defensible.",
+        "implementation_delta": "evidence:variant_ttft.fastvlm.img512.tokens192.frames1 Add this experiment to the measured bundle report as a required next run."
+      },
+      "role": "experiment_designer",
+      "scheduled_at": "2026-03-16T11:20:00+05:30"
+    },
+    {
+      "index": 10,
+      "measurement_required": false,
+      "output": {
+        "changed_metrics": true,
+        "critique": "The simulator remains limited by evidence coverage. fastvlm.img512.tokens224.frames1 observed TTFT is 190.756 ms.",
+        "decision": "collect_holdout",
+        "experiment": "evidence:variant_ttft.fastvlm.img512.tokens224.frames1 Collect at least one holdout-calibration sweep for the stage family implicated by this evidence.",
+        "idea": "evidence:variant_ttft.fastvlm.img512.tokens224.frames1 Add more repeated variant sweeps before tuning the simulator model family.",
+        "implementation_delta": "evidence:variant_ttft.fastvlm.img512.tokens224.frames1 Keep simulator error status explicit until holdout data exists."
+      },
+      "role": "simulator_improver",
+      "scheduled_at": "2026-03-16T11:30:00+05:30"
+    },
+    {
+      "index": 11,
+      "measurement_required": false,
+      "output": {
+        "changed_metrics": true,
+        "critique": "Integrate only one change at a time. Current anchor: fastvlm.img512.tokens256.frames1 observed TTFT is 280.211 ms.",
+        "decision": "accept",
+        "experiment": "evidence:variant_ttft.fastvlm.img512.tokens256.frames1 Validate the integration with the same artifact path that produced this evidence.",
+        "idea": "evidence:variant_ttft.fastvlm.img512.tokens256.frames1 Accept the next delta only if it improves the measured bundle or closes a named blocker.",
+        "implementation_delta": "evidence:variant_ttft.fastvlm.img512.tokens256.frames1 Wire this evidence item into the canonical bundle instead of creating a parallel report."
+      },
+      "role": "integration_planner",
+      "scheduled_at": "2026-03-16T11:40:00+05:30"
+    },
+    {
+      "index": 12,
+      "measurement_required": false,
+      "output": {
+        "changed_metrics": true,
+        "critique": "The paper narrative must not outrun the artifacts. fastvlm.img512.tokens256.frames1 observed accuracy is 0.3200.",
+        "decision": "draft_update",
+        "experiment": "evidence:variant_accuracy.fastvlm.img512.tokens256.frames1 Cite the strongest corroborating artifact in the paper outline and keep the caveat alongside it.",
+        "idea": "evidence:variant_accuracy.fastvlm.img512.tokens256.frames1 Draft the evaluation story around measured speedups and explicit unsupported lanes.",
+        "implementation_delta": "evidence:variant_accuracy.fastvlm.img512.tokens256.frames1 Update the paper bundle summary to reference this measured evidence item."
+      },
+      "role": "paper_drafter",
+      "scheduled_at": "2026-03-16T11:50:00+05:30"
+    },
+    {
+      "index": 13,
+      "measurement_required": false,
+      "output": {
+        "changed_metrics": true,
+        "critique": "The paper claim must stay anchored to measured evidence. fastvlm.img512.tokens160.frames1 exact-match GQA accuracy is 0.2885 over 104 samples.",
+        "decision": "tighten_claim",
+        "experiment": "evidence:gqa_accuracy.fastvlm.img512.tokens160.frames1 Re-run the decisive comparison that best supports this claim and keep the unsupported backends explicit.",
+        "idea": "evidence:gqa_accuracy.fastvlm.img512.tokens160.frames1 Tighten the novelty statement around measured support-aware control, not around unsupported GPU claims.",
+        "implementation_delta": "evidence:gqa_accuracy.fastvlm.img512.tokens160.frames1 Update the abstract/contribution text to cite this evidence item directly."
+      },
+      "role": "novelty_critic",
+      "scheduled_at": "2026-03-16T12:00:00+05:30"
+    },
+    {
+      "index": 14,
+      "measurement_required": false,
+      "output": {
+        "changed_metrics": true,
+        "critique": "The dominant current bottleneck is: fastvlm.img512.tokens256.frames1 exact-match GQA accuracy is 0.3200 over 50 samples.",
+        "decision": "prioritize_bottleneck",
+        "experiment": "evidence:gqa_accuracy.fastvlm.img512.tokens256.frames1 Collect one bounded measurement that isolates this bottleneck from the rest of the pipeline.",
+        "idea": "evidence:gqa_accuracy.fastvlm.img512.tokens256.frames1 Rank this issue above lower-leverage tuning until its artifact path is closed.",
+        "implementation_delta": "evidence:gqa_accuracy.fastvlm.img512.tokens256.frames1 Promote this bottleneck into the top-level open-problems report ordering."
+      },
+      "role": "bottleneck_finder",
+      "scheduled_at": "2026-03-16T12:10:00+05:30"
+    },
+    {
+      "index": 15,
+      "measurement_required": false,
+      "output": {
+        "changed_metrics": true,
+        "critique": "The next decisive experiment should target: fastvlm.img512.tokens96.frames1 exact-match GQA accuracy is 0.3100 over 500 samples.",
+        "decision": "accept",
+        "experiment": "evidence:gqa_accuracy.fastvlm.img512.tokens96.frames1 Run the minimal experiment that can falsify the expected speedup or quality claim.",
+        "idea": "evidence:gqa_accuracy.fastvlm.img512.tokens96.frames1 Use a matched before/after manifest pair so the comparison is defensible.",
+        "implementation_delta": "evidence:gqa_accuracy.fastvlm.img512.tokens96.frames1 Add this experiment to the measured bundle report as a required next run."
+      },
+      "role": "experiment_designer",
+      "scheduled_at": "2026-03-16T12:20:00+05:30"
+    },
+    {
+      "index": 16,
+      "measurement_required": false,
+      "output": {
+        "changed_metrics": true,
+        "critique": "The simulator remains limited by evidence coverage. vlm_one_shot baseline vlm-one-shot-cpu-small to vlm-one-shot-npu-small speedup 8.227x.",
+        "decision": "collect_holdout",
+        "experiment": "evidence:vlm_one_shot Collect at least one holdout-calibration sweep for the stage family implicated by this evidence.",
+        "idea": "evidence:vlm_one_shot Add more repeated variant sweeps before tuning the simulator model family.",
+        "implementation_delta": "evidence:vlm_one_shot Keep simulator error status explicit until holdout data exists."
+      },
+      "role": "simulator_improver",
+      "scheduled_at": "2026-03-16T12:30:00+05:30"
+    },
+    {
+      "index": 17,
+      "measurement_required": false,
+      "output": {
+        "changed_metrics": true,
+        "critique": "Integrate only one change at a time. Current anchor: voice_assistant baseline voice-assistant-cpu-small to voice-assistant-hybrid-small speedup 1.672x.",
+        "decision": "accept",
+        "experiment": "evidence:voice_assistant Validate the integration with the same artifact path that produced this evidence.",
+        "idea": "evidence:voice_assistant Accept the next delta only if it improves the measured bundle or closes a named blocker.",
+        "implementation_delta": "evidence:voice_assistant Wire this evidence item into the canonical bundle instead of creating a parallel report."
+      },
+      "role": "integration_planner",
+      "scheduled_at": "2026-03-16T12:40:00+05:30"
+    },
+    {
+      "index": 18,
+      "measurement_required": false,
+      "output": {
+        "changed_metrics": true,
+        "critique": "The paper narrative must not outrun the artifacts. multimodal_rag baseline multimodal-rag-cpu to multimodal-rag-mixed-cpu speedup 3.963x.",
+        "decision": "draft_update",
+        "experiment": "evidence:multimodal_rag Cite the strongest corroborating artifact in the paper outline and keep the caveat alongside it.",
+        "idea": "evidence:multimodal_rag Draft the evaluation story around measured speedups and explicit unsupported lanes.",
+        "implementation_delta": "evidence:multimodal_rag Update the paper bundle summary to reference this measured evidence item."
+      },
+      "role": "paper_drafter",
+      "scheduled_at": "2026-03-16T12:50:00+05:30"
+    },
+    {
+      "index": 19,
+      "measurement_required": false,
+      "output": {
+        "changed_metrics": true,
+        "critique": "The paper claim must stay anchored to measured evidence. Under nominal, vlm_one_shot selects vlm-one-shot-npu-small at 567.6160 ms.",
+        "decision": "tighten_claim",
+        "experiment": "evidence:robustness.nominal.vlm_one_shot Re-run the decisive comparison that best supports this claim and keep the unsupported backends explicit.",
+        "idea": "evidence:robustness.nominal.vlm_one_shot Tighten the novelty statement around measured support-aware control, not around unsupported GPU claims.",
+        "implementation_delta": "evidence:robustness.nominal.vlm_one_shot Update the abstract/contribution text to cite this evidence item directly."
+      },
+      "role": "novelty_critic",
+      "scheduled_at": "2026-03-16T13:00:00+05:30"
+    },
+    {
+      "index": 20,
+      "measurement_required": false,
+      "output": {
+        "changed_metrics": true,
+        "critique": "The dominant current bottleneck is: Under nominal, voice_assistant selects voice-assistant-hybrid-small at 680.8640 ms.",
+        "decision": "prioritize_bottleneck",
+        "experiment": "evidence:robustness.nominal.voice_assistant Collect one bounded measurement that isolates this bottleneck from the rest of the pipeline.",
+        "idea": "evidence:robustness.nominal.voice_assistant Rank this issue above lower-leverage tuning until its artifact path is closed.",
+        "implementation_delta": "evidence:robustness.nominal.voice_assistant Promote this bottleneck into the top-level open-problems report ordering."
+      },
+      "role": "bottleneck_finder",
+      "scheduled_at": "2026-03-16T13:10:00+05:30"
+    },
+    {
+      "index": 21,
+      "measurement_required": false,
+      "output": {
+        "changed_metrics": true,
+        "critique": "The next decisive experiment should target: Under nominal, multimodal_rag selects multimodal-rag-mixed-cpu at 1534.8073 ms.",
+        "decision": "accept",
+        "experiment": "evidence:robustness.nominal.multimodal_rag Run the minimal experiment that can falsify the expected speedup or quality claim.",
+        "idea": "evidence:robustness.nominal.multimodal_rag Use a matched before/after manifest pair so the comparison is defensible.",
+        "implementation_delta": "evidence:robustness.nominal.multimodal_rag Add this experiment to the measured bundle report as a required next run."
+      },
+      "role": "experiment_designer",
+      "scheduled_at": "2026-03-16T13:20:00+05:30"
+    },
+    {
+      "index": 22,
+      "measurement_required": false,
+      "output": {
+        "changed_metrics": true,
+        "critique": "The simulator remains limited by evidence coverage. Under warm_cache, vlm_one_shot selects vlm-one-shot-npu-small at 547.6160 ms.",
+        "decision": "collect_holdout",
+        "experiment": "evidence:robustness.warm_cache.vlm_one_shot Collect at least one holdout-calibration sweep for the stage family implicated by this evidence.",
+        "idea": "evidence:robustness.warm_cache.vlm_one_shot Add more repeated variant sweeps before tuning the simulator model family.",
+        "implementation_delta": "evidence:robustness.warm_cache.vlm_one_shot Keep simulator error status explicit until holdout data exists."
+      },
+      "role": "simulator_improver",
+      "scheduled_at": "2026-03-16T13:30:00+05:30"
+    },
+    {
+      "index": 23,
+      "measurement_required": false,
+      "output": {
+        "changed_metrics": true,
+        "critique": "Integrate only one change at a time. Current anchor: Under warm_cache, voice_assistant selects voice-assistant-hybrid-small at 660.8640 ms.",
+        "decision": "accept",
+        "experiment": "evidence:robustness.warm_cache.voice_assistant Validate the integration with the same artifact path that produced this evidence.",
+        "idea": "evidence:robustness.warm_cache.voice_assistant Accept the next delta only if it improves the measured bundle or closes a named blocker.",
+        "implementation_delta": "evidence:robustness.warm_cache.voice_assistant Wire this evidence item into the canonical bundle instead of creating a parallel report."
+      },
+      "role": "integration_planner",
+      "scheduled_at": "2026-03-16T13:40:00+05:30"
+    },
+    {
+      "index": 24,
+      "measurement_required": false,
+      "output": {
+        "changed_metrics": true,
+        "critique": "The paper narrative must not outrun the artifacts. Under warm_cache, multimodal_rag selects multimodal-rag-mixed-cpu at 1494.8073 ms.",
+        "decision": "draft_update",
+        "experiment": "evidence:robustness.warm_cache.multimodal_rag Cite the strongest corroborating artifact in the paper outline and keep the caveat alongside it.",
+        "idea": "evidence:robustness.warm_cache.multimodal_rag Draft the evaluation story around measured speedups and explicit unsupported lanes.",
+        "implementation_delta": "evidence:robustness.warm_cache.multimodal_rag Update the paper bundle summary to reference this measured evidence item."
+      },
+      "role": "paper_drafter",
+      "scheduled_at": "2026-03-16T13:50:00+05:30"
+    },
+    {
+      "index": 25,
+      "measurement_required": false,
+      "output": {
+        "changed_metrics": true,
+        "critique": "The paper claim must stay anchored to measured evidence. Under thermal_pressure, vlm_one_shot selects vlm-one-shot-npu-small at 589.6160 ms.",
+        "decision": "tighten_claim",
+        "experiment": "evidence:robustness.thermal_pressure.vlm_one_shot Re-run the decisive comparison that best supports this claim and keep the unsupported backends explicit.",
+        "idea": "evidence:robustness.thermal_pressure.vlm_one_shot Tighten the novelty statement around measured support-aware control, not around unsupported GPU claims.",
+        "implementation_delta": "evidence:robustness.thermal_pressure.vlm_one_shot Update the abstract/contribution text to cite this evidence item directly."
+      },
+      "role": "novelty_critic",
+      "scheduled_at": "2026-03-16T14:00:00+05:30"
+    }
+  ],
+  "start_time": "2026-03-16T10:00:00+05:30",
+  "time_mode": "simulate"
+}

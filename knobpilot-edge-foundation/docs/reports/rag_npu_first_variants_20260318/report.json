@@ -1,0 +1,67 @@
+{
+  "rows": [
+    {
+      "latency_ms": 6787.20728001078,
+      "logs_dir": "docs/reports/rag_npu_first_variants_20260318/logs/rag-default",
+      "manifest_id": "multimodal-rag-mixed-cpu-rag-default",
+      "primary_stage_ids": [
+        "fastvlm.npu",
+        "embeddinggemma.cpu",
+        "gemma270.npu"
+      ],
+      "semantic_pass": true,
+      "status": "pass",
+      "variant_id": "rag-default"
+    },
+    {
+      "latency_ms": 6527.815966983446,
+      "logs_dir": "docs/reports/rag_npu_first_variants_20260318/logs/rag-vtcm-8mb",
+      "manifest_id": "multimodal-rag-mixed-cpu-rag-vtcm-8mb",
+      "primary_stage_ids": [
+        "fastvlm.npu",
+        "embeddinggemma.cpu",
+        "gemma270.npu"
+      ],
+      "semantic_pass": true,
+      "status": "pass",
+      "variant_id": "rag-vtcm-8mb"
+    },
+    {
+      "latency_ms": 6389.489298997959,
+      "logs_dir": "docs/reports/rag_npu_first_variants_20260318/logs/rag-htp-burst",
+      "manifest_id": "multimodal-rag-mixed-cpu-rag-htp-burst",
+      "primary_stage_ids": [
+        "fastvlm.npu",
+        "embeddinggemma.cpu",
+        "gemma270.npu"
+      ],
+      "semantic_pass": true,
+      "status": "pass",
+      "variant_id": "rag-htp-burst"
+    },
+    {
+      "latency_ms": 6430.971315995676,
+      "logs_dir": "docs/reports/rag_npu_first_variants_20260318/logs/rag-htp-burst-vtcm-8mb",
+      "manifest_id": "multimodal-rag-mixed-cpu-rag-htp-burst-vtcm-8mb",
+      "primary_stage_ids": [
+        "fastvlm.npu",
+        "embeddinggemma.cpu",
+        "gemma270.npu"
+      ],
+      "semantic_pass": true,
+      "status": "pass",
+      "variant_id": "rag-htp-burst-vtcm-8mb"
+    }
+  ],
+  "status": "pass",
+  "summary": {
+    "baseline_latency_ms": 6787.20728001078,
+    "baseline_variant_id": "rag-default",
+    "best_latency_ms": 6389.489298997959,
+    "best_speedup_vs_baseline": 1.0622456603965507,
+    "best_variant_id": "rag-htp-burst",
+    "pass_row_count": 4,
+    "row_count": 4,
+    "status": "pass"
+  }
+}

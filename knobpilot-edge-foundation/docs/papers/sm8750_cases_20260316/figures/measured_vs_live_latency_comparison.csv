@@ -1,0 +1,4 @@
+workload_id,measured_baseline_ms,measured_selected_ms,live_baseline_ms,live_selected_ms
+vlm_one_shot,4847.4896,4847.4896,4847.489642,4847.489642
+voice_assistant,1138.4262,680.8640,1474.343403,644.907000
+multimodal_rag,8456.6180,6770.3615,8248.276717,6506.124271

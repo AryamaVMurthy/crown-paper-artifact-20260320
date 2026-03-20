@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>KnobPilot Exhaustive Knob Sweep</title>
+<style>
+body{font-family:sans-serif;margin:2rem;line-height:1.4;}
+table{border-collapse:collapse;width:100%;margin-bottom:1.5rem;}
+th,td{border:1px solid #ccc;padding:0.4rem;text-align:left;vertical-align:top;}
+th{background:#f2f2f2;}
+code{background:#f7f7f7;padding:0.1rem 0.25rem;}
+</style>
+</head>
+<body>
+<h1>KnobPilot Exhaustive Knob Sweep</h1>
+<p>Scenarios: <strong>4</strong></p>
+<p>Workloads: <strong>3</strong></p>
+<p>Evaluated rows: <strong>96048</strong></p>
+<h2>Optimization Targets</h2>
+<ul>
+<li><code>warm_cache_gain</code> on <code>vlm_one_shot</code>: <strong>18.794445</strong>. Warm-cache best latency improves 18.794x versus nominal.</li>
+<li><code>warm_cache_gain</code> on <code>multimodal_rag</code>: <strong>4.812437</strong>. Warm-cache best latency improves 4.812x versus nominal.</li>
+<li><code>thermal_pressure_penalty</code> on <code>voice_assistant</code>: <strong>1.065109</strong>. Thermal pressure slows best latency by 1.065x versus nominal.</li>
+<li><code>queue_backlog_penalty</code> on <code>voice_assistant</code>: <strong>1.05919</strong>. Queue backlog slows best latency by 1.059x versus nominal.</li>
+<li><code>warm_cache_gain</code> on <code>voice_assistant</code>: <strong>1.022581</strong>. Warm-cache best latency improves 1.023x versus nominal.</li>
+<li><code>thermal_pressure_penalty</code> on <code>multimodal_rag</code>: <strong>1.011384</strong>. Thermal pressure slows best latency by 1.011x versus nominal.</li>
+<li><code>queue_backlog_penalty</code> on <code>multimodal_rag</code>: <strong>1.010349</strong>. Queue backlog slows best latency by 1.010x versus nominal.</li>
+<li><code>thermal_pressure_penalty</code> on <code>vlm_one_shot</code>: <strong>1.004538</strong>. Thermal pressure slows best latency by 1.005x versus nominal.</li>
+<li><code>queue_backlog_penalty</code> on <code>vlm_one_shot</code>: <strong>1.004126</strong>. Queue backlog slows best latency by 1.004x versus nominal.</li>
+</ul>
+<h2>Scenario <code>nominal</code></h2>
+<p>Runtime state: <code>{&quot;hot_stage_ids&quot;: [], &quot;queue_depth&quot;: 0, &quot;thermal_headroom&quot;: 1.0}</code></p>
+<table>
+<thead><tr><th>Workload</th><th>Baseline</th><th>Best latency</th><th>Best score</th><th>Best quality</th><th>Frontier count</th><th>Speedup vs baseline</th></tr></thead>
+<tbody>
+<tr><td><code>vlm_one_shot</code></td><td><code>vlm_one_shot__fastvlm.cpu@fastvlm.img512.tokens96.frames1</code></td><td><code>vlm_one_shot__fastvlm.cpu@fastvlm.img384.tokens256.frames1</code><br>lat=4847.4896</td><td><code>vlm_one_shot__fastvlm.cpu@fastvlm.img384.tokens256.frames1</code><br>score=-157.20648</td><td><code>vlm_one_shot__fastvlm.npu@fastvlm.img768.tokens256.frames1</code><br>q=0.99</td><td>1</td><td>1.0</td></tr>
+<tr><td><code>voice_assistant</code></td><td><code>voice_assistant__whisper.cpu@whisper.chunk1.overlap_small__gemma270.cpu@gemma.greedy.ctx1024.out32</code></td><td><code>voice_assistant__whisper.cpu@whisper.chunk2.overlap_small__gemma1b.npu@gemma.greedy.ctx1024.out128</code><br>lat=675.787</td><td><code>voice_assistant__whisper.cpu@whisper.chunk2.overlap_medium__gemma1b.npu@gemma.beam4.ctx1024.out32</code><br>score=50.14065</td><td><code>voice_assistant__whisper.npu@whisper.chunk2.overlap_medium__gemma1b.cpu@gemma.beam4.ctx1024.out128</code><br>q=0.92</td><td>2</td><td>1.684593222420674</td></tr>
+<tr><td><code>multimodal_rag</code></td><td><code>multimodal_rag__fastvlm.cpu@fastvlm.img512.tokens96.frames1__embeddinggemma.cpu@embedding.topk8.rerank4.chunk256__gemma270.cpu@gemma.greedy.ctx1024.out32</code></td><td><code>multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk16.rerank0.chunk256__gemma1b.npu@gemma.greedy.ctx1024.out128</code><br>lat=5797.604</td><td><code>multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk16.rerank8.chunk256__gemma1b.npu@gemma.beam4.ctx1024.out64</code><br>score=-212.7902</td><td><code>multimodal_rag__fastvlm.npu@fastvlm.img768.tokens256.frames1__embeddinggemma.gpu@embedding.topk16.rerank8.chunk256__gemma1b.cpu@gemma.beam4.ctx1024.out128</code><br>q=0.9363</td><td>3</td><td>1.0797983270330294</td></tr>
+</tbody>
+</table>
+<h2>Scenario <code>warm_cache</code></h2>
+<p>Runtime state: <code>{&quot;hot_stage_ids&quot;: [&quot;fastvlm.npu&quot;, &quot;gemma270.npu&quot;, &quot;embeddinggemma.gpu&quot;], &quot;queue_depth&quot;: 0, &quot;thermal_headroom&quot;: 1.0}</code></p>
+<table>
+<thead><tr><th>Workload</th><th>Baseline</th><th>Best latency</th><th>Best score</th><th>Best quality</th><th>Frontier count</th><th>Speedup vs baseline</th></tr></thead>
+<tbody>
+<tr><td><code>vlm_one_shot</code></td><td><code>vlm_one_shot__fastvlm.cpu@fastvlm.img512.tokens96.frames1</code></td><td><code>vlm_one_shot__fastvlm.npu@fastvlm.img512.tokens96.frames1</code><br>lat=257.9214</td><td><code>vlm_one_shot__fastvlm.npu@fastvlm.img512.tokens96.frames1</code><br>score=70.14193</td><td><code>vlm_one_shot__fastvlm.cpu@fastvlm.img768.tokens256.frames1</code><br>q=0.99</td><td>2</td><td>18.79444512940764</td></tr>
+<tr><td><code>voice_assistant</code></td><td><code>voice_assistant__whisper.cpu@whisper.chunk1.overlap_small__gemma270.cpu@gemma.greedy.ctx1024.out32</code></td><td><code>voice_assistant__whisper.cpu@whisper.chunk2.overlap_small__gemma270.npu@gemma.greedy.ctx1024.out128</code><br>lat=660.864</td><td><code>voice_assistant__whisper.cpu@whisper.chunk2.overlap_medium__gemma270.npu@gemma.beam4.ctx1024.out32</code><br>score=50.8868</td><td><code>voice_assistant__whisper.npu@whisper.chunk2.overlap_medium__gemma1b.cpu@gemma.beam4.ctx1024.out128</code><br>q=0.92</td><td>2</td><td>1.7226330984892506</td></tr>
+<tr><td><code>multimodal_rag</code></td><td><code>multimodal_rag__fastvlm.cpu@fastvlm.img512.tokens96.frames1__embeddinggemma.cpu@embedding.topk8.rerank4.chunk256__gemma270.cpu@gemma.greedy.ctx1024.out32</code></td><td><code>multimodal_rag__fastvlm.npu@fastvlm.img512.tokens96.frames1__embeddinggemma.cpu@embedding.topk4.rerank8.chunk256__gemma270.npu@gemma.greedy.ctx1024.out32</code><br>lat=1204.7127</td><td><code>multimodal_rag__fastvlm.npu@fastvlm.img512.tokens96.frames1__embeddinggemma.cpu@embedding.topk16.rerank8.chunk256__gemma270.npu@gemma.beam4.ctx1024.out64</code><br>score=16.394365</td><td><code>multimodal_rag__fastvlm.cpu@fastvlm.img768.tokens96.frames1__embeddinggemma.gpu@embedding.topk16.rerank8.chunk256__gemma1b.cpu@gemma.beam4.ctx1024.out128</code><br>q=0.9363</td><td>5</td><td>5.196461446783121</td></tr>
+</tbody>
+</table>
+<h2>Scenario <code>thermal_pressure</code></h2>
+<p>Runtime state: <code>{&quot;hot_stage_ids&quot;: [], &quot;queue_depth&quot;: 1, &quot;thermal_headroom&quot;: 0.45}</code></p>
+<table>
+<thead><tr><th>Workload</th><th>Baseline</th><th>Best latency</th><th>Best score</th><th>Best quality</th><th>Frontier count</th><th>Speedup vs baseline</th></tr></thead>
+<tbody>
+<tr><td><code>vlm_one_shot</code></td><td><code>vlm_one_shot__fastvlm.cpu@fastvlm.img512.tokens96.frames1</code></td><td><code>vlm_one_shot__fastvlm.cpu@fastvlm.img384.tokens256.frames1</code><br>lat=4869.4896</td><td><code>vlm_one_shot__fastvlm.cpu@fastvlm.img384.tokens256.frames1</code><br>score=-160.50648</td><td><code>vlm_one_shot__fastvlm.npu@fastvlm.img768.tokens256.frames1</code><br>q=0.99</td><td>1</td><td>1.0</td></tr>
+<tr><td><code>voice_assistant</code></td><td><code>voice_assistant__whisper.cpu@whisper.chunk1.overlap_small__gemma270.cpu@gemma.greedy.ctx1024.out32</code></td><td><code>voice_assistant__whisper.cpu@whisper.chunk2.overlap_small__gemma1b.npu@gemma.greedy.ctx1024.out128</code><br>lat=719.787</td><td><code>voice_assistant__whisper.cpu@whisper.chunk2.overlap_medium__gemma1b.npu@gemma.beam4.ctx1024.out32</code><br>score=45.74065</td><td><code>voice_assistant__whisper.npu@whisper.chunk2.overlap_medium__gemma1b.cpu@gemma.beam4.ctx1024.out128</code><br>q=0.92</td><td>2</td><td>1.642744589718903</td></tr>
+<tr><td><code>multimodal_rag</code></td><td><code>multimodal_rag__fastvlm.cpu@fastvlm.img512.tokens96.frames1__embeddinggemma.cpu@embedding.topk8.rerank4.chunk256__gemma270.cpu@gemma.greedy.ctx1024.out32</code></td><td><code>multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk16.rerank0.chunk256__gemma1b.npu@gemma.greedy.ctx1024.out128</code><br>lat=5863.604</td><td><code>multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk16.rerank8.chunk256__gemma1b.npu@gemma.beam4.ctx1024.out64</code><br>score=-218.2902</td><td><code>multimodal_rag__fastvlm.npu@fastvlm.img768.tokens256.frames1__embeddinggemma.gpu@embedding.topk16.rerank8.chunk256__gemma1b.cpu@gemma.beam4.ctx1024.out128</code><br>q=0.9363</td><td>3</td><td>1.0789001269526386</td></tr>
+</tbody>
+</table>
+<h2>Scenario <code>queue_backlog</code></h2>
+<p>Runtime state: <code>{&quot;hot_stage_ids&quot;: [], &quot;queue_depth&quot;: 3, &quot;thermal_headroom&quot;: 0.75}</code></p>
+<table>
+<thead><tr><th>Workload</th><th>Baseline</th><th>Best latency</th><th>Best score</th><th>Best quality</th><th>Frontier count</th><th>Speedup vs baseline</th></tr></thead>
+<tbody>
+<tr><td><code>vlm_one_shot</code></td><td><code>vlm_one_shot__fastvlm.cpu@fastvlm.img512.tokens96.frames1</code></td><td><code>vlm_one_shot__fastvlm.cpu@fastvlm.img384.tokens256.frames1</code><br>lat=4867.4896</td><td><code>vlm_one_shot__fastvlm.cpu@fastvlm.img384.tokens256.frames1</code><br>score=-159.20648</td><td><code>vlm_one_shot__fastvlm.npu@fastvlm.img768.tokens256.frames1</code><br>q=0.99</td><td>1</td><td>1.0</td></tr>
+<tr><td><code>voice_assistant</code></td><td><code>voice_assistant__whisper.cpu@whisper.chunk1.overlap_small__gemma270.cpu@gemma.greedy.ctx1024.out32</code></td><td><code>voice_assistant__whisper.cpu@whisper.chunk2.overlap_small__gemma1b.npu@gemma.greedy.ctx1024.out128</code><br>lat=715.787</td><td><code>voice_assistant__whisper.cpu@whisper.chunk2.overlap_medium__gemma1b.npu@gemma.beam4.ctx1024.out32</code><br>score=47.14065</td><td><code>voice_assistant__whisper.npu@whisper.chunk2.overlap_medium__gemma1b.cpu@gemma.beam4.ctx1024.out128</code><br>q=0.92</td><td>2</td><td>1.646336410133182</td></tr>
+<tr><td><code>multimodal_rag</code></td><td><code>multimodal_rag__fastvlm.cpu@fastvlm.img512.tokens96.frames1__embeddinggemma.cpu@embedding.topk8.rerank4.chunk256__gemma270.cpu@gemma.greedy.ctx1024.out32</code></td><td><code>multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk16.rerank0.chunk256__gemma1b.npu@gemma.greedy.ctx1024.out128</code><br>lat=5857.604</td><td><code>multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk16.rerank8.chunk256__gemma1b.npu@gemma.beam4.ctx1024.out64</code><br>score=-216.7902</td><td><code>multimodal_rag__fastvlm.npu@fastvlm.img768.tokens256.frames1__embeddinggemma.gpu@embedding.topk16.rerank8.chunk256__gemma1b.cpu@gemma.beam4.ctx1024.out128</code><br>q=0.9363</td><td>3</td><td>1.07898094510998</td></tr>
+</tbody>
+</table>
+</body>
+</html>

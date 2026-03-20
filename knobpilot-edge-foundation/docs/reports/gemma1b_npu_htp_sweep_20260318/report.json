@@ -1,0 +1,100 @@
+{
+  "rows": [
+    {
+      "latency_ms": 59.176,
+      "log_path": "docs/reports/gemma1b_npu_htp_sweep_20260318/logs/gemma1b_npu_htp_burst.log",
+      "metadata": {
+        "benchmark": null,
+        "cache": {
+          "cache_build_detected": false,
+          "cache_dir": "",
+          "cache_load_detected": true,
+          "cache_messages": [],
+          "cache_paths": [
+            "/data/local/tmp/graphpilot_edge/Gemma3-1B-IT_q4_ekv1280_sm8750.litertlm.tf_lite_aux.xnnpack_cache",
+            "/data/local/tmp/graphpilot_edge/Gemma3-1B-IT_q4_ekv1280_sm8750.litertlm.tf_lite_embedder.xnnpack_cache"
+          ]
+        },
+        "decode_us": 38210.0,
+        "env_exports": {
+          "LITERT_LM_QNN_HTP_PERFORMANCE_MODE": "burst"
+        },
+        "error_messages": [],
+        "prefill_us": 20966.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 59.176
+      },
+      "mode": "burst",
+      "response_text": "OK",
+      "status": "pass"
+    },
+    {
+      "latency_ms": 101.708,
+      "log_path": "docs/reports/gemma1b_npu_htp_sweep_20260318/logs/gemma1b_npu_htp_balanced.log",
+      "metadata": {
+        "benchmark": null,
+        "cache": {
+          "cache_build_detected": false,
+          "cache_dir": "",
+          "cache_load_detected": true,
+          "cache_messages": [],
+          "cache_paths": [
+            "/data/local/tmp/graphpilot_edge/Gemma3-1B-IT_q4_ekv1280_sm8750.litertlm.tf_lite_aux.xnnpack_cache",
+            "/data/local/tmp/graphpilot_edge/Gemma3-1B-IT_q4_ekv1280_sm8750.litertlm.tf_lite_embedder.xnnpack_cache"
+          ]
+        },
+        "decode_us": 67724.0,
+        "env_exports": {
+          "LITERT_LM_QNN_HTP_PERFORMANCE_MODE": "balanced"
+        },
+        "error_messages": [],
+        "prefill_us": 33984.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 101.708
+      },
+      "mode": "balanced",
+      "response_text": "OK",
+      "status": "pass"
+    },
+    {
+      "latency_ms": 77.28,
+      "log_path": "docs/reports/gemma1b_npu_htp_sweep_20260318/logs/gemma1b_npu_htp_sustained_high_performance.log",
+      "metadata": {
+        "benchmark": null,
+        "cache": {
+          "cache_build_detected": false,
+          "cache_dir": "",
+          "cache_load_detected": true,
+          "cache_messages": [],
+          "cache_paths": [
+            "/data/local/tmp/graphpilot_edge/Gemma3-1B-IT_q4_ekv1280_sm8750.litertlm.tf_lite_aux.xnnpack_cache",
+            "/data/local/tmp/graphpilot_edge/Gemma3-1B-IT_q4_ekv1280_sm8750.litertlm.tf_lite_embedder.xnnpack_cache"
+          ]
+        },
+        "decode_us": 49658.0,
+        "env_exports": {
+          "LITERT_LM_QNN_HTP_PERFORMANCE_MODE": "sustained_high_performance"
+        },
+        "error_messages": [],
+        "prefill_us": 27622.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 77.28
+      },
+      "mode": "sustained_high_performance",
+      "response_text": "OK",
+      "status": "pass"
+    }
+  ],
+  "summary": {
+    "baseline_latency_ms": 59.176,
+    "baseline_mode": "burst",
+    "best_latency_ms": 59.176,
+    "best_mode": "burst",
+    "best_speedup_vs_baseline": 1.0,
+    "row_count": 3,
+    "status": "pass"
+  }
+}

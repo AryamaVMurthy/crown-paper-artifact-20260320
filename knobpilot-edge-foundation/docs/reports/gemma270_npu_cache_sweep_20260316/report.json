@@ -1,0 +1,92 @@
+{
+  "rows": [
+    {
+      "cache_state": "nocache",
+      "latency_ms": 51.589,
+      "log_path": "docs/reports/gemma270_npu_cache_sweep_20260316/logs/gemma270_npu_nocache.log",
+      "metadata": {
+        "benchmark": null,
+        "cache": {
+          "cache_build_detected": false,
+          "cache_dir": ":nocache",
+          "cache_load_detected": false,
+          "cache_messages": [],
+          "cache_paths": []
+        },
+        "decode_us": 31424.0,
+        "env_exports": {},
+        "error_messages": [],
+        "prefill_us": 20165.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 51.589
+      },
+      "response_text": "OK",
+      "status": "pass"
+    },
+    {
+      "cache_state": "cold_cache",
+      "latency_ms": 54.065,
+      "log_path": "docs/reports/gemma270_npu_cache_sweep_20260316/logs/gemma270_npu_cold_cache.log",
+      "metadata": {
+        "benchmark": null,
+        "cache": {
+          "cache_build_detected": true,
+          "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma270_npu",
+          "cache_load_detected": false,
+          "cache_messages": [],
+          "cache_paths": [
+            "/data/local/tmp/litert_matrix_20260314/cache/gemma270_npu/gemma3-270m-it-q8.qualcomm.sm8750.litertlm.tf_lite_aux.xnnpack_cache",
+            "/data/local/tmp/litert_matrix_20260314/cache/gemma270_npu/gemma3-270m-it-q8.qualcomm.sm8750.litertlm.tf_lite_embedder.xnnpack_cache"
+          ]
+        },
+        "decode_us": 35200.0,
+        "env_exports": {},
+        "error_messages": [],
+        "prefill_us": 18865.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 54.065
+      },
+      "response_text": "OK",
+      "status": "pass"
+    },
+    {
+      "cache_state": "warm_cache",
+      "latency_ms": 52.191,
+      "log_path": "docs/reports/gemma270_npu_cache_sweep_20260316/logs/gemma270_npu_warm_cache.log",
+      "metadata": {
+        "benchmark": null,
+        "cache": {
+          "cache_build_detected": false,
+          "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma270_npu",
+          "cache_load_detected": true,
+          "cache_messages": [],
+          "cache_paths": [
+            "/data/local/tmp/litert_matrix_20260314/cache/gemma270_npu/gemma3-270m-it-q8.qualcomm.sm8750.litertlm.tf_lite_aux.xnnpack_cache",
+            "/data/local/tmp/litert_matrix_20260314/cache/gemma270_npu/gemma3-270m-it-q8.qualcomm.sm8750.litertlm.tf_lite_embedder.xnnpack_cache"
+          ]
+        },
+        "decode_us": 31643.0,
+        "env_exports": {},
+        "error_messages": [],
+        "prefill_us": 20548.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 52.191
+      },
+      "response_text": "OK",
+      "status": "pass"
+    }
+  ],
+  "summary": {
+    "baseline_cache_state": "nocache",
+    "baseline_latency_ms": 51.589,
+    "best_cache_state": "nocache",
+    "best_latency_ms": 51.589,
+    "best_speedup_vs_baseline": 1.0,
+    "row_count": 3,
+    "status": "pass",
+    "warm_vs_cold_speedup": 1.035906573930371
+  }
+}

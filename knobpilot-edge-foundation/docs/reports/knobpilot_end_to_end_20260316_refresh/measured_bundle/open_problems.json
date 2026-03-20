@@ -1,0 +1,7 @@
+[
+  "gpu_qualification",
+  "simulator_holdout_coverage",
+  "end_to_end_workload_measurement",
+  "gemma1b_cpu_semantic_reliability",
+  "embeddinggemma_npu_qualification"
+]

@@ -1,0 +1,1977 @@
+{
+  "optimization_targets": [
+    {
+      "detail": "Warm-cache best latency improves 18.794x versus nominal.",
+      "magnitude": 18.794445,
+      "type": "warm_cache_gain",
+      "workload_id": "vlm_one_shot"
+    },
+    {
+      "detail": "Warm-cache best latency improves 4.812x versus nominal.",
+      "magnitude": 4.812437,
+      "type": "warm_cache_gain",
+      "workload_id": "multimodal_rag"
+    },
+    {
+      "detail": "Thermal pressure slows best latency by 1.065x versus nominal.",
+      "magnitude": 1.065109,
+      "type": "thermal_pressure_penalty",
+      "workload_id": "voice_assistant"
+    },
+    {
+      "detail": "Queue backlog slows best latency by 1.059x versus nominal.",
+      "magnitude": 1.05919,
+      "type": "queue_backlog_penalty",
+      "workload_id": "voice_assistant"
+    },
+    {
+      "detail": "Warm-cache best latency improves 1.023x versus nominal.",
+      "magnitude": 1.022581,
+      "type": "warm_cache_gain",
+      "workload_id": "voice_assistant"
+    },
+    {
+      "detail": "Thermal pressure slows best latency by 1.011x versus nominal.",
+      "magnitude": 1.011384,
+      "type": "thermal_pressure_penalty",
+      "workload_id": "multimodal_rag"
+    },
+    {
+      "detail": "Queue backlog slows best latency by 1.010x versus nominal.",
+      "magnitude": 1.010349,
+      "type": "queue_backlog_penalty",
+      "workload_id": "multimodal_rag"
+    },
+    {
+      "detail": "Thermal pressure slows best latency by 1.005x versus nominal.",
+      "magnitude": 1.004538,
+      "type": "thermal_pressure_penalty",
+      "workload_id": "vlm_one_shot"
+    },
+    {
+      "detail": "Queue backlog slows best latency by 1.004x versus nominal.",
+      "magnitude": 1.004126,
+      "type": "queue_backlog_penalty",
+      "workload_id": "vlm_one_shot"
+    }
+  ],
+  "row_count": 96048,
+  "scenario_count": 4,
+  "scenarios": {
+    "nominal": {
+      "runtime_state": {
+        "hot_stage_ids": [],
+        "queue_depth": 0,
+        "thermal_headroom": 1.0
+      },
+      "workloads": {
+        "multimodal_rag": {
+          "baseline_manifest_id": "multimodal_rag__fastvlm.cpu@fastvlm.img512.tokens96.frames1__embeddinggemma.cpu@embedding.topk8.rerank4.chunk256__gemma270.cpu@gemma.greedy.ctx1024.out32",
+          "best_by_latency": {
+            "knobs": {
+              "embeddinggemma.cpu.chunk_tokens": 256,
+              "embeddinggemma.cpu.rerank_depth": 0,
+              "embeddinggemma.cpu.top_k": 16,
+              "fastvlm.cpu.frames": 1,
+              "fastvlm.cpu.image_size": 384,
+              "fastvlm.cpu.visual_tokens": 96,
+              "gemma1b.npu.beam_width": 1,
+              "gemma1b.npu.context_tokens": 1024,
+              "gemma1b.npu.decode_mode": "greedy",
+              "gemma1b.npu.max_output_tokens": 128
+            },
+            "latency_ms": 5797.604,
+            "manifest_id": "multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk16.rerank0.chunk256__gemma1b.npu@gemma.greedy.ctx1024.out128",
+            "peak_memory_mb": 1111.2,
+            "policy": "accelerated",
+            "quality_score": 0.9025,
+            "score": -214.4422,
+            "stage_backends": [
+              "cpu",
+              "cpu",
+              "npu"
+            ]
+          },
+          "best_by_quality": {
+            "knobs": {
+              "embeddinggemma.gpu.chunk_tokens": 256,
+              "embeddinggemma.gpu.rerank_depth": 8,
+              "embeddinggemma.gpu.top_k": 16,
+              "fastvlm.npu.frames": 1,
+              "fastvlm.npu.image_size": 768,
+              "fastvlm.npu.visual_tokens": 256,
+              "gemma1b.cpu.beam_width": 4,
+              "gemma1b.cpu.context_tokens": 1024,
+              "gemma1b.cpu.decode_mode": "beam4",
+              "gemma1b.cpu.max_output_tokens": 128
+            },
+            "latency_ms": 11392.2942,
+            "manifest_id": "multimodal_rag__fastvlm.npu@fastvlm.img768.tokens256.frames1__embeddinggemma.gpu@embedding.topk16.rerank8.chunk256__gemma1b.cpu@gemma.beam4.ctx1024.out128",
+            "peak_memory_mb": 2224.7,
+            "policy": "accelerated",
+            "quality_score": 0.9363,
+            "score": -503.43171,
+            "stage_backends": [
+              "npu",
+              "gpu",
+              "cpu"
+            ]
+          },
+          "best_by_score": {
+            "knobs": {
+              "embeddinggemma.cpu.chunk_tokens": 256,
+              "embeddinggemma.cpu.rerank_depth": 8,
+              "embeddinggemma.cpu.top_k": 16,
+              "fastvlm.cpu.frames": 1,
+              "fastvlm.cpu.image_size": 384,
+              "fastvlm.cpu.visual_tokens": 96,
+              "gemma1b.npu.beam_width": 4,
+              "gemma1b.npu.context_tokens": 1024,
+              "gemma1b.npu.decode_mode": "beam4",
+              "gemma1b.npu.max_output_tokens": 64
+            },
+            "latency_ms": 5798.204,
+            "manifest_id": "multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk16.rerank8.chunk256__gemma1b.npu@gemma.beam4.ctx1024.out64",
+            "peak_memory_mb": 1200.0,
+            "policy": "accelerated",
+            "quality_score": 0.9312,
+            "score": -212.7902,
+            "stage_backends": [
+              "cpu",
+              "cpu",
+              "npu"
+            ]
+          },
+          "best_latency_speedup_vs_baseline": 1.0797983270330294,
+          "best_score_speedup_vs_baseline": 1.0796865891576082,
+          "latency_quality_frontier": [
+            {
+              "knobs": {
+                "embeddinggemma.cpu.chunk_tokens": 256,
+                "embeddinggemma.cpu.rerank_depth": 0,
+                "embeddinggemma.cpu.top_k": 16,
+                "fastvlm.cpu.frames": 1,
+                "fastvlm.cpu.image_size": 384,
+                "fastvlm.cpu.visual_tokens": 96,
+                "gemma1b.npu.beam_width": 1,
+                "gemma1b.npu.context_tokens": 1024,
+                "gemma1b.npu.decode_mode": "greedy",
+                "gemma1b.npu.max_output_tokens": 128
+              },
+              "latency_ms": 5797.604,
+              "manifest_id": "multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk16.rerank0.chunk256__gemma1b.npu@gemma.greedy.ctx1024.out128",
+              "peak_memory_mb": 1111.2,
+              "policy": "accelerated",
+              "quality_score": 0.9025,
+              "score": -214.4422,
+              "stage_backends": [
+                "cpu",
+                "cpu",
+                "npu"
+              ]
+            },
+            {
+              "knobs": {
+                "embeddinggemma.cpu.chunk_tokens": 256,
+                "embeddinggemma.cpu.rerank_depth": 8,
+                "embeddinggemma.cpu.top_k": 16,
+                "fastvlm.cpu.frames": 1,
+                "fastvlm.cpu.image_size": 384,
+                "fastvlm.cpu.visual_tokens": 96,
+                "gemma1b.npu.beam_width": 2,
+                "gemma1b.npu.context_tokens": 1024,
+                "gemma1b.npu.decode_mode": "beam2",
+                "gemma1b.npu.max_output_tokens": 128
+              },
+              "latency_ms": 5797.804,
+              "manifest_id": "multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk16.rerank8.chunk256__gemma1b.npu@gemma.beam2.ctx1024.out128",
+              "peak_memory_mb": 1238.0,
+              "policy": "accelerated",
+              "quality_score": 0.9225,
+              "score": -213.8202,
+              "stage_backends": [
+                "cpu",
+                "cpu",
+                "npu"
+              ]
+            },
+            {
+              "knobs": {
+                "embeddinggemma.cpu.chunk_tokens": 256,
+                "embeddinggemma.cpu.rerank_depth": 8,
+                "embeddinggemma.cpu.top_k": 16,
+                "fastvlm.cpu.frames": 1,
+                "fastvlm.cpu.image_size": 384,
+                "fastvlm.cpu.visual_tokens": 96,
+                "gemma1b.npu.beam_width": 4,
+                "gemma1b.npu.context_tokens": 1024,
+                "gemma1b.npu.decode_mode": "beam4",
+                "gemma1b.npu.max_output_tokens": 128
+              },
+              "latency_ms": 5798.204,
+              "manifest_id": "multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk16.rerank8.chunk256__gemma1b.npu@gemma.beam4.ctx1024.out128",
+              "peak_memory_mb": 1520.0,
+              "policy": "accelerated",
+              "quality_score": 0.9363,
+              "score": -215.4802,
+              "stage_backends": [
+                "cpu",
+                "cpu",
+                "npu"
+              ]
+            }
+          ],
+          "latency_quality_frontier_count": 3,
+          "manifest_count": 23328,
+          "top_speedups_vs_baseline": [
+            {
+              "latency_ms": 5797.604,
+              "manifest_id": "multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk4.rerank0.chunk256__gemma1b.npu@gemma.greedy.ctx1024.out32",
+              "policy": "accelerated",
+              "quality_score": 0.8113,
+              "speedup_vs_baseline": 1.079798
+            },
+            {
+              "latency_ms": 5797.604,
+              "manifest_id": "multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk4.rerank0.chunk256__gemma1b.npu@gemma.greedy.ctx1024.out64",
+              "policy": "accelerated",
+              "quality_score": 0.8113,
+              "speedup_vs_baseline": 1.079798
+            },
+            {
+              "latency_ms": 5797.604,
+              "manifest_id": "multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk4.rerank0.chunk256__gemma1b.npu@gemma.greedy.ctx1024.out128",
+              "policy": "accelerated",
+              "quality_score": 0.8113,
+              "speedup_vs_baseline": 1.079798
+            },
+            {
+              "latency_ms": 5797.604,
+              "manifest_id": "multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk4.rerank4.chunk256__gemma1b.npu@gemma.greedy.ctx1024.out32",
+              "policy": "accelerated",
+              "quality_score": 0.8269,
+              "speedup_vs_baseline": 1.079798
+            },
+            {
+              "latency_ms": 5797.604,
+              "manifest_id": "multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk4.rerank4.chunk256__gemma1b.npu@gemma.greedy.ctx1024.out64",
+              "policy": "accelerated",
+              "quality_score": 0.8269,
+              "speedup_vs_baseline": 1.079798
+            }
+          ]
+        },
+        "vlm_one_shot": {
+          "baseline_manifest_id": "vlm_one_shot__fastvlm.cpu@fastvlm.img512.tokens96.frames1",
+          "best_by_latency": {
+            "knobs": {
+              "fastvlm.cpu.frames": 1,
+              "fastvlm.cpu.image_size": 384,
+              "fastvlm.cpu.visual_tokens": 256
+            },
+            "latency_ms": 4847.4896,
+            "manifest_id": "vlm_one_shot__fastvlm.cpu@fastvlm.img384.tokens256.frames1",
+            "peak_memory_mb": 1303.2,
+            "policy": "all_cpu",
+            "quality_score": 0.99,
+            "score": -157.20648,
+            "stage_backends": [
+              "cpu"
+            ]
+          },
+          "best_by_quality": {
+            "knobs": {
+              "fastvlm.npu.frames": 1,
+              "fastvlm.npu.image_size": 768,
+              "fastvlm.npu.visual_tokens": 256
+            },
+            "latency_ms": 6257.7197,
+            "manifest_id": "vlm_one_shot__fastvlm.npu@fastvlm.img768.tokens256.frames1",
+            "peak_memory_mb": 1399.2,
+            "policy": "accelerated",
+            "quality_score": 0.99,
+            "score": -229.877985,
+            "stage_backends": [
+              "npu"
+            ]
+          },
+          "best_by_score": {
+            "knobs": {
+              "fastvlm.cpu.frames": 1,
+              "fastvlm.cpu.image_size": 384,
+              "fastvlm.cpu.visual_tokens": 256
+            },
+            "latency_ms": 4847.4896,
+            "manifest_id": "vlm_one_shot__fastvlm.cpu@fastvlm.img384.tokens256.frames1",
+            "peak_memory_mb": 1303.2,
+            "policy": "all_cpu",
+            "quality_score": 0.99,
+            "score": -157.20648,
+            "stage_backends": [
+              "cpu"
+            ]
+          },
+          "best_latency_speedup_vs_baseline": 1.0,
+          "best_score_speedup_vs_baseline": 1.0,
+          "latency_quality_frontier": [
+            {
+              "knobs": {
+                "fastvlm.cpu.frames": 1,
+                "fastvlm.cpu.image_size": 384,
+                "fastvlm.cpu.visual_tokens": 256
+              },
+              "latency_ms": 4847.4896,
+              "manifest_id": "vlm_one_shot__fastvlm.cpu@fastvlm.img384.tokens256.frames1",
+              "peak_memory_mb": 1303.2,
+              "policy": "all_cpu",
+              "quality_score": 0.99,
+              "score": -157.20648,
+              "stage_backends": [
+                "cpu"
+              ]
+            }
+          ],
+          "latency_quality_frontier_count": 1,
+          "manifest_count": 36,
+          "top_speedups_vs_baseline": [
+            {
+              "latency_ms": 4847.4896,
+              "manifest_id": "vlm_one_shot__fastvlm.cpu@fastvlm.img384.tokens96.frames1",
+              "policy": "all_cpu",
+              "quality_score": 0.94,
+              "speedup_vs_baseline": 1.0
+            },
+            {
+              "latency_ms": 4847.4896,
+              "manifest_id": "vlm_one_shot__fastvlm.cpu@fastvlm.img384.tokens128.frames1",
+              "policy": "all_cpu",
+              "quality_score": 0.95,
+              "speedup_vs_baseline": 1.0
+            },
+            {
+              "latency_ms": 4847.4896,
+              "manifest_id": "vlm_one_shot__fastvlm.cpu@fastvlm.img384.tokens160.frames1",
+              "policy": "all_cpu",
+              "quality_score": 0.96,
+              "speedup_vs_baseline": 1.0
+            },
+            {
+              "latency_ms": 4847.4896,
+              "manifest_id": "vlm_one_shot__fastvlm.cpu@fastvlm.img384.tokens192.frames1",
+              "policy": "all_cpu",
+              "quality_score": 0.97,
+              "speedup_vs_baseline": 1.0
+            },
+            {
+              "latency_ms": 4847.4896,
+              "manifest_id": "vlm_one_shot__fastvlm.cpu@fastvlm.img384.tokens224.frames1",
+              "policy": "all_cpu",
+              "quality_score": 0.98,
+              "speedup_vs_baseline": 1.0
+            }
+          ]
+        },
+        "voice_assistant": {
+          "baseline_manifest_id": "voice_assistant__whisper.cpu@whisper.chunk1.overlap_small__gemma270.cpu@gemma.greedy.ctx1024.out32",
+          "best_by_latency": {
+            "knobs": {
+              "gemma1b.npu.beam_width": 1,
+              "gemma1b.npu.context_tokens": 1024,
+              "gemma1b.npu.decode_mode": "greedy",
+              "gemma1b.npu.max_output_tokens": 128,
+              "whisper.cpu.chunk_seconds": 2.0,
+              "whisper.cpu.overlap_fraction": 0.1
+            },
+            "latency_ms": 675.787,
+            "manifest_id": "voice_assistant__whisper.cpu@whisper.chunk2.overlap_small__gemma1b.npu@gemma.greedy.ctx1024.out128",
+            "peak_memory_mb": 1097.0,
+            "policy": "accelerated",
+            "quality_score": 0.9025,
+            "score": 48.59065,
+            "stage_backends": [
+              "cpu",
+              "npu"
+            ]
+          },
+          "best_by_quality": {
+            "knobs": {
+              "gemma1b.cpu.beam_width": 4,
+              "gemma1b.cpu.context_tokens": 1024,
+              "gemma1b.cpu.decode_mode": "beam4",
+              "gemma1b.cpu.max_output_tokens": 128,
+              "whisper.npu.chunk_seconds": 2.0,
+              "whisper.npu.overlap_fraction": 0.2
+            },
+            "latency_ms": 7237.1908,
+            "manifest_id": "voice_assistant__whisper.npu@whisper.chunk2.overlap_medium__gemma1b.cpu@gemma.beam4.ctx1024.out128",
+            "peak_memory_mb": 2224.7,
+            "policy": "accelerated",
+            "quality_score": 0.92,
+            "score": -289.30654,
+            "stage_backends": [
+              "npu",
+              "cpu"
+            ]
+          },
+          "best_by_score": {
+            "knobs": {
+              "gemma1b.npu.beam_width": 4,
+              "gemma1b.npu.context_tokens": 1024,
+              "gemma1b.npu.decode_mode": "beam4",
+              "gemma1b.npu.max_output_tokens": 32,
+              "whisper.cpu.chunk_seconds": 2.0,
+              "whisper.cpu.overlap_fraction": 0.2
+            },
+            "latency_ms": 676.387,
+            "manifest_id": "voice_assistant__whisper.cpu@whisper.chunk2.overlap_medium__gemma1b.npu@gemma.beam4.ctx1024.out32",
+            "peak_memory_mb": 1040.0,
+            "policy": "accelerated",
+            "quality_score": 0.9156,
+            "score": 50.14065,
+            "stage_backends": [
+              "cpu",
+              "npu"
+            ]
+          },
+          "best_latency_speedup_vs_baseline": 1.684593222420674,
+          "best_score_speedup_vs_baseline": 1.6830988768264326,
+          "latency_quality_frontier": [
+            {
+              "knobs": {
+                "gemma1b.npu.beam_width": 1,
+                "gemma1b.npu.context_tokens": 1024,
+                "gemma1b.npu.decode_mode": "greedy",
+                "gemma1b.npu.max_output_tokens": 128,
+                "whisper.cpu.chunk_seconds": 2.0,
+                "whisper.cpu.overlap_fraction": 0.1
+              },
+              "latency_ms": 675.787,
+              "manifest_id": "voice_assistant__whisper.cpu@whisper.chunk2.overlap_small__gemma1b.npu@gemma.greedy.ctx1024.out128",
+              "peak_memory_mb": 1097.0,
+              "policy": "accelerated",
+              "quality_score": 0.9025,
+              "score": 48.59065,
+              "stage_backends": [
+                "cpu",
+                "npu"
+              ]
+            },
+            {
+              "knobs": {
+                "gemma1b.npu.beam_width": 2,
+                "gemma1b.npu.context_tokens": 1024,
+                "gemma1b.npu.decode_mode": "beam2",
+                "gemma1b.npu.max_output_tokens": 128,
+                "whisper.cpu.chunk_seconds": 2.0,
+                "whisper.cpu.overlap_fraction": 0.2
+              },
+              "latency_ms": 675.987,
+              "manifest_id": "voice_assistant__whisper.cpu@whisper.chunk2.overlap_medium__gemma1b.npu@gemma.beam2.ctx1024.out128",
+              "peak_memory_mb": 1238.0,
+              "policy": "accelerated",
+              "quality_score": 0.92,
+              "score": 48.82065,
+              "stage_backends": [
+                "cpu",
+                "npu"
+              ]
+            }
+          ],
+          "latency_quality_frontier_count": 2,
+          "manifest_count": 648,
+          "top_speedups_vs_baseline": [
+            {
+              "latency_ms": 675.787,
+              "manifest_id": "voice_assistant__whisper.cpu@whisper.chunk0p5.overlap_none__gemma1b.npu@gemma.greedy.ctx1024.out32",
+              "policy": "accelerated",
+              "quality_score": 0.855,
+              "speedup_vs_baseline": 1.684593
+            },
+            {
+              "latency_ms": 675.787,
+              "manifest_id": "voice_assistant__whisper.cpu@whisper.chunk0p5.overlap_none__gemma1b.npu@gemma.greedy.ctx1024.out64",
+              "policy": "accelerated",
+              "quality_score": 0.855,
+              "speedup_vs_baseline": 1.684593
+            },
+            {
+              "latency_ms": 675.787,
+              "manifest_id": "voice_assistant__whisper.cpu@whisper.chunk0p5.overlap_none__gemma1b.npu@gemma.greedy.ctx1024.out128",
+              "policy": "accelerated",
+              "quality_score": 0.855,
+              "speedup_vs_baseline": 1.684593
+            },
+            {
+              "latency_ms": 675.787,
+              "manifest_id": "voice_assistant__whisper.cpu@whisper.chunk0p5.overlap_small__gemma1b.npu@gemma.greedy.ctx1024.out32",
+              "policy": "accelerated",
+              "quality_score": 0.8556,
+              "speedup_vs_baseline": 1.684593
+            },
+            {
+              "latency_ms": 675.787,
+              "manifest_id": "voice_assistant__whisper.cpu@whisper.chunk0p5.overlap_small__gemma1b.npu@gemma.greedy.ctx1024.out64",
+              "policy": "accelerated",
+              "quality_score": 0.865,
+              "speedup_vs_baseline": 1.684593
+            }
+          ]
+        }
+      }
+    },
+    "queue_backlog": {
+      "runtime_state": {
+        "hot_stage_ids": [],
+        "queue_depth": 3,
+        "thermal_headroom": 0.75
+      },
+      "workloads": {
+        "multimodal_rag": {
+          "baseline_manifest_id": "multimodal_rag__fastvlm.cpu@fastvlm.img512.tokens96.frames1__embeddinggemma.cpu@embedding.topk8.rerank4.chunk256__gemma270.cpu@gemma.greedy.ctx1024.out32",
+          "best_by_latency": {
+            "knobs": {
+              "embeddinggemma.cpu.chunk_tokens": 256,
+              "embeddinggemma.cpu.rerank_depth": 0,
+              "embeddinggemma.cpu.top_k": 16,
+              "fastvlm.cpu.frames": 1,
+              "fastvlm.cpu.image_size": 384,
+              "fastvlm.cpu.visual_tokens": 96,
+              "gemma1b.npu.beam_width": 1,
+              "gemma1b.npu.context_tokens": 1024,
+              "gemma1b.npu.decode_mode": "greedy",
+              "gemma1b.npu.max_output_tokens": 128
+            },
+            "latency_ms": 5857.604,
+            "manifest_id": "multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk16.rerank0.chunk256__gemma1b.npu@gemma.greedy.ctx1024.out128",
+            "peak_memory_mb": 1111.2,
+            "policy": "accelerated",
+            "quality_score": 0.9025,
+            "score": -218.4422,
+            "stage_backends": [
+              "cpu",
+              "cpu",
+              "npu"
+            ]
+          },
+          "best_by_quality": {
+            "knobs": {
+              "embeddinggemma.gpu.chunk_tokens": 256,
+              "embeddinggemma.gpu.rerank_depth": 8,
+              "embeddinggemma.gpu.top_k": 16,
+              "fastvlm.npu.frames": 1,
+              "fastvlm.npu.image_size": 768,
+              "fastvlm.npu.visual_tokens": 256,
+              "gemma1b.cpu.beam_width": 4,
+              "gemma1b.cpu.context_tokens": 1024,
+              "gemma1b.cpu.decode_mode": "beam4",
+              "gemma1b.cpu.max_output_tokens": 128
+            },
+            "latency_ms": 11452.2942,
+            "manifest_id": "multimodal_rag__fastvlm.npu@fastvlm.img768.tokens256.frames1__embeddinggemma.gpu@embedding.topk16.rerank8.chunk256__gemma1b.cpu@gemma.beam4.ctx1024.out128",
+            "peak_memory_mb": 2224.7,
+            "policy": "accelerated",
+            "quality_score": 0.9363,
+            "score": -507.43171,
+            "stage_backends": [
+              "npu",
+              "gpu",
+              "cpu"
+            ]
+          },
+          "best_by_score": {
+            "knobs": {
+              "embeddinggemma.cpu.chunk_tokens": 256,
+              "embeddinggemma.cpu.rerank_depth": 8,
+              "embeddinggemma.cpu.top_k": 16,
+              "fastvlm.cpu.frames": 1,
+              "fastvlm.cpu.image_size": 384,
+              "fastvlm.cpu.visual_tokens": 96,
+              "gemma1b.npu.beam_width": 4,
+              "gemma1b.npu.context_tokens": 1024,
+              "gemma1b.npu.decode_mode": "beam4",
+              "gemma1b.npu.max_output_tokens": 64
+            },
+            "latency_ms": 5858.204,
+            "manifest_id": "multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk16.rerank8.chunk256__gemma1b.npu@gemma.beam4.ctx1024.out64",
+            "peak_memory_mb": 1200.0,
+            "policy": "accelerated",
+            "quality_score": 0.9312,
+            "score": -216.7902,
+            "stage_backends": [
+              "cpu",
+              "cpu",
+              "npu"
+            ]
+          },
+          "best_latency_speedup_vs_baseline": 1.07898094510998,
+          "best_score_speedup_vs_baseline": 1.0788704353757568,
+          "latency_quality_frontier": [
+            {
+              "knobs": {
+                "embeddinggemma.cpu.chunk_tokens": 256,
+                "embeddinggemma.cpu.rerank_depth": 0,
+                "embeddinggemma.cpu.top_k": 16,
+                "fastvlm.cpu.frames": 1,
+                "fastvlm.cpu.image_size": 384,
+                "fastvlm.cpu.visual_tokens": 96,
+                "gemma1b.npu.beam_width": 1,
+                "gemma1b.npu.context_tokens": 1024,
+                "gemma1b.npu.decode_mode": "greedy",
+                "gemma1b.npu.max_output_tokens": 128
+              },
+              "latency_ms": 5857.604,
+              "manifest_id": "multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk16.rerank0.chunk256__gemma1b.npu@gemma.greedy.ctx1024.out128",
+              "peak_memory_mb": 1111.2,
+              "policy": "accelerated",
+              "quality_score": 0.9025,
+              "score": -218.4422,
+              "stage_backends": [
+                "cpu",
+                "cpu",
+                "npu"
+              ]
+            },
+            {
+              "knobs": {
+                "embeddinggemma.cpu.chunk_tokens": 256,
+                "embeddinggemma.cpu.rerank_depth": 8,
+                "embeddinggemma.cpu.top_k": 16,
+                "fastvlm.cpu.frames": 1,
+                "fastvlm.cpu.image_size": 384,
+                "fastvlm.cpu.visual_tokens": 96,
+                "gemma1b.npu.beam_width": 2,
+                "gemma1b.npu.context_tokens": 1024,
+                "gemma1b.npu.decode_mode": "beam2",
+                "gemma1b.npu.max_output_tokens": 128
+              },
+              "latency_ms": 5857.804,
+              "manifest_id": "multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk16.rerank8.chunk256__gemma1b.npu@gemma.beam2.ctx1024.out128",
+              "peak_memory_mb": 1238.0,
+              "policy": "accelerated",
+              "quality_score": 0.9225,
+              "score": -217.8202,
+              "stage_backends": [
+                "cpu",
+                "cpu",
+                "npu"
+              ]
+            },
+            {
+              "knobs": {
+                "embeddinggemma.cpu.chunk_tokens": 256,
+                "embeddinggemma.cpu.rerank_depth": 8,
+                "embeddinggemma.cpu.top_k": 16,
+                "fastvlm.cpu.frames": 1,
+                "fastvlm.cpu.image_size": 384,
+                "fastvlm.cpu.visual_tokens": 96,
+                "gemma1b.npu.beam_width": 4,
+                "gemma1b.npu.context_tokens": 1024,
+                "gemma1b.npu.decode_mode": "beam4",
+                "gemma1b.npu.max_output_tokens": 128
+              },
+              "latency_ms": 5858.204,
+              "manifest_id": "multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk16.rerank8.chunk256__gemma1b.npu@gemma.beam4.ctx1024.out128",
+              "peak_memory_mb": 1520.0,
+              "policy": "accelerated",
+              "quality_score": 0.9363,
+              "score": -219.4802,
+              "stage_backends": [
+                "cpu",
+                "cpu",
+                "npu"
+              ]
+            }
+          ],
+          "latency_quality_frontier_count": 3,
+          "manifest_count": 23328,
+          "top_speedups_vs_baseline": [
+            {
+              "latency_ms": 5857.604,
+              "manifest_id": "multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk4.rerank0.chunk256__gemma1b.npu@gemma.greedy.ctx1024.out32",
+              "policy": "accelerated",
+              "quality_score": 0.8113,
+              "speedup_vs_baseline": 1.078981
+            },
+            {
+              "latency_ms": 5857.604,
+              "manifest_id": "multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk4.rerank0.chunk256__gemma1b.npu@gemma.greedy.ctx1024.out64",
+              "policy": "accelerated",
+              "quality_score": 0.8113,
+              "speedup_vs_baseline": 1.078981
+            },
+            {
+              "latency_ms": 5857.604,
+              "manifest_id": "multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk4.rerank0.chunk256__gemma1b.npu@gemma.greedy.ctx1024.out128",
+              "policy": "accelerated",
+              "quality_score": 0.8113,
+              "speedup_vs_baseline": 1.078981
+            },
+            {
+              "latency_ms": 5857.604,
+              "manifest_id": "multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk4.rerank4.chunk256__gemma1b.npu@gemma.greedy.ctx1024.out32",
+              "policy": "accelerated",
+              "quality_score": 0.8269,
+              "speedup_vs_baseline": 1.078981
+            },
+            {
+              "latency_ms": 5857.604,
+              "manifest_id": "multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk4.rerank4.chunk256__gemma1b.npu@gemma.greedy.ctx1024.out64",
+              "policy": "accelerated",
+              "quality_score": 0.8269,
+              "speedup_vs_baseline": 1.078981
+            }
+          ]
+        },
+        "vlm_one_shot": {
+          "baseline_manifest_id": "vlm_one_shot__fastvlm.cpu@fastvlm.img512.tokens96.frames1",
+          "best_by_latency": {
+            "knobs": {
+              "fastvlm.cpu.frames": 1,
+              "fastvlm.cpu.image_size": 384,
+              "fastvlm.cpu.visual_tokens": 256
+            },
+            "latency_ms": 4867.4896,
+            "manifest_id": "vlm_one_shot__fastvlm.cpu@fastvlm.img384.tokens256.frames1",
+            "peak_memory_mb": 1303.2,
+            "policy": "all_cpu",
+            "quality_score": 0.99,
+            "score": -159.20648,
+            "stage_backends": [
+              "cpu"
+            ]
+          },
+          "best_by_quality": {
+            "knobs": {
+              "fastvlm.npu.frames": 1,
+              "fastvlm.npu.image_size": 768,
+              "fastvlm.npu.visual_tokens": 256
+            },
+            "latency_ms": 6277.7197,
+            "manifest_id": "vlm_one_shot__fastvlm.npu@fastvlm.img768.tokens256.frames1",
+            "peak_memory_mb": 1399.2,
+            "policy": "accelerated",
+            "quality_score": 0.99,
+            "score": -231.877985,
+            "stage_backends": [
+              "npu"
+            ]
+          },
+          "best_by_score": {
+            "knobs": {
+              "fastvlm.cpu.frames": 1,
+              "fastvlm.cpu.image_size": 384,
+              "fastvlm.cpu.visual_tokens": 256
+            },
+            "latency_ms": 4867.4896,
+            "manifest_id": "vlm_one_shot__fastvlm.cpu@fastvlm.img384.tokens256.frames1",
+            "peak_memory_mb": 1303.2,
+            "policy": "all_cpu",
+            "quality_score": 0.99,
+            "score": -159.20648,
+            "stage_backends": [
+              "cpu"
+            ]
+          },
+          "best_latency_speedup_vs_baseline": 1.0,
+          "best_score_speedup_vs_baseline": 1.0,
+          "latency_quality_frontier": [
+            {
+              "knobs": {
+                "fastvlm.cpu.frames": 1,
+                "fastvlm.cpu.image_size": 384,
+                "fastvlm.cpu.visual_tokens": 256
+              },
+              "latency_ms": 4867.4896,
+              "manifest_id": "vlm_one_shot__fastvlm.cpu@fastvlm.img384.tokens256.frames1",
+              "peak_memory_mb": 1303.2,
+              "policy": "all_cpu",
+              "quality_score": 0.99,
+              "score": -159.20648,
+              "stage_backends": [
+                "cpu"
+              ]
+            }
+          ],
+          "latency_quality_frontier_count": 1,
+          "manifest_count": 36,
+          "top_speedups_vs_baseline": [
+            {
+              "latency_ms": 4867.4896,
+              "manifest_id": "vlm_one_shot__fastvlm.cpu@fastvlm.img384.tokens96.frames1",
+              "policy": "all_cpu",
+              "quality_score": 0.94,
+              "speedup_vs_baseline": 1.0
+            },
+            {
+              "latency_ms": 4867.4896,
+              "manifest_id": "vlm_one_shot__fastvlm.cpu@fastvlm.img384.tokens128.frames1",
+              "policy": "all_cpu",
+              "quality_score": 0.95,
+              "speedup_vs_baseline": 1.0
+            },
+            {
+              "latency_ms": 4867.4896,
+              "manifest_id": "vlm_one_shot__fastvlm.cpu@fastvlm.img384.tokens160.frames1",
+              "policy": "all_cpu",
+              "quality_score": 0.96,
+              "speedup_vs_baseline": 1.0
+            },
+            {
+              "latency_ms": 4867.4896,
+              "manifest_id": "vlm_one_shot__fastvlm.cpu@fastvlm.img384.tokens192.frames1",
+              "policy": "all_cpu",
+              "quality_score": 0.97,
+              "speedup_vs_baseline": 1.0
+            },
+            {
+              "latency_ms": 4867.4896,
+              "manifest_id": "vlm_one_shot__fastvlm.cpu@fastvlm.img384.tokens224.frames1",
+              "policy": "all_cpu",
+              "quality_score": 0.98,
+              "speedup_vs_baseline": 1.0
+            }
+          ]
+        },
+        "voice_assistant": {
+          "baseline_manifest_id": "voice_assistant__whisper.cpu@whisper.chunk1.overlap_small__gemma270.cpu@gemma.greedy.ctx1024.out32",
+          "best_by_latency": {
+            "knobs": {
+              "gemma1b.npu.beam_width": 1,
+              "gemma1b.npu.context_tokens": 1024,
+              "gemma1b.npu.decode_mode": "greedy",
+              "gemma1b.npu.max_output_tokens": 128,
+              "whisper.cpu.chunk_seconds": 2.0,
+              "whisper.cpu.overlap_fraction": 0.1
+            },
+            "latency_ms": 715.787,
+            "manifest_id": "voice_assistant__whisper.cpu@whisper.chunk2.overlap_small__gemma1b.npu@gemma.greedy.ctx1024.out128",
+            "peak_memory_mb": 1097.0,
+            "policy": "accelerated",
+            "quality_score": 0.9025,
+            "score": 45.59065,
+            "stage_backends": [
+              "cpu",
+              "npu"
+            ]
+          },
+          "best_by_quality": {
+            "knobs": {
+              "gemma1b.cpu.beam_width": 4,
+              "gemma1b.cpu.context_tokens": 1024,
+              "gemma1b.cpu.decode_mode": "beam4",
+              "gemma1b.cpu.max_output_tokens": 128,
+              "whisper.npu.chunk_seconds": 2.0,
+              "whisper.npu.overlap_fraction": 0.2
+            },
+            "latency_ms": 7277.1908,
+            "manifest_id": "voice_assistant__whisper.npu@whisper.chunk2.overlap_medium__gemma1b.cpu@gemma.beam4.ctx1024.out128",
+            "peak_memory_mb": 2224.7,
+            "policy": "accelerated",
+            "quality_score": 0.92,
+            "score": -292.30654,
+            "stage_backends": [
+              "npu",
+              "cpu"
+            ]
+          },
+          "best_by_score": {
+            "knobs": {
+              "gemma1b.npu.beam_width": 4,
+              "gemma1b.npu.context_tokens": 1024,
+              "gemma1b.npu.decode_mode": "beam4",
+              "gemma1b.npu.max_output_tokens": 32,
+              "whisper.cpu.chunk_seconds": 2.0,
+              "whisper.cpu.overlap_fraction": 0.2
+            },
+            "latency_ms": 716.387,
+            "manifest_id": "voice_assistant__whisper.cpu@whisper.chunk2.overlap_medium__gemma1b.npu@gemma.beam4.ctx1024.out32",
+            "peak_memory_mb": 1040.0,
+            "policy": "accelerated",
+            "quality_score": 0.9156,
+            "score": 47.14065,
+            "stage_backends": [
+              "cpu",
+              "npu"
+            ]
+          },
+          "best_latency_speedup_vs_baseline": 1.646336410133182,
+          "best_score_speedup_vs_baseline": 1.644957543897363,
+          "latency_quality_frontier": [
+            {
+              "knobs": {
+                "gemma1b.npu.beam_width": 1,
+                "gemma1b.npu.context_tokens": 1024,
+                "gemma1b.npu.decode_mode": "greedy",
+                "gemma1b.npu.max_output_tokens": 128,
+                "whisper.cpu.chunk_seconds": 2.0,
+                "whisper.cpu.overlap_fraction": 0.1
+              },
+              "latency_ms": 715.787,
+              "manifest_id": "voice_assistant__whisper.cpu@whisper.chunk2.overlap_small__gemma1b.npu@gemma.greedy.ctx1024.out128",
+              "peak_memory_mb": 1097.0,
+              "policy": "accelerated",
+              "quality_score": 0.9025,
+              "score": 45.59065,
+              "stage_backends": [
+                "cpu",
+                "npu"
+              ]
+            },
+            {
+              "knobs": {
+                "gemma1b.npu.beam_width": 2,
+                "gemma1b.npu.context_tokens": 1024,
+                "gemma1b.npu.decode_mode": "beam2",
+                "gemma1b.npu.max_output_tokens": 128,
+                "whisper.cpu.chunk_seconds": 2.0,
+                "whisper.cpu.overlap_fraction": 0.2
+              },
+              "latency_ms": 715.987,
+              "manifest_id": "voice_assistant__whisper.cpu@whisper.chunk2.overlap_medium__gemma1b.npu@gemma.beam2.ctx1024.out128",
+              "peak_memory_mb": 1238.0,
+              "policy": "accelerated",
+              "quality_score": 0.92,
+              "score": 45.82065,
+              "stage_backends": [
+                "cpu",
+                "npu"
+              ]
+            }
+          ],
+          "latency_quality_frontier_count": 2,
+          "manifest_count": 648,
+          "top_speedups_vs_baseline": [
+            {
+              "latency_ms": 715.787,
+              "manifest_id": "voice_assistant__whisper.cpu@whisper.chunk0p5.overlap_none__gemma1b.npu@gemma.greedy.ctx1024.out32",
+              "policy": "accelerated",
+              "quality_score": 0.855,
+              "speedup_vs_baseline": 1.646336
+            },
+            {
+              "latency_ms": 715.787,
+              "manifest_id": "voice_assistant__whisper.cpu@whisper.chunk0p5.overlap_none__gemma1b.npu@gemma.greedy.ctx1024.out64",
+              "policy": "accelerated",
+              "quality_score": 0.855,
+              "speedup_vs_baseline": 1.646336
+            },
+            {
+              "latency_ms": 715.787,
+              "manifest_id": "voice_assistant__whisper.cpu@whisper.chunk0p5.overlap_none__gemma1b.npu@gemma.greedy.ctx1024.out128",
+              "policy": "accelerated",
+              "quality_score": 0.855,
+              "speedup_vs_baseline": 1.646336
+            },
+            {
+              "latency_ms": 715.787,
+              "manifest_id": "voice_assistant__whisper.cpu@whisper.chunk0p5.overlap_small__gemma1b.npu@gemma.greedy.ctx1024.out32",
+              "policy": "accelerated",
+              "quality_score": 0.8556,
+              "speedup_vs_baseline": 1.646336
+            },
+            {
+              "latency_ms": 715.787,
+              "manifest_id": "voice_assistant__whisper.cpu@whisper.chunk0p5.overlap_small__gemma1b.npu@gemma.greedy.ctx1024.out64",
+              "policy": "accelerated",
+              "quality_score": 0.865,
+              "speedup_vs_baseline": 1.646336
+            }
+          ]
+        }
+      }
+    },
+    "thermal_pressure": {
+      "runtime_state": {
+        "hot_stage_ids": [],
+        "queue_depth": 1,
+        "thermal_headroom": 0.45
+      },
+      "workloads": {
+        "multimodal_rag": {
+          "baseline_manifest_id": "multimodal_rag__fastvlm.cpu@fastvlm.img512.tokens96.frames1__embeddinggemma.cpu@embedding.topk8.rerank4.chunk256__gemma270.cpu@gemma.greedy.ctx1024.out32",
+          "best_by_latency": {
+            "knobs": {
+              "embeddinggemma.cpu.chunk_tokens": 256,
+              "embeddinggemma.cpu.rerank_depth": 0,
+              "embeddinggemma.cpu.top_k": 16,
+              "fastvlm.cpu.frames": 1,
+              "fastvlm.cpu.image_size": 384,
+              "fastvlm.cpu.visual_tokens": 96,
+              "gemma1b.npu.beam_width": 1,
+              "gemma1b.npu.context_tokens": 1024,
+              "gemma1b.npu.decode_mode": "greedy",
+              "gemma1b.npu.max_output_tokens": 128
+            },
+            "latency_ms": 5863.604,
+            "manifest_id": "multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk16.rerank0.chunk256__gemma1b.npu@gemma.greedy.ctx1024.out128",
+            "peak_memory_mb": 1111.2,
+            "policy": "accelerated",
+            "quality_score": 0.9025,
+            "score": -219.9422,
+            "stage_backends": [
+              "cpu",
+              "cpu",
+              "npu"
+            ]
+          },
+          "best_by_quality": {
+            "knobs": {
+              "embeddinggemma.gpu.chunk_tokens": 256,
+              "embeddinggemma.gpu.rerank_depth": 8,
+              "embeddinggemma.gpu.top_k": 16,
+              "fastvlm.npu.frames": 1,
+              "fastvlm.npu.image_size": 768,
+              "fastvlm.npu.visual_tokens": 256,
+              "gemma1b.cpu.beam_width": 4,
+              "gemma1b.cpu.context_tokens": 1024,
+              "gemma1b.cpu.decode_mode": "beam4",
+              "gemma1b.cpu.max_output_tokens": 128
+            },
+            "latency_ms": 11458.2942,
+            "manifest_id": "multimodal_rag__fastvlm.npu@fastvlm.img768.tokens256.frames1__embeddinggemma.gpu@embedding.topk16.rerank8.chunk256__gemma1b.cpu@gemma.beam4.ctx1024.out128",
+            "peak_memory_mb": 2224.7,
+            "policy": "accelerated",
+            "quality_score": 0.9363,
+            "score": -508.93171,
+            "stage_backends": [
+              "npu",
+              "gpu",
+              "cpu"
+            ]
+          },
+          "best_by_score": {
+            "knobs": {
+              "embeddinggemma.cpu.chunk_tokens": 256,
+              "embeddinggemma.cpu.rerank_depth": 8,
+              "embeddinggemma.cpu.top_k": 16,
+              "fastvlm.cpu.frames": 1,
+              "fastvlm.cpu.image_size": 384,
+              "fastvlm.cpu.visual_tokens": 96,
+              "gemma1b.npu.beam_width": 4,
+              "gemma1b.npu.context_tokens": 1024,
+              "gemma1b.npu.decode_mode": "beam4",
+              "gemma1b.npu.max_output_tokens": 64
+            },
+            "latency_ms": 5864.204,
+            "manifest_id": "multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk16.rerank8.chunk256__gemma1b.npu@gemma.beam4.ctx1024.out64",
+            "peak_memory_mb": 1200.0,
+            "policy": "accelerated",
+            "quality_score": 0.9312,
+            "score": -218.2902,
+            "stage_backends": [
+              "cpu",
+              "cpu",
+              "npu"
+            ]
+          },
+          "best_latency_speedup_vs_baseline": 1.0789001269526386,
+          "best_score_speedup_vs_baseline": 1.078789738556162,
+          "latency_quality_frontier": [
+            {
+              "knobs": {
+                "embeddinggemma.cpu.chunk_tokens": 256,
+                "embeddinggemma.cpu.rerank_depth": 0,
+                "embeddinggemma.cpu.top_k": 16,
+                "fastvlm.cpu.frames": 1,
+                "fastvlm.cpu.image_size": 384,
+                "fastvlm.cpu.visual_tokens": 96,
+                "gemma1b.npu.beam_width": 1,
+                "gemma1b.npu.context_tokens": 1024,
+                "gemma1b.npu.decode_mode": "greedy",
+                "gemma1b.npu.max_output_tokens": 128
+              },
+              "latency_ms": 5863.604,
+              "manifest_id": "multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk16.rerank0.chunk256__gemma1b.npu@gemma.greedy.ctx1024.out128",
+              "peak_memory_mb": 1111.2,
+              "policy": "accelerated",
+              "quality_score": 0.9025,
+              "score": -219.9422,
+              "stage_backends": [
+                "cpu",
+                "cpu",
+                "npu"
+              ]
+            },
+            {
+              "knobs": {
+                "embeddinggemma.cpu.chunk_tokens": 256,
+                "embeddinggemma.cpu.rerank_depth": 8,
+                "embeddinggemma.cpu.top_k": 16,
+                "fastvlm.cpu.frames": 1,
+                "fastvlm.cpu.image_size": 384,
+                "fastvlm.cpu.visual_tokens": 96,
+                "gemma1b.npu.beam_width": 2,
+                "gemma1b.npu.context_tokens": 1024,
+                "gemma1b.npu.decode_mode": "beam2",
+                "gemma1b.npu.max_output_tokens": 128
+              },
+              "latency_ms": 5863.804,
+              "manifest_id": "multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk16.rerank8.chunk256__gemma1b.npu@gemma.beam2.ctx1024.out128",
+              "peak_memory_mb": 1238.0,
+              "policy": "accelerated",
+              "quality_score": 0.9225,
+              "score": -219.3202,
+              "stage_backends": [
+                "cpu",
+                "cpu",
+                "npu"
+              ]
+            },
+            {
+              "knobs": {
+                "embeddinggemma.cpu.chunk_tokens": 256,
+                "embeddinggemma.cpu.rerank_depth": 8,
+                "embeddinggemma.cpu.top_k": 16,
+                "fastvlm.cpu.frames": 1,
+                "fastvlm.cpu.image_size": 384,
+                "fastvlm.cpu.visual_tokens": 96,
+                "gemma1b.npu.beam_width": 4,
+                "gemma1b.npu.context_tokens": 1024,
+                "gemma1b.npu.decode_mode": "beam4",
+                "gemma1b.npu.max_output_tokens": 128
+              },
+              "latency_ms": 5864.204,
+              "manifest_id": "multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk16.rerank8.chunk256__gemma1b.npu@gemma.beam4.ctx1024.out128",
+              "peak_memory_mb": 1520.0,
+              "policy": "accelerated",
+              "quality_score": 0.9363,
+              "score": -220.9802,
+              "stage_backends": [
+                "cpu",
+                "cpu",
+                "npu"
+              ]
+            }
+          ],
+          "latency_quality_frontier_count": 3,
+          "manifest_count": 23328,
+          "top_speedups_vs_baseline": [
+            {
+              "latency_ms": 5863.604,
+              "manifest_id": "multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk4.rerank0.chunk256__gemma1b.npu@gemma.greedy.ctx1024.out32",
+              "policy": "accelerated",
+              "quality_score": 0.8113,
+              "speedup_vs_baseline": 1.0789
+            },
+            {
+              "latency_ms": 5863.604,
+              "manifest_id": "multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk4.rerank0.chunk256__gemma1b.npu@gemma.greedy.ctx1024.out64",
+              "policy": "accelerated",
+              "quality_score": 0.8113,
+              "speedup_vs_baseline": 1.0789
+            },
+            {
+              "latency_ms": 5863.604,
+              "manifest_id": "multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk4.rerank0.chunk256__gemma1b.npu@gemma.greedy.ctx1024.out128",
+              "policy": "accelerated",
+              "quality_score": 0.8113,
+              "speedup_vs_baseline": 1.0789
+            },
+            {
+              "latency_ms": 5863.604,
+              "manifest_id": "multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk4.rerank4.chunk256__gemma1b.npu@gemma.greedy.ctx1024.out32",
+              "policy": "accelerated",
+              "quality_score": 0.8269,
+              "speedup_vs_baseline": 1.0789
+            },
+            {
+              "latency_ms": 5863.604,
+              "manifest_id": "multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk4.rerank4.chunk256__gemma1b.npu@gemma.greedy.ctx1024.out64",
+              "policy": "accelerated",
+              "quality_score": 0.8269,
+              "speedup_vs_baseline": 1.0789
+            }
+          ]
+        },
+        "vlm_one_shot": {
+          "baseline_manifest_id": "vlm_one_shot__fastvlm.cpu@fastvlm.img512.tokens96.frames1",
+          "best_by_latency": {
+            "knobs": {
+              "fastvlm.cpu.frames": 1,
+              "fastvlm.cpu.image_size": 384,
+              "fastvlm.cpu.visual_tokens": 256
+            },
+            "latency_ms": 4869.4896,
+            "manifest_id": "vlm_one_shot__fastvlm.cpu@fastvlm.img384.tokens256.frames1",
+            "peak_memory_mb": 1303.2,
+            "policy": "all_cpu",
+            "quality_score": 0.99,
+            "score": -160.50648,
+            "stage_backends": [
+              "cpu"
+            ]
+          },
+          "best_by_quality": {
+            "knobs": {
+              "fastvlm.npu.frames": 1,
+              "fastvlm.npu.image_size": 768,
+              "fastvlm.npu.visual_tokens": 256
+            },
+            "latency_ms": 6279.7197,
+            "manifest_id": "vlm_one_shot__fastvlm.npu@fastvlm.img768.tokens256.frames1",
+            "peak_memory_mb": 1399.2,
+            "policy": "accelerated",
+            "quality_score": 0.99,
+            "score": -233.177985,
+            "stage_backends": [
+              "npu"
+            ]
+          },
+          "best_by_score": {
+            "knobs": {
+              "fastvlm.cpu.frames": 1,
+              "fastvlm.cpu.image_size": 384,
+              "fastvlm.cpu.visual_tokens": 256
+            },
+            "latency_ms": 4869.4896,
+            "manifest_id": "vlm_one_shot__fastvlm.cpu@fastvlm.img384.tokens256.frames1",
+            "peak_memory_mb": 1303.2,
+            "policy": "all_cpu",
+            "quality_score": 0.99,
+            "score": -160.50648,
+            "stage_backends": [
+              "cpu"
+            ]
+          },
+          "best_latency_speedup_vs_baseline": 1.0,
+          "best_score_speedup_vs_baseline": 1.0,
+          "latency_quality_frontier": [
+            {
+              "knobs": {
+                "fastvlm.cpu.frames": 1,
+                "fastvlm.cpu.image_size": 384,
+                "fastvlm.cpu.visual_tokens": 256
+              },
+              "latency_ms": 4869.4896,
+              "manifest_id": "vlm_one_shot__fastvlm.cpu@fastvlm.img384.tokens256.frames1",
+              "peak_memory_mb": 1303.2,
+              "policy": "all_cpu",
+              "quality_score": 0.99,
+              "score": -160.50648,
+              "stage_backends": [
+                "cpu"
+              ]
+            }
+          ],
+          "latency_quality_frontier_count": 1,
+          "manifest_count": 36,
+          "top_speedups_vs_baseline": [
+            {
+              "latency_ms": 4869.4896,
+              "manifest_id": "vlm_one_shot__fastvlm.cpu@fastvlm.img384.tokens96.frames1",
+              "policy": "all_cpu",
+              "quality_score": 0.94,
+              "speedup_vs_baseline": 1.0
+            },
+            {
+              "latency_ms": 4869.4896,
+              "manifest_id": "vlm_one_shot__fastvlm.cpu@fastvlm.img384.tokens128.frames1",
+              "policy": "all_cpu",
+              "quality_score": 0.95,
+              "speedup_vs_baseline": 1.0
+            },
+            {
+              "latency_ms": 4869.4896,
+              "manifest_id": "vlm_one_shot__fastvlm.cpu@fastvlm.img384.tokens160.frames1",
+              "policy": "all_cpu",
+              "quality_score": 0.96,
+              "speedup_vs_baseline": 1.0
+            },
+            {
+              "latency_ms": 4869.4896,
+              "manifest_id": "vlm_one_shot__fastvlm.cpu@fastvlm.img384.tokens192.frames1",
+              "policy": "all_cpu",
+              "quality_score": 0.97,
+              "speedup_vs_baseline": 1.0
+            },
+            {
+              "latency_ms": 4869.4896,
+              "manifest_id": "vlm_one_shot__fastvlm.cpu@fastvlm.img384.tokens224.frames1",
+              "policy": "all_cpu",
+              "quality_score": 0.98,
+              "speedup_vs_baseline": 1.0
+            }
+          ]
+        },
+        "voice_assistant": {
+          "baseline_manifest_id": "voice_assistant__whisper.cpu@whisper.chunk1.overlap_small__gemma270.cpu@gemma.greedy.ctx1024.out32",
+          "best_by_latency": {
+            "knobs": {
+              "gemma1b.npu.beam_width": 1,
+              "gemma1b.npu.context_tokens": 1024,
+              "gemma1b.npu.decode_mode": "greedy",
+              "gemma1b.npu.max_output_tokens": 128,
+              "whisper.cpu.chunk_seconds": 2.0,
+              "whisper.cpu.overlap_fraction": 0.1
+            },
+            "latency_ms": 719.787,
+            "manifest_id": "voice_assistant__whisper.cpu@whisper.chunk2.overlap_small__gemma1b.npu@gemma.greedy.ctx1024.out128",
+            "peak_memory_mb": 1097.0,
+            "policy": "accelerated",
+            "quality_score": 0.9025,
+            "score": 44.19065,
+            "stage_backends": [
+              "cpu",
+              "npu"
+            ]
+          },
+          "best_by_quality": {
+            "knobs": {
+              "gemma1b.cpu.beam_width": 4,
+              "gemma1b.cpu.context_tokens": 1024,
+              "gemma1b.cpu.decode_mode": "beam4",
+              "gemma1b.cpu.max_output_tokens": 128,
+              "whisper.npu.chunk_seconds": 2.0,
+              "whisper.npu.overlap_fraction": 0.2
+            },
+            "latency_ms": 7281.1908,
+            "manifest_id": "voice_assistant__whisper.npu@whisper.chunk2.overlap_medium__gemma1b.cpu@gemma.beam4.ctx1024.out128",
+            "peak_memory_mb": 2224.7,
+            "policy": "accelerated",
+            "quality_score": 0.92,
+            "score": -293.70654,
+            "stage_backends": [
+              "npu",
+              "cpu"
+            ]
+          },
+          "best_by_score": {
+            "knobs": {
+              "gemma1b.npu.beam_width": 4,
+              "gemma1b.npu.context_tokens": 1024,
+              "gemma1b.npu.decode_mode": "beam4",
+              "gemma1b.npu.max_output_tokens": 32,
+              "whisper.cpu.chunk_seconds": 2.0,
+              "whisper.cpu.overlap_fraction": 0.2
+            },
+            "latency_ms": 720.387,
+            "manifest_id": "voice_assistant__whisper.cpu@whisper.chunk2.overlap_medium__gemma1b.npu@gemma.beam4.ctx1024.out32",
+            "peak_memory_mb": 1040.0,
+            "policy": "accelerated",
+            "quality_score": 0.9156,
+            "score": 45.74065,
+            "stage_backends": [
+              "cpu",
+              "npu"
+            ]
+          },
+          "best_latency_speedup_vs_baseline": 1.642744589718903,
+          "best_score_speedup_vs_baseline": 1.6413763713115315,
+          "latency_quality_frontier": [
+            {
+              "knobs": {
+                "gemma1b.npu.beam_width": 1,
+                "gemma1b.npu.context_tokens": 1024,
+                "gemma1b.npu.decode_mode": "greedy",
+                "gemma1b.npu.max_output_tokens": 128,
+                "whisper.cpu.chunk_seconds": 2.0,
+                "whisper.cpu.overlap_fraction": 0.1
+              },
+              "latency_ms": 719.787,
+              "manifest_id": "voice_assistant__whisper.cpu@whisper.chunk2.overlap_small__gemma1b.npu@gemma.greedy.ctx1024.out128",
+              "peak_memory_mb": 1097.0,
+              "policy": "accelerated",
+              "quality_score": 0.9025,
+              "score": 44.19065,
+              "stage_backends": [
+                "cpu",
+                "npu"
+              ]
+            },
+            {
+              "knobs": {
+                "gemma1b.npu.beam_width": 2,
+                "gemma1b.npu.context_tokens": 1024,
+                "gemma1b.npu.decode_mode": "beam2",
+                "gemma1b.npu.max_output_tokens": 128,
+                "whisper.cpu.chunk_seconds": 2.0,
+                "whisper.cpu.overlap_fraction": 0.2
+              },
+              "latency_ms": 719.987,
+              "manifest_id": "voice_assistant__whisper.cpu@whisper.chunk2.overlap_medium__gemma1b.npu@gemma.beam2.ctx1024.out128",
+              "peak_memory_mb": 1238.0,
+              "policy": "accelerated",
+              "quality_score": 0.92,
+              "score": 44.42065,
+              "stage_backends": [
+                "cpu",
+                "npu"
+              ]
+            }
+          ],
+          "latency_quality_frontier_count": 2,
+          "manifest_count": 648,
+          "top_speedups_vs_baseline": [
+            {
+              "latency_ms": 719.787,
+              "manifest_id": "voice_assistant__whisper.cpu@whisper.chunk0p5.overlap_none__gemma1b.npu@gemma.greedy.ctx1024.out32",
+              "policy": "accelerated",
+              "quality_score": 0.855,
+              "speedup_vs_baseline": 1.642745
+            },
+            {
+              "latency_ms": 719.787,
+              "manifest_id": "voice_assistant__whisper.cpu@whisper.chunk0p5.overlap_none__gemma1b.npu@gemma.greedy.ctx1024.out64",
+              "policy": "accelerated",
+              "quality_score": 0.855,
+              "speedup_vs_baseline": 1.642745
+            },
+            {
+              "latency_ms": 719.787,
+              "manifest_id": "voice_assistant__whisper.cpu@whisper.chunk0p5.overlap_none__gemma1b.npu@gemma.greedy.ctx1024.out128",
+              "policy": "accelerated",
+              "quality_score": 0.855,
+              "speedup_vs_baseline": 1.642745
+            },
+            {
+              "latency_ms": 719.787,
+              "manifest_id": "voice_assistant__whisper.cpu@whisper.chunk0p5.overlap_small__gemma1b.npu@gemma.greedy.ctx1024.out32",
+              "policy": "accelerated",
+              "quality_score": 0.8556,
+              "speedup_vs_baseline": 1.642745
+            },
+            {
+              "latency_ms": 719.787,
+              "manifest_id": "voice_assistant__whisper.cpu@whisper.chunk0p5.overlap_small__gemma1b.npu@gemma.greedy.ctx1024.out64",
+              "policy": "accelerated",
+              "quality_score": 0.865,
+              "speedup_vs_baseline": 1.642745
+            }
+          ]
+        }
+      }
+    },
+    "warm_cache": {
+      "runtime_state": {
+        "hot_stage_ids": [
+          "fastvlm.npu",
+          "gemma270.npu",
+          "embeddinggemma.gpu"
+        ],
+        "queue_depth": 0,
+        "thermal_headroom": 1.0
+      },
+      "workloads": {
+        "multimodal_rag": {
+          "baseline_manifest_id": "multimodal_rag__fastvlm.cpu@fastvlm.img512.tokens96.frames1__embeddinggemma.cpu@embedding.topk8.rerank4.chunk256__gemma270.cpu@gemma.greedy.ctx1024.out32",
+          "best_by_latency": {
+            "knobs": {
+              "embeddinggemma.cpu.chunk_tokens": 256,
+              "embeddinggemma.cpu.rerank_depth": 8,
+              "embeddinggemma.cpu.top_k": 4,
+              "fastvlm.npu.frames": 1,
+              "fastvlm.npu.image_size": 512,
+              "fastvlm.npu.visual_tokens": 96,
+              "gemma270.npu.beam_width": 1,
+              "gemma270.npu.context_tokens": 1024,
+              "gemma270.npu.decode_mode": "greedy",
+              "gemma270.npu.max_output_tokens": 32
+            },
+            "latency_ms": 1204.7127,
+            "manifest_id": "multimodal_rag__fastvlm.npu@fastvlm.img512.tokens96.frames1__embeddinggemma.cpu@embedding.topk4.rerank8.chunk256__gemma270.npu@gemma.greedy.ctx1024.out32",
+            "peak_memory_mb": 1143.2,
+            "policy": "accelerated",
+            "quality_score": 0.8425,
+            "score": 9.082365,
+            "stage_backends": [
+              "npu",
+              "cpu",
+              "npu"
+            ]
+          },
+          "best_by_quality": {
+            "knobs": {
+              "embeddinggemma.gpu.chunk_tokens": 256,
+              "embeddinggemma.gpu.rerank_depth": 8,
+              "embeddinggemma.gpu.top_k": 16,
+              "fastvlm.cpu.frames": 1,
+              "fastvlm.cpu.image_size": 768,
+              "fastvlm.cpu.visual_tokens": 96,
+              "gemma1b.cpu.beam_width": 4,
+              "gemma1b.cpu.context_tokens": 1024,
+              "gemma1b.cpu.decode_mode": "beam4",
+              "gemma1b.cpu.max_output_tokens": 128
+            },
+            "latency_ms": 9962.0642,
+            "manifest_id": "multimodal_rag__fastvlm.cpu@fastvlm.img768.tokens96.frames1__embeddinggemma.gpu@embedding.topk16.rerank8.chunk256__gemma1b.cpu@gemma.beam4.ctx1024.out128",
+            "peak_memory_mb": 2224.7,
+            "policy": "gpu_accel",
+            "quality_score": 0.9363,
+            "score": -431.92021,
+            "stage_backends": [
+              "cpu",
+              "gpu",
+              "cpu"
+            ]
+          },
+          "best_by_score": {
+            "knobs": {
+              "embeddinggemma.cpu.chunk_tokens": 256,
+              "embeddinggemma.cpu.rerank_depth": 8,
+              "embeddinggemma.cpu.top_k": 16,
+              "fastvlm.npu.frames": 1,
+              "fastvlm.npu.image_size": 512,
+              "fastvlm.npu.visual_tokens": 96,
+              "gemma270.npu.beam_width": 4,
+              "gemma270.npu.context_tokens": 1024,
+              "gemma270.npu.decode_mode": "beam4",
+              "gemma270.npu.max_output_tokens": 64
+            },
+            "latency_ms": 1206.5127,
+            "manifest_id": "multimodal_rag__fastvlm.npu@fastvlm.img512.tokens96.frames1__embeddinggemma.cpu@embedding.topk16.rerank8.chunk256__gemma270.npu@gemma.beam4.ctx1024.out64",
+            "peak_memory_mb": 1200.0,
+            "policy": "accelerated",
+            "quality_score": 0.9312,
+            "score": 16.394365,
+            "stage_backends": [
+              "npu",
+              "cpu",
+              "npu"
+            ]
+          },
+          "best_latency_speedup_vs_baseline": 5.196461446783121,
+          "best_score_speedup_vs_baseline": 5.188708830002369,
+          "latency_quality_frontier": [
+            {
+              "knobs": {
+                "embeddinggemma.cpu.chunk_tokens": 256,
+                "embeddinggemma.cpu.rerank_depth": 8,
+                "embeddinggemma.cpu.top_k": 4,
+                "fastvlm.npu.frames": 1,
+                "fastvlm.npu.image_size": 512,
+                "fastvlm.npu.visual_tokens": 96,
+                "gemma270.npu.beam_width": 1,
+                "gemma270.npu.context_tokens": 1024,
+                "gemma270.npu.decode_mode": "greedy",
+                "gemma270.npu.max_output_tokens": 32
+              },
+              "latency_ms": 1204.7127,
+              "manifest_id": "multimodal_rag__fastvlm.npu@fastvlm.img512.tokens96.frames1__embeddinggemma.cpu@embedding.topk4.rerank8.chunk256__gemma270.npu@gemma.greedy.ctx1024.out32",
+              "peak_memory_mb": 1143.2,
+              "policy": "accelerated",
+              "quality_score": 0.8425,
+              "score": 9.082365,
+              "stage_backends": [
+                "npu",
+                "cpu",
+                "npu"
+              ]
+            },
+            {
+              "knobs": {
+                "embeddinggemma.cpu.chunk_tokens": 256,
+                "embeddinggemma.cpu.rerank_depth": 8,
+                "embeddinggemma.cpu.top_k": 8,
+                "fastvlm.npu.frames": 1,
+                "fastvlm.npu.image_size": 512,
+                "fastvlm.npu.visual_tokens": 96,
+                "gemma270.npu.beam_width": 1,
+                "gemma270.npu.context_tokens": 1024,
+                "gemma270.npu.decode_mode": "greedy",
+                "gemma270.npu.max_output_tokens": 128
+              },
+              "latency_ms": 1205.1127,
+              "manifest_id": "multimodal_rag__fastvlm.npu@fastvlm.img512.tokens96.frames1__embeddinggemma.cpu@embedding.topk8.rerank8.chunk256__gemma270.npu@gemma.greedy.ctx1024.out128",
+              "peak_memory_mb": 1143.2,
+              "policy": "accelerated",
+              "quality_score": 0.8738,
+              "score": 11.992365,
+              "stage_backends": [
+                "npu",
+                "cpu",
+                "npu"
+              ]
+            },
+            {
+              "knobs": {
+                "embeddinggemma.cpu.chunk_tokens": 256,
+                "embeddinggemma.cpu.rerank_depth": 0,
+                "embeddinggemma.cpu.top_k": 16,
+                "fastvlm.npu.frames": 1,
+                "fastvlm.npu.image_size": 512,
+                "fastvlm.npu.visual_tokens": 96,
+                "gemma270.npu.beam_width": 1,
+                "gemma270.npu.context_tokens": 1024,
+                "gemma270.npu.decode_mode": "greedy",
+                "gemma270.npu.max_output_tokens": 128
+              },
+              "latency_ms": 1205.9127,
+              "manifest_id": "multimodal_rag__fastvlm.npu@fastvlm.img512.tokens96.frames1__embeddinggemma.cpu@embedding.topk16.rerank0.chunk256__gemma270.npu@gemma.greedy.ctx1024.out128",
+              "peak_memory_mb": 1143.2,
+              "policy": "accelerated",
+              "quality_score": 0.9025,
+              "score": 14.422365,
+              "stage_backends": [
+                "npu",
+                "cpu",
+                "npu"
+              ]
+            },
+            {
+              "knobs": {
+                "embeddinggemma.cpu.chunk_tokens": 256,
+                "embeddinggemma.cpu.rerank_depth": 8,
+                "embeddinggemma.cpu.top_k": 16,
+                "fastvlm.npu.frames": 1,
+                "fastvlm.npu.image_size": 512,
+                "fastvlm.npu.visual_tokens": 96,
+                "gemma270.npu.beam_width": 2,
+                "gemma270.npu.context_tokens": 1024,
+                "gemma270.npu.decode_mode": "beam2",
+                "gemma270.npu.max_output_tokens": 128
+              },
+              "latency_ms": 1206.1127,
+              "manifest_id": "multimodal_rag__fastvlm.npu@fastvlm.img512.tokens96.frames1__embeddinggemma.cpu@embedding.topk16.rerank8.chunk256__gemma270.npu@gemma.beam2.ctx1024.out128",
+              "peak_memory_mb": 1238.0,
+              "policy": "accelerated",
+              "quality_score": 0.9225,
+              "score": 15.364365,
+              "stage_backends": [
+                "npu",
+                "cpu",
+                "npu"
+              ]
+            },
+            {
+              "knobs": {
+                "embeddinggemma.cpu.chunk_tokens": 256,
+                "embeddinggemma.cpu.rerank_depth": 8,
+                "embeddinggemma.cpu.top_k": 16,
+                "fastvlm.npu.frames": 1,
+                "fastvlm.npu.image_size": 512,
+                "fastvlm.npu.visual_tokens": 96,
+                "gemma270.npu.beam_width": 4,
+                "gemma270.npu.context_tokens": 1024,
+                "gemma270.npu.decode_mode": "beam4",
+                "gemma270.npu.max_output_tokens": 128
+              },
+              "latency_ms": 1206.5127,
+              "manifest_id": "multimodal_rag__fastvlm.npu@fastvlm.img512.tokens96.frames1__embeddinggemma.cpu@embedding.topk16.rerank8.chunk256__gemma270.npu@gemma.beam4.ctx1024.out128",
+              "peak_memory_mb": 1520.0,
+              "policy": "accelerated",
+              "quality_score": 0.9363,
+              "score": 13.704365,
+              "stage_backends": [
+                "npu",
+                "cpu",
+                "npu"
+              ]
+            }
+          ],
+          "latency_quality_frontier_count": 5,
+          "manifest_count": 23328,
+          "top_speedups_vs_baseline": [
+            {
+              "latency_ms": 1204.7127,
+              "manifest_id": "multimodal_rag__fastvlm.npu@fastvlm.img512.tokens96.frames1__embeddinggemma.cpu@embedding.topk4.rerank0.chunk256__gemma270.npu@gemma.greedy.ctx1024.out32",
+              "policy": "accelerated",
+              "quality_score": 0.8113,
+              "speedup_vs_baseline": 5.196461
+            },
+            {
+              "latency_ms": 1204.7127,
+              "manifest_id": "multimodal_rag__fastvlm.npu@fastvlm.img512.tokens96.frames1__embeddinggemma.cpu@embedding.topk4.rerank0.chunk256__gemma270.npu@gemma.greedy.ctx1024.out64",
+              "policy": "accelerated",
+              "quality_score": 0.8113,
+              "speedup_vs_baseline": 5.196461
+            },
+            {
+              "latency_ms": 1204.7127,
+              "manifest_id": "multimodal_rag__fastvlm.npu@fastvlm.img512.tokens96.frames1__embeddinggemma.cpu@embedding.topk4.rerank0.chunk256__gemma270.npu@gemma.greedy.ctx1024.out128",
+              "policy": "accelerated",
+              "quality_score": 0.8113,
+              "speedup_vs_baseline": 5.196461
+            },
+            {
+              "latency_ms": 1204.7127,
+              "manifest_id": "multimodal_rag__fastvlm.npu@fastvlm.img512.tokens96.frames1__embeddinggemma.cpu@embedding.topk4.rerank4.chunk256__gemma270.npu@gemma.greedy.ctx1024.out32",
+              "policy": "accelerated",
+              "quality_score": 0.8269,
+              "speedup_vs_baseline": 5.196461
+            },
+            {
+              "latency_ms": 1204.7127,
+              "manifest_id": "multimodal_rag__fastvlm.npu@fastvlm.img512.tokens96.frames1__embeddinggemma.cpu@embedding.topk4.rerank4.chunk256__gemma270.npu@gemma.greedy.ctx1024.out64",
+              "policy": "accelerated",
+              "quality_score": 0.8269,
+              "speedup_vs_baseline": 5.196461
+            }
+          ]
+        },
+        "vlm_one_shot": {
+          "baseline_manifest_id": "vlm_one_shot__fastvlm.cpu@fastvlm.img512.tokens96.frames1",
+          "best_by_latency": {
+            "knobs": {
+              "fastvlm.npu.frames": 1,
+              "fastvlm.npu.image_size": 512,
+              "fastvlm.npu.visual_tokens": 96
+            },
+            "latency_ms": 257.9214,
+            "manifest_id": "vlm_one_shot__fastvlm.npu@fastvlm.img512.tokens96.frames1",
+            "peak_memory_mb": 1143.2,
+            "policy": "accelerated",
+            "quality_score": 0.9567,
+            "score": 70.14193,
+            "stage_backends": [
+              "npu"
+            ]
+          },
+          "best_by_quality": {
+            "knobs": {
+              "fastvlm.cpu.frames": 1,
+              "fastvlm.cpu.image_size": 768,
+              "fastvlm.cpu.visual_tokens": 256
+            },
+            "latency_ms": 4847.4896,
+            "manifest_id": "vlm_one_shot__fastvlm.cpu@fastvlm.img768.tokens256.frames1",
+            "peak_memory_mb": 1399.2,
+            "policy": "all_cpu",
+            "quality_score": 0.99,
+            "score": -159.36648,
+            "stage_backends": [
+              "cpu"
+            ]
+          },
+          "best_by_score": {
+            "knobs": {
+              "fastvlm.npu.frames": 1,
+              "fastvlm.npu.image_size": 512,
+              "fastvlm.npu.visual_tokens": 96
+            },
+            "latency_ms": 257.9214,
+            "manifest_id": "vlm_one_shot__fastvlm.npu@fastvlm.img512.tokens96.frames1",
+            "peak_memory_mb": 1143.2,
+            "policy": "accelerated",
+            "quality_score": 0.9567,
+            "score": 70.14193,
+            "stage_backends": [
+              "npu"
+            ]
+          },
+          "best_latency_speedup_vs_baseline": 18.79444512940764,
+          "best_score_speedup_vs_baseline": 18.79444512940764,
+          "latency_quality_frontier": [
+            {
+              "knobs": {
+                "fastvlm.npu.frames": 1,
+                "fastvlm.npu.image_size": 512,
+                "fastvlm.npu.visual_tokens": 96
+              },
+              "latency_ms": 257.9214,
+              "manifest_id": "vlm_one_shot__fastvlm.npu@fastvlm.img512.tokens96.frames1",
+              "peak_memory_mb": 1143.2,
+              "policy": "accelerated",
+              "quality_score": 0.9567,
+              "score": 70.14193,
+              "stage_backends": [
+                "npu"
+              ]
+            },
+            {
+              "knobs": {
+                "fastvlm.npu.frames": 1,
+                "fastvlm.npu.image_size": 768,
+                "fastvlm.npu.visual_tokens": 96
+              },
+              "latency_ms": 384.3593,
+              "manifest_id": "vlm_one_shot__fastvlm.npu@fastvlm.img768.tokens96.frames1",
+              "peak_memory_mb": 1207.2,
+              "policy": "accelerated",
+              "quality_score": 0.99,
+              "score": 65.710035,
+              "stage_backends": [
+                "npu"
+              ]
+            }
+          ],
+          "latency_quality_frontier_count": 2,
+          "manifest_count": 36,
+          "top_speedups_vs_baseline": [
+            {
+              "latency_ms": 257.9214,
+              "manifest_id": "vlm_one_shot__fastvlm.npu@fastvlm.img512.tokens96.frames1",
+              "policy": "accelerated",
+              "quality_score": 0.9567,
+              "speedup_vs_baseline": 18.794445
+            },
+            {
+              "latency_ms": 290.6131,
+              "manifest_id": "vlm_one_shot__fastvlm.npu@fastvlm.img384.tokens96.frames1",
+              "policy": "accelerated",
+              "quality_score": 0.94,
+              "speedup_vs_baseline": 16.680217
+            },
+            {
+              "latency_ms": 356.2354,
+              "manifest_id": "vlm_one_shot__fastvlm.npu@fastvlm.img384.tokens128.frames1",
+              "policy": "accelerated",
+              "quality_score": 0.95,
+              "speedup_vs_baseline": 13.607546
+            },
+            {
+              "latency_ms": 384.3593,
+              "manifest_id": "vlm_one_shot__fastvlm.npu@fastvlm.img768.tokens96.frames1",
+              "policy": "accelerated",
+              "quality_score": 0.99,
+              "speedup_vs_baseline": 12.61187
+            },
+            {
+              "latency_ms": 421.8578,
+              "manifest_id": "vlm_one_shot__fastvlm.npu@fastvlm.img384.tokens160.frames1",
+              "policy": "accelerated",
+              "quality_score": 0.96,
+              "speedup_vs_baseline": 11.490814
+            }
+          ]
+        },
+        "voice_assistant": {
+          "baseline_manifest_id": "voice_assistant__whisper.cpu@whisper.chunk1.overlap_small__gemma270.cpu@gemma.greedy.ctx1024.out32",
+          "best_by_latency": {
+            "knobs": {
+              "gemma270.npu.beam_width": 1,
+              "gemma270.npu.context_tokens": 1024,
+              "gemma270.npu.decode_mode": "greedy",
+              "gemma270.npu.max_output_tokens": 128,
+              "whisper.cpu.chunk_seconds": 2.0,
+              "whisper.cpu.overlap_fraction": 0.1
+            },
+            "latency_ms": 660.864,
+            "manifest_id": "voice_assistant__whisper.cpu@whisper.chunk2.overlap_small__gemma270.npu@gemma.greedy.ctx1024.out128",
+            "peak_memory_mb": 1097.0,
+            "policy": "accelerated",
+            "quality_score": 0.9025,
+            "score": 49.3368,
+            "stage_backends": [
+              "cpu",
+              "npu"
+            ]
+          },
+          "best_by_quality": {
+            "knobs": {
+              "gemma1b.cpu.beam_width": 4,
+              "gemma1b.cpu.context_tokens": 1024,
+              "gemma1b.cpu.decode_mode": "beam4",
+              "gemma1b.cpu.max_output_tokens": 128,
+              "whisper.npu.chunk_seconds": 2.0,
+              "whisper.npu.overlap_fraction": 0.2
+            },
+            "latency_ms": 7237.1908,
+            "manifest_id": "voice_assistant__whisper.npu@whisper.chunk2.overlap_medium__gemma1b.cpu@gemma.beam4.ctx1024.out128",
+            "peak_memory_mb": 2224.7,
+            "policy": "accelerated",
+            "quality_score": 0.92,
+            "score": -289.30654,
+            "stage_backends": [
+              "npu",
+              "cpu"
+            ]
+          },
+          "best_by_score": {
+            "knobs": {
+              "gemma270.npu.beam_width": 4,
+              "gemma270.npu.context_tokens": 1024,
+              "gemma270.npu.decode_mode": "beam4",
+              "gemma270.npu.max_output_tokens": 32,
+              "whisper.cpu.chunk_seconds": 2.0,
+              "whisper.cpu.overlap_fraction": 0.2
+            },
+            "latency_ms": 661.464,
+            "manifest_id": "voice_assistant__whisper.cpu@whisper.chunk2.overlap_medium__gemma270.npu@gemma.beam4.ctx1024.out32",
+            "peak_memory_mb": 1040.0,
+            "policy": "accelerated",
+            "quality_score": 0.9156,
+            "score": 50.8868,
+            "stage_backends": [
+              "cpu",
+              "npu"
+            ]
+          },
+          "best_latency_speedup_vs_baseline": 1.7226330984892506,
+          "best_score_speedup_vs_baseline": 1.7210705344508546,
+          "latency_quality_frontier": [
+            {
+              "knobs": {
+                "gemma270.npu.beam_width": 1,
+                "gemma270.npu.context_tokens": 1024,
+                "gemma270.npu.decode_mode": "greedy",
+                "gemma270.npu.max_output_tokens": 128,
+                "whisper.cpu.chunk_seconds": 2.0,
+                "whisper.cpu.overlap_fraction": 0.1
+              },
+              "latency_ms": 660.864,
+              "manifest_id": "voice_assistant__whisper.cpu@whisper.chunk2.overlap_small__gemma270.npu@gemma.greedy.ctx1024.out128",
+              "peak_memory_mb": 1097.0,
+              "policy": "accelerated",
+              "quality_score": 0.9025,
+              "score": 49.3368,
+              "stage_backends": [
+                "cpu",
+                "npu"
+              ]
+            },
+            {
+              "knobs": {
+                "gemma270.npu.beam_width": 2,
+                "gemma270.npu.context_tokens": 1024,
+                "gemma270.npu.decode_mode": "beam2",
+                "gemma270.npu.max_output_tokens": 128,
+                "whisper.cpu.chunk_seconds": 2.0,
+                "whisper.cpu.overlap_fraction": 0.2
+              },
+              "latency_ms": 661.064,
+              "manifest_id": "voice_assistant__whisper.cpu@whisper.chunk2.overlap_medium__gemma270.npu@gemma.beam2.ctx1024.out128",
+              "peak_memory_mb": 1238.0,
+              "policy": "accelerated",
+              "quality_score": 0.92,
+              "score": 49.5668,
+              "stage_backends": [
+                "cpu",
+                "npu"
+              ]
+            }
+          ],
+          "latency_quality_frontier_count": 2,
+          "manifest_count": 648,
+          "top_speedups_vs_baseline": [
+            {
+              "latency_ms": 660.864,
+              "manifest_id": "voice_assistant__whisper.cpu@whisper.chunk0p5.overlap_none__gemma270.npu@gemma.greedy.ctx1024.out32",
+              "policy": "accelerated",
+              "quality_score": 0.855,
+              "speedup_vs_baseline": 1.722633
+            },
+            {
+              "latency_ms": 660.864,
+              "manifest_id": "voice_assistant__whisper.cpu@whisper.chunk0p5.overlap_none__gemma270.npu@gemma.greedy.ctx1024.out64",
+              "policy": "accelerated",
+              "quality_score": 0.855,
+              "speedup_vs_baseline": 1.722633
+            },
+            {
+              "latency_ms": 660.864,
+              "manifest_id": "voice_assistant__whisper.cpu@whisper.chunk0p5.overlap_none__gemma270.npu@gemma.greedy.ctx1024.out128",
+              "policy": "accelerated",
+              "quality_score": 0.855,
+              "speedup_vs_baseline": 1.722633
+            },
+            {
+              "latency_ms": 660.864,
+              "manifest_id": "voice_assistant__whisper.cpu@whisper.chunk0p5.overlap_small__gemma270.npu@gemma.greedy.ctx1024.out32",
+              "policy": "accelerated",
+              "quality_score": 0.8556,
+              "speedup_vs_baseline": 1.722633
+            },
+            {
+              "latency_ms": 660.864,
+              "manifest_id": "voice_assistant__whisper.cpu@whisper.chunk0p5.overlap_small__gemma270.npu@gemma.greedy.ctx1024.out64",
+              "policy": "accelerated",
+              "quality_score": 0.865,
+              "speedup_vs_baseline": 1.722633
+            }
+          ]
+        }
+      }
+    }
+  },
+  "workload_count": 3
+}

@@ -1,0 +1,203 @@
+{
+  "rows": [
+    {
+      "latency_ms": 316.528,
+      "log_path": "docs/reports/gemma270_npu_htp_full_sweep_20260316/logs/gemma270_npu_htp_default.log",
+      "metadata": {
+        "benchmark": null,
+        "decode_us": 219463.0,
+        "env_exports": {
+          "LITERT_LM_QNN_HTP_PERFORMANCE_MODE": "default"
+        },
+        "error_messages": [],
+        "prefill_us": 97065.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 316.528
+      },
+      "mode": "default",
+      "response_text": "OK",
+      "status": "pass"
+    },
+    {
+      "latency_ms": 64.496,
+      "log_path": "docs/reports/gemma270_npu_htp_full_sweep_20260316/logs/gemma270_npu_htp_sustained_high_performance.log",
+      "metadata": {
+        "benchmark": null,
+        "decode_us": 40272.0,
+        "env_exports": {
+          "LITERT_LM_QNN_HTP_PERFORMANCE_MODE": "sustained_high_performance"
+        },
+        "error_messages": [],
+        "prefill_us": 24224.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 64.496
+      },
+      "mode": "sustained_high_performance",
+      "response_text": "OK",
+      "status": "pass"
+    },
+    {
+      "latency_ms": 52.74,
+      "log_path": "docs/reports/gemma270_npu_htp_full_sweep_20260316/logs/gemma270_npu_htp_burst.log",
+      "metadata": {
+        "benchmark": null,
+        "decode_us": 32063.0,
+        "env_exports": {
+          "LITERT_LM_QNN_HTP_PERFORMANCE_MODE": "burst"
+        },
+        "error_messages": [],
+        "prefill_us": 20677.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 52.74
+      },
+      "mode": "burst",
+      "response_text": "OK",
+      "status": "pass"
+    },
+    {
+      "latency_ms": 63.073,
+      "log_path": "docs/reports/gemma270_npu_htp_full_sweep_20260316/logs/gemma270_npu_htp_high_performance.log",
+      "metadata": {
+        "benchmark": null,
+        "decode_us": 39652.0,
+        "env_exports": {
+          "LITERT_LM_QNN_HTP_PERFORMANCE_MODE": "high_performance"
+        },
+        "error_messages": [],
+        "prefill_us": 23421.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 63.073
+      },
+      "mode": "high_performance",
+      "response_text": "OK",
+      "status": "pass"
+    },
+    {
+      "latency_ms": 123.033,
+      "log_path": "docs/reports/gemma270_npu_htp_full_sweep_20260316/logs/gemma270_npu_htp_power_saver.log",
+      "metadata": {
+        "benchmark": null,
+        "decode_us": 82110.0,
+        "env_exports": {
+          "LITERT_LM_QNN_HTP_PERFORMANCE_MODE": "power_saver"
+        },
+        "error_messages": [],
+        "prefill_us": 40923.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 123.033
+      },
+      "mode": "power_saver",
+      "response_text": "OK",
+      "status": "pass"
+    },
+    {
+      "latency_ms": 177.037,
+      "log_path": "docs/reports/gemma270_npu_htp_full_sweep_20260316/logs/gemma270_npu_htp_low_power_saver.log",
+      "metadata": {
+        "benchmark": null,
+        "decode_us": 116457.0,
+        "env_exports": {
+          "LITERT_LM_QNN_HTP_PERFORMANCE_MODE": "low_power_saver"
+        },
+        "error_messages": [],
+        "prefill_us": 60580.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 177.037
+      },
+      "mode": "low_power_saver",
+      "response_text": "OK",
+      "status": "pass"
+    },
+    {
+      "latency_ms": 116.799,
+      "log_path": "docs/reports/gemma270_npu_htp_full_sweep_20260316/logs/gemma270_npu_htp_high_power_saver.log",
+      "metadata": {
+        "benchmark": null,
+        "decode_us": 79283.0,
+        "env_exports": {
+          "LITERT_LM_QNN_HTP_PERFORMANCE_MODE": "high_power_saver"
+        },
+        "error_messages": [],
+        "prefill_us": 37516.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 116.799
+      },
+      "mode": "high_power_saver",
+      "response_text": "OK",
+      "status": "pass"
+    },
+    {
+      "latency_ms": 93.054,
+      "log_path": "docs/reports/gemma270_npu_htp_full_sweep_20260316/logs/gemma270_npu_htp_low_balanced.log",
+      "metadata": {
+        "benchmark": null,
+        "decode_us": 61410.0,
+        "env_exports": {
+          "LITERT_LM_QNN_HTP_PERFORMANCE_MODE": "low_balanced"
+        },
+        "error_messages": [],
+        "prefill_us": 31644.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 93.054
+      },
+      "mode": "low_balanced",
+      "response_text": "OK",
+      "status": "pass"
+    },
+    {
+      "latency_ms": 88.123,
+      "log_path": "docs/reports/gemma270_npu_htp_full_sweep_20260316/logs/gemma270_npu_htp_balanced.log",
+      "metadata": {
+        "benchmark": null,
+        "decode_us": 59078.0,
+        "env_exports": {
+          "LITERT_LM_QNN_HTP_PERFORMANCE_MODE": "balanced"
+        },
+        "error_messages": [],
+        "prefill_us": 29045.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 88.123
+      },
+      "mode": "balanced",
+      "response_text": "OK",
+      "status": "pass"
+    },
+    {
+      "latency_ms": 261.368,
+      "log_path": "docs/reports/gemma270_npu_htp_full_sweep_20260316/logs/gemma270_npu_htp_extreme_power_saver.log",
+      "metadata": {
+        "benchmark": null,
+        "decode_us": 183656.0,
+        "env_exports": {
+          "LITERT_LM_QNN_HTP_PERFORMANCE_MODE": "extreme_power_saver"
+        },
+        "error_messages": [],
+        "prefill_us": 77712.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 261.368
+      },
+      "mode": "extreme_power_saver",
+      "response_text": "OK",
+      "status": "pass"
+    }
+  ],
+  "summary": {
+    "baseline_latency_ms": 52.74,
+    "baseline_mode": "burst",
+    "best_latency_ms": 52.74,
+    "best_mode": "burst",
+    "best_speedup_vs_baseline": 1.0,
+    "row_count": 10,
+    "status": "pass"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "rows": [
+    {
+      "category": "service_window",
+      "keep": true,
+      "note": "Best measured Gemma1B CPU resident service window across request-count tuning; best_request_count=64, best_num_cpu_threads=8.",
+      "signal_id": "gemma1b_cpu_best_preload_window_vs_nocache",
+      "source_path": "docs/reports/gemma1b_cpu_service_optimization_surface_20260317/surface.json",
+      "speedup": 16.050009
+    },
+    {
+      "category": "service_window",
+      "keep": true,
+      "note": "Repeated Gemma1B CPU requests with preserved cache state.",
+      "signal_id": "gemma1b_cpu_cold_then_warm_vs_nocache",
+      "source_path": "docs/reports/gemma1b_cpu_cache_resident_service_holdout_20260317/holdout_report.json",
+      "speedup": 11.02339
+    },
+    {
+      "category": "service_window",
+      "keep": true,
+      "note": "Repeated Gemma1B CPU requests with one explicit preload included in cost.",
+      "signal_id": "gemma1b_cpu_preloaded_warm_vs_nocache_including_preload",
+      "source_path": "docs/reports/gemma1b_cpu_cache_resident_service_holdout_20260317/holdout_report.json",
+      "speedup": 9.483848
+    },
+    {
+      "category": "cpu_cache",
+      "keep": true,
+      "note": "cpu_cache best measured point with latency_ms=1428.670499008149.",
+      "signal_id": "cpu_cache_best_point",
+      "source_path": "docs/reports/gemma1b_cpu_cache_sweep_20260317/report.json",
+      "speedup": 8.389624
+    },
+    {
+      "category": "cpu_threads",
+      "keep": true,
+      "note": "cpu_threads best measured point with latency_ms=1699.426631006645.",
+      "signal_id": "cpu_threads_best_point",
+      "source_path": "docs/reports/gemma1b_cpu_thread_sweep_20260317/report.json",
+      "speedup": 3.746212
+    },
+    {
+      "category": "npu_vtcm",
+      "keep": true,
+      "note": "npu_vtcm best measured point with latency_ms=72.496.",
+      "signal_id": "npu_vtcm_best_point",
+      "source_path": "docs/reports/gemma1b_npu_vtcm_sweep_20260317/report.json",
+      "speedup": 1.285257
+    }
+  ],
+  "summary": {
+    "kept_count": 6,
+    "promotion_threshold": 1.1,
+    "top_signal_id": "gemma1b_cpu_best_preload_window_vs_nocache",
+    "top_speedup": 16.050009
+  }
+}

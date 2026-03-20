@@ -1,0 +1,57 @@
+{
+  "replays": [
+    {
+      "baseline_total_latency_ms": 12652.533,
+      "counterfactual_total_latency_ms": 3900.579,
+      "policy_id": "scheduler_support_warmset_budgeted",
+      "source_report": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/preload_gate_replay_voice_warmset_budgeted_20260319",
+      "speedup_vs_baseline": 3.243758,
+      "suppressed_preload_count": 1
+    },
+    {
+      "baseline_total_latency_ms": 12485.763,
+      "counterfactual_total_latency_ms": 3860.64,
+      "policy_id": "scheduler_support_warmset_budgeted",
+      "source_report": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/preload_gate_replay_voice_warmset_budgeted_v3_20260319",
+      "speedup_vs_baseline": 3.234117,
+      "suppressed_preload_count": 1
+    },
+    {
+      "baseline_total_latency_ms": 3910.161,
+      "counterfactual_total_latency_ms": 3910.161,
+      "policy_id": "scheduler_support_warmset_budgeted",
+      "source_report": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/preload_gate_replay_voice_warmset_budgeted_v4_20260319",
+      "speedup_vs_baseline": 1.0,
+      "suppressed_preload_count": 1
+    },
+    {
+      "baseline_total_latency_ms": 12520.675,
+      "counterfactual_total_latency_ms": 3884.496,
+      "policy_id": "scheduler_support_warmset_preload",
+      "source_report": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/preload_gate_replay_voice_warmset_preload_pair_v2_20260319",
+      "speedup_vs_baseline": 3.223243,
+      "suppressed_preload_count": 1
+    },
+    {
+      "baseline_total_latency_ms": 37798.039979,
+      "counterfactual_total_latency_ms": 28566.585642,
+      "policy_id": "scheduler_support_warmset_preload",
+      "source_report": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/preload_gate_replay_default_warmset_pair_v2_20260319",
+      "speedup_vs_baseline": 1.323156,
+      "suppressed_preload_count": 2
+    },
+    {
+      "baseline_total_latency_ms": 45284.24455,
+      "counterfactual_total_latency_ms": 28492.858313,
+      "policy_id": "scheduler_support_warmset_preload",
+      "source_report": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/preload_gate_replay_default_warmset_pair_20260319_v2",
+      "speedup_vs_baseline": 1.589319,
+      "suppressed_preload_count": 2
+    }
+  ],
+  "speedup_vs_baseline": 1.716599,
+  "suppressed_preload_count": 8,
+  "total_baseline_latency_ms": 124651.416529,
+  "total_counterfactual_latency_ms": 72615.319955,
+  "trace_count": 6
+}

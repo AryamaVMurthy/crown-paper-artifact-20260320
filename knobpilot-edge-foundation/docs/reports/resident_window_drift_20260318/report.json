@@ -1,0 +1,127 @@
+{
+  "row_count": 9,
+  "rows": [
+    {
+      "early_mean_ms": 28765.358495496912,
+      "first_request_ms": 28877.028702001553,
+      "interpretation": "steady-state drift is negligible",
+      "last_request_ms": 28588.378849992296,
+      "late_mean_ms": 28751.880720621557,
+      "late_vs_early_ratio": 0.9995314581294905,
+      "mode": "nocache",
+      "request_count": 32,
+      "steady_early_mean_ms": 28765.358495496912,
+      "steady_late_mean_ms": 28751.880720621557,
+      "steady_late_vs_steady_early_ratio": 0.9995314581294905
+    },
+    {
+      "early_mean_ms": 2133.295129999169,
+      "first_request_ms": 5187.325446982868,
+      "interpretation": "warm-up dominates first request; steady-state drift is negligible",
+      "last_request_ms": 1723.9499349961989,
+      "late_mean_ms": 1699.5153481184389,
+      "late_vs_early_ratio": 0.7966620859060888,
+      "mode": "cold_then_warm",
+      "request_count": 32,
+      "steady_early_mean_ms": 1697.0050847157836,
+      "steady_late_mean_ms": 1694.2490878531576,
+      "steady_late_vs_steady_early_ratio": 0.998375964287056
+    },
+    {
+      "early_mean_ms": 1711.2409188703168,
+      "first_request_ms": 1742.8204570023809,
+      "interpretation": "steady-state drift is negligible",
+      "last_request_ms": 1673.6896350048482,
+      "late_mean_ms": 1689.1953087506408,
+      "late_vs_early_ratio": 0.9871171791905085,
+      "mode": "preloaded_warm",
+      "request_count": 32,
+      "steady_early_mean_ms": 1711.2409188703168,
+      "steady_late_mean_ms": 1689.1953087506408,
+      "steady_late_vs_steady_early_ratio": 0.9871171791905085
+    },
+    {
+      "early_mean_ms": 28752.91556383551,
+      "first_request_ms": 28656.94451201125,
+      "interpretation": "steady-state drift is negligible",
+      "last_request_ms": 28795.60026800027,
+      "late_mean_ms": 28669.483885081718,
+      "late_vs_early_ratio": 0.9970983228268255,
+      "mode": "nocache",
+      "request_count": 48,
+      "steady_early_mean_ms": 28752.91556383551,
+      "steady_late_mean_ms": 28669.483885081718,
+      "steady_late_vs_steady_early_ratio": 0.9970983228268255
+    },
+    {
+      "early_mean_ms": 2003.0437179181415,
+      "first_request_ms": 5159.46913100197,
+      "interpretation": "warm-up dominates first request; steady-state drift is negligible",
+      "last_request_ms": 1747.1423129900359,
+      "late_mean_ms": 1703.6050074142015,
+      "late_vs_early_ratio": 0.8505081502588666,
+      "mode": "cold_then_warm",
+      "request_count": 48,
+      "steady_early_mean_ms": 1716.095953092339,
+      "steady_late_mean_ms": 1704.5737711807967,
+      "steady_late_vs_steady_early_ratio": 0.9932858172115727
+    },
+    {
+      "early_mean_ms": 1711.1599424121475,
+      "first_request_ms": 1716.5471559856087,
+      "interpretation": "steady-state drift is negligible",
+      "last_request_ms": 1666.8583150021732,
+      "late_mean_ms": 1703.959323419743,
+      "late_vs_early_ratio": 0.9957919661313167,
+      "mode": "preloaded_warm",
+      "request_count": 48,
+      "steady_early_mean_ms": 1711.1599424121475,
+      "steady_late_mean_ms": 1703.959323419743,
+      "steady_late_vs_steady_early_ratio": 0.9957919661313167
+    },
+    {
+      "early_mean_ms": 28697.607554815477,
+      "first_request_ms": 28606.499978981446,
+      "interpretation": "steady-state drift is negligible",
+      "last_request_ms": 28892.07246399019,
+      "late_mean_ms": 28788.072500623457,
+      "late_vs_early_ratio": 1.003152351485579,
+      "mode": "nocache",
+      "request_count": 64,
+      "steady_early_mean_ms": 28697.607554815477,
+      "steady_late_mean_ms": 28788.072500623457,
+      "steady_late_vs_steady_early_ratio": 1.003152351485579
+    },
+    {
+      "early_mean_ms": 1932.2099985001842,
+      "first_request_ms": 5159.884568012785,
+      "interpretation": "warm-up dominates first request; steady-state drift is negligible",
+      "last_request_ms": 1670.8058399963193,
+      "late_mean_ms": 1708.1187123130803,
+      "late_vs_early_ratio": 0.8840233275052672,
+      "mode": "cold_then_warm",
+      "request_count": 64,
+      "steady_early_mean_ms": 1717.0316938660108,
+      "steady_late_mean_ms": 1706.891129266781,
+      "steady_late_vs_steady_early_ratio": 0.9940941307982513
+    },
+    {
+      "early_mean_ms": 1711.9523028104595,
+      "first_request_ms": 1751.2798350071535,
+      "interpretation": "steady-state drift is negligible",
+      "last_request_ms": 1676.4209989923984,
+      "late_mean_ms": 1705.9802009371197,
+      "late_vs_early_ratio": 0.9965115255468651,
+      "mode": "preloaded_warm",
+      "request_count": 64,
+      "steady_early_mean_ms": 1711.9523028104595,
+      "steady_late_mean_ms": 1705.9802009371197,
+      "steady_late_vs_steady_early_ratio": 0.9965115255468651
+    }
+  ],
+  "status": "pass",
+  "summary": {
+    "warm_mode_count": 6,
+    "warm_steady_state_flat": true
+  }
+}

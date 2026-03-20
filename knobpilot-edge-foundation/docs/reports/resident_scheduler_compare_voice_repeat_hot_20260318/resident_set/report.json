@@ -1,0 +1,327 @@
+{
+  "failing_policy_count": 0,
+  "policies": [
+    {
+      "cache_aware": true,
+      "description": "bounded cache-aware scheduler",
+      "failed_step_id": null,
+      "failure_reason": null,
+      "policy_id": "scheduler_support_cache_aware",
+      "selection_mode": "scheduler",
+      "status": "pass",
+      "step_count": 3,
+      "steps": [
+        {
+          "effective_hot_stage_ids_before": [],
+          "effective_warm_stage_states_before": [],
+          "energy_available": false,
+          "energy_mj": null,
+          "error": null,
+          "executed_preloads": [],
+          "fallback_reason": null,
+          "hot_stage_ids_after": [
+            "gemma270.cpu"
+          ],
+          "mean_power_mw": null,
+          "measured_latency_ms": 2212.562159978319,
+          "oracle_best_latency_ms": null,
+          "oracle_best_manifest_id": null,
+          "planned_evictions": [],
+          "planned_preloads": [
+            "whisper.npu"
+          ],
+          "predicted_latency_ms": 1154.4262,
+          "predicted_warm_stage_ids_after": [
+            "whisper.cpu",
+            "gemma270.cpu",
+            "whisper.npu"
+          ],
+          "prediction_error_ms": 1058.1359599783189,
+          "preload_results": [],
+          "preload_skip_reason": null,
+          "preload_total_latency_ms": 0.0,
+          "queue_depth": 1,
+          "regret_ms": null,
+          "selected_bundle_kind": "resident_set_with_preload",
+          "selected_estimate": {
+            "evidence_sources": [
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/benchmarks/litert_matrix_20260314/logs/gemma270_cpu_probe_20260315.log",
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/benchmarks/stt_matrix_20260315/logs/whisperkit_cpu_connected_strict_20260315.log"
+            ],
+            "fully_calibrated": true,
+            "peak_memory_mb": 833.0,
+            "quality_score": 0.8556,
+            "total_latency_ms": 1154.4262,
+            "total_transfer_mb": 4.0
+          },
+          "selected_manifest_id": "voice-assistant-cpu-small",
+          "selected_manifest_metadata": {
+            "cache_scheduler_terms": {
+              "base_total_latency_ms": 1154.4262,
+              "future_cache_benefit_ms": 165.857499,
+              "memory_pressure_cost_ms": 0.0,
+              "objective_ms": 626.969517,
+              "profile_benefit_ms": 361.599184
+            },
+            "policy": "static_cpu",
+            "resident_decisions": {
+              "gemma270.cpu": {
+                "future_cache_benefit_ms": 104.107499,
+                "keep_resident": true,
+                "memory_pressure_cost_ms": 0.0,
+                "reuse_density": 0.25,
+                "warm_value_ms": 416.429996
+              },
+              "whisper.cpu": {
+                "future_cache_benefit_ms": 61.75,
+                "keep_resident": true,
+                "memory_pressure_cost_ms": 0.0,
+                "reuse_density": 0.25,
+                "warm_value_ms": 247.0
+              }
+            },
+            "stage_tuning": {
+              "gemma270.cpu": {
+                "cache_dir": "/data/local/tmp/knobpilot_cache/gemma270_cpu",
+                "disable_cache": false,
+                "num_cpu_threads": 8,
+                "selected_cache_speedup": 2.063372,
+                "selected_cache_state": "warm_cache",
+                "selected_thread_speedup": 1.171504
+              }
+            }
+          },
+          "selected_policy_mode": "scheduler",
+          "skipped_preloads": [],
+          "status": "pass",
+          "step_id": "step-001-voice-cold",
+          "thermal_headroom": 0.8,
+          "tracked_hot_stage_ids_before": [],
+          "upcoming_stage_ids": [
+            "whisper.cpu",
+            "gemma270.cpu",
+            "whisper.npu",
+            "gemma270.npu"
+          ],
+          "warm_stage_states_after": [
+            {
+              "stage_id": "gemma270.cpu",
+              "warm_state": "warm_resident"
+            }
+          ],
+          "workload_id": "voice_assistant"
+        },
+        {
+          "effective_hot_stage_ids_before": [
+            "gemma270.cpu"
+          ],
+          "effective_warm_stage_states_before": [
+            {
+              "stage_id": "gemma270.cpu",
+              "warm_state": "warm_resident"
+            }
+          ],
+          "energy_available": false,
+          "energy_mj": null,
+          "error": null,
+          "executed_preloads": [],
+          "fallback_reason": null,
+          "hot_stage_ids_after": [
+            "gemma270.cpu"
+          ],
+          "mean_power_mw": null,
+          "measured_latency_ms": 2094.8499929634854,
+          "oracle_best_latency_ms": null,
+          "oracle_best_manifest_id": null,
+          "planned_evictions": [],
+          "planned_preloads": [],
+          "predicted_latency_ms": 737.9962,
+          "predicted_warm_stage_ids_after": [
+            "whisper.cpu",
+            "gemma270.cpu"
+          ],
+          "prediction_error_ms": 1356.8537929634854,
+          "preload_results": [],
+          "preload_skip_reason": null,
+          "preload_total_latency_ms": 0.0,
+          "queue_depth": 1,
+          "regret_ms": null,
+          "selected_bundle_kind": "resident_set",
+          "selected_estimate": {
+            "evidence_sources": [
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/benchmarks/litert_matrix_20260314/logs/gemma270_cpu_probe_20260315.log",
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/benchmarks/stt_matrix_20260315/logs/whisperkit_cpu_connected_strict_20260315.log"
+            ],
+            "fully_calibrated": true,
+            "peak_memory_mb": 833.0,
+            "quality_score": 0.8556,
+            "total_latency_ms": 737.9962,
+            "total_transfer_mb": 4.0
+          },
+          "selected_manifest_id": "voice-assistant-cpu-small",
+          "selected_manifest_metadata": {
+            "cache_scheduler_terms": {
+              "base_total_latency_ms": 737.9962,
+              "future_cache_benefit_ms": 331.714998,
+              "memory_pressure_cost_ms": 0.0,
+              "objective_ms": 320.255842,
+              "profile_benefit_ms": 86.02536
+            },
+            "policy": "static_cpu",
+            "resident_decisions": {
+              "gemma270.cpu": {
+                "future_cache_benefit_ms": 208.214998,
+                "keep_resident": true,
+                "memory_pressure_cost_ms": 0.0,
+                "reuse_density": 0.5,
+                "warm_value_ms": 416.429996
+              },
+              "whisper.cpu": {
+                "future_cache_benefit_ms": 123.5,
+                "keep_resident": true,
+                "memory_pressure_cost_ms": 0.0,
+                "reuse_density": 0.5,
+                "warm_value_ms": 247.0
+              }
+            },
+            "stage_tuning": {
+              "gemma270.cpu": {
+                "cache_dir": "/data/local/tmp/knobpilot_cache/gemma270_cpu",
+                "disable_cache": false,
+                "num_cpu_threads": 8,
+                "selected_cache_speedup": 2.063372,
+                "selected_cache_state": "warm_cache",
+                "selected_thread_speedup": 1.171504
+              }
+            }
+          },
+          "selected_policy_mode": "scheduler",
+          "skipped_preloads": [],
+          "status": "pass",
+          "step_id": "step-002-voice-repeat",
+          "thermal_headroom": 0.8,
+          "tracked_hot_stage_ids_before": [
+            "gemma270.cpu"
+          ],
+          "upcoming_stage_ids": [
+            "whisper.cpu",
+            "gemma270.cpu"
+          ],
+          "warm_stage_states_after": [
+            {
+              "stage_id": "gemma270.cpu",
+              "warm_state": "warm_resident"
+            }
+          ],
+          "workload_id": "voice_assistant"
+        },
+        {
+          "effective_hot_stage_ids_before": [
+            "gemma270.cpu"
+          ],
+          "effective_warm_stage_states_before": [
+            {
+              "stage_id": "gemma270.cpu",
+              "warm_state": "warm_resident"
+            }
+          ],
+          "energy_available": false,
+          "energy_mj": null,
+          "error": null,
+          "executed_preloads": [],
+          "fallback_reason": null,
+          "hot_stage_ids_after": [
+            "gemma270.cpu"
+          ],
+          "mean_power_mw": null,
+          "measured_latency_ms": 2127.014813010581,
+          "oracle_best_latency_ms": null,
+          "oracle_best_manifest_id": null,
+          "planned_evictions": [
+            "whisper.cpu",
+            "gemma270.cpu"
+          ],
+          "planned_preloads": [],
+          "predicted_latency_ms": 737.9962,
+          "predicted_warm_stage_ids_after": [],
+          "prediction_error_ms": 1389.0186130105808,
+          "preload_results": [],
+          "preload_skip_reason": null,
+          "preload_total_latency_ms": 0.0,
+          "queue_depth": 1,
+          "regret_ms": null,
+          "selected_bundle_kind": "resident_set",
+          "selected_estimate": {
+            "evidence_sources": [
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/benchmarks/litert_matrix_20260314/logs/gemma270_cpu_probe_20260315.log",
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/benchmarks/stt_matrix_20260315/logs/whisperkit_cpu_connected_strict_20260315.log"
+            ],
+            "fully_calibrated": true,
+            "peak_memory_mb": 833.0,
+            "quality_score": 0.8556,
+            "total_latency_ms": 737.9962,
+            "total_transfer_mb": 4.0
+          },
+          "selected_manifest_id": "voice-assistant-cpu-small",
+          "selected_manifest_metadata": {
+            "cache_scheduler_terms": {
+              "base_total_latency_ms": 737.9962,
+              "future_cache_benefit_ms": 0.0,
+              "memory_pressure_cost_ms": 0.0,
+              "objective_ms": 651.97084,
+              "profile_benefit_ms": 86.02536
+            },
+            "policy": "static_cpu",
+            "resident_decisions": {
+              "gemma270.cpu": {
+                "future_cache_benefit_ms": 0.0,
+                "keep_resident": false,
+                "memory_pressure_cost_ms": 0.0,
+                "reuse_density": 0.0,
+                "warm_value_ms": 416.429996
+              },
+              "whisper.cpu": {
+                "future_cache_benefit_ms": 0.0,
+                "keep_resident": false,
+                "memory_pressure_cost_ms": 0.0,
+                "reuse_density": 0.0,
+                "warm_value_ms": 247.0
+              }
+            },
+            "stage_tuning": {
+              "gemma270.cpu": {
+                "cache_dir": "/data/local/tmp/knobpilot_cache/gemma270_cpu",
+                "disable_cache": false,
+                "num_cpu_threads": 8,
+                "selected_cache_speedup": 2.063372,
+                "selected_cache_state": "warm_cache",
+                "selected_thread_speedup": 1.171504
+              }
+            }
+          },
+          "selected_policy_mode": "scheduler",
+          "skipped_preloads": [],
+          "status": "pass",
+          "step_id": "step-003-voice-repeat",
+          "thermal_headroom": 0.8,
+          "tracked_hot_stage_ids_before": [
+            "gemma270.cpu"
+          ],
+          "upcoming_stage_ids": [],
+          "warm_stage_states_after": [
+            {
+              "stage_id": "gemma270.cpu",
+              "warm_state": "warm_resident"
+            }
+          ],
+          "workload_id": "voice_assistant"
+        }
+      ],
+      "total_latency_ms": 6434.427,
+      "total_regret_ms": 0.0
+    }
+  ],
+  "policy_count": 1,
+  "status": "pass",
+  "stream_length": 3
+}

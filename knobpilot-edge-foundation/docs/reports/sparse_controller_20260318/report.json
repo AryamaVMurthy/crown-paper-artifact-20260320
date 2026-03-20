@@ -1,0 +1,161 @@
+{
+  "rows": [
+    {
+      "full_latency_ms": 2839.828886,
+      "full_manifest_id": "multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk4.rerank0.chunk256__gemma1b.npu@gemma.greedy.ctx1024.out32",
+      "full_profile_id": "measured_cpu_cache_warm",
+      "latency_ratio_full_over_sparse": 1.0,
+      "scenario_id": "nominal",
+      "sparse_latency_ms": 2839.828886,
+      "sparse_manifest_id": "multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk4.rerank0.chunk256__gemma1b.npu@gemma.greedy.ctx1024.out32",
+      "sparse_profile_id": "measured_cpu_cache_warm",
+      "winner_preserved": true,
+      "workload_id": "multimodal_rag"
+    },
+    {
+      "full_latency_ms": 2349.30475,
+      "full_manifest_id": "vlm_one_shot__fastvlm.cpu@fastvlm.img384.tokens96.frames1",
+      "full_profile_id": "measured_cpu_cache_warm",
+      "latency_ratio_full_over_sparse": 1.0,
+      "scenario_id": "nominal",
+      "sparse_latency_ms": 2349.30475,
+      "sparse_manifest_id": "vlm_one_shot__fastvlm.cpu@fastvlm.img384.tokens96.frames1",
+      "sparse_profile_id": "measured_cpu_cache_warm",
+      "winner_preserved": true,
+      "workload_id": "vlm_one_shot"
+    },
+    {
+      "full_latency_ms": 357.57315,
+      "full_manifest_id": "voice_assistant__whisper.cpu@whisper.chunk0p5.overlap_none__gemma1b.npu@gemma.greedy.ctx1024.out32",
+      "full_profile_id": "measured_cpu_cache_warm",
+      "latency_ratio_full_over_sparse": 1.0,
+      "scenario_id": "nominal",
+      "sparse_latency_ms": 357.57315,
+      "sparse_manifest_id": "voice_assistant__whisper.cpu@whisper.chunk0p5.overlap_none__gemma1b.npu@gemma.greedy.ctx1024.out32",
+      "sparse_profile_id": "measured_cpu_cache_warm",
+      "winner_preserved": true,
+      "workload_id": "voice_assistant"
+    },
+    {
+      "full_latency_ms": 2879.214629,
+      "full_manifest_id": "multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk4.rerank0.chunk256__gemma1b.npu@gemma.greedy.ctx1024.out32",
+      "full_profile_id": "measured_cpu_cache_warm",
+      "latency_ratio_full_over_sparse": 1.0,
+      "scenario_id": "queue_backlog",
+      "sparse_latency_ms": 2879.214629,
+      "sparse_manifest_id": "multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk4.rerank0.chunk256__gemma1b.npu@gemma.greedy.ctx1024.out32",
+      "sparse_profile_id": "measured_cpu_cache_warm",
+      "winner_preserved": true,
+      "workload_id": "multimodal_rag"
+    },
+    {
+      "full_latency_ms": 2358.997621,
+      "full_manifest_id": "vlm_one_shot__fastvlm.cpu@fastvlm.img384.tokens96.frames1",
+      "full_profile_id": "measured_cpu_cache_warm",
+      "latency_ratio_full_over_sparse": 1.0,
+      "scenario_id": "queue_backlog",
+      "sparse_latency_ms": 2358.997621,
+      "sparse_manifest_id": "vlm_one_shot__fastvlm.cpu@fastvlm.img384.tokens96.frames1",
+      "sparse_profile_id": "measured_cpu_cache_warm",
+      "winner_preserved": true,
+      "workload_id": "vlm_one_shot"
+    },
+    {
+      "full_latency_ms": 387.266022,
+      "full_manifest_id": "voice_assistant__whisper.cpu@whisper.chunk0p5.overlap_none__gemma1b.npu@gemma.greedy.ctx1024.out32",
+      "full_profile_id": "measured_cpu_cache_warm",
+      "latency_ratio_full_over_sparse": 1.0,
+      "scenario_id": "queue_backlog",
+      "sparse_latency_ms": 387.266022,
+      "sparse_manifest_id": "voice_assistant__whisper.cpu@whisper.chunk0p5.overlap_none__gemma1b.npu@gemma.greedy.ctx1024.out32",
+      "sparse_profile_id": "measured_cpu_cache_warm",
+      "winner_preserved": true,
+      "workload_id": "voice_assistant"
+    },
+    {
+      "full_latency_ms": 2883.153204,
+      "full_manifest_id": "multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk4.rerank0.chunk256__gemma1b.npu@gemma.greedy.ctx1024.out32",
+      "full_profile_id": "measured_cpu_cache_warm",
+      "latency_ratio_full_over_sparse": 1.0,
+      "scenario_id": "thermal_pressure",
+      "sparse_latency_ms": 2883.153204,
+      "sparse_manifest_id": "multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk4.rerank0.chunk256__gemma1b.npu@gemma.greedy.ctx1024.out32",
+      "sparse_profile_id": "measured_cpu_cache_warm",
+      "winner_preserved": true,
+      "workload_id": "multimodal_rag"
+    },
+    {
+      "full_latency_ms": 2359.966908,
+      "full_manifest_id": "vlm_one_shot__fastvlm.cpu@fastvlm.img384.tokens96.frames1",
+      "full_profile_id": "measured_cpu_cache_warm",
+      "latency_ratio_full_over_sparse": 1.0,
+      "scenario_id": "thermal_pressure",
+      "sparse_latency_ms": 2359.966908,
+      "sparse_manifest_id": "vlm_one_shot__fastvlm.cpu@fastvlm.img384.tokens96.frames1",
+      "sparse_profile_id": "measured_cpu_cache_warm",
+      "winner_preserved": true,
+      "workload_id": "vlm_one_shot"
+    },
+    {
+      "full_latency_ms": 390.235309,
+      "full_manifest_id": "voice_assistant__whisper.cpu@whisper.chunk0p5.overlap_none__gemma1b.npu@gemma.greedy.ctx1024.out32",
+      "full_profile_id": "measured_cpu_cache_warm",
+      "latency_ratio_full_over_sparse": 1.0,
+      "scenario_id": "thermal_pressure",
+      "sparse_latency_ms": 390.235309,
+      "sparse_manifest_id": "voice_assistant__whisper.cpu@whisper.chunk0p5.overlap_none__gemma1b.npu@gemma.greedy.ctx1024.out32",
+      "sparse_profile_id": "measured_cpu_cache_warm",
+      "winner_preserved": true,
+      "workload_id": "voice_assistant"
+    },
+    {
+      "full_latency_ms": 733.522542,
+      "full_manifest_id": "multimodal_rag__fastvlm.npu@fastvlm.img512.tokens96.frames1__embeddinggemma.cpu@embedding.topk4.rerank0.chunk256__gemma270.npu@gemma.greedy.ctx1024.out32",
+      "full_profile_id": "measured_cpu_cache_warm",
+      "latency_ratio_full_over_sparse": 1.0,
+      "scenario_id": "warm_cache",
+      "sparse_latency_ms": 733.522542,
+      "sparse_manifest_id": "multimodal_rag__fastvlm.npu@fastvlm.img512.tokens96.frames1__embeddinggemma.cpu@embedding.topk4.rerank0.chunk256__gemma270.npu@gemma.greedy.ctx1024.out32",
+      "sparse_profile_id": "measured_cpu_cache_warm",
+      "winner_preserved": true,
+      "workload_id": "multimodal_rag"
+    },
+    {
+      "full_latency_ms": 235.823627,
+      "full_manifest_id": "vlm_one_shot__fastvlm.npu@fastvlm.img512.tokens96.frames1",
+      "full_profile_id": "measured_npu_vtcm_8mb",
+      "latency_ratio_full_over_sparse": 1.0,
+      "scenario_id": "warm_cache",
+      "sparse_latency_ms": 235.823627,
+      "sparse_manifest_id": "vlm_one_shot__fastvlm.npu@fastvlm.img512.tokens96.frames1",
+      "sparse_profile_id": "measured_npu_vtcm_8mb",
+      "winner_preserved": true,
+      "workload_id": "vlm_one_shot"
+    },
+    {
+      "full_latency_ms": 342.65015,
+      "full_manifest_id": "voice_assistant__whisper.cpu@whisper.chunk0p5.overlap_none__gemma270.npu@gemma.greedy.ctx1024.out32",
+      "full_profile_id": "measured_cpu_cache_warm",
+      "latency_ratio_full_over_sparse": 1.0,
+      "scenario_id": "warm_cache",
+      "sparse_latency_ms": 342.65015,
+      "sparse_manifest_id": "voice_assistant__whisper.cpu@whisper.chunk0p5.overlap_none__gemma270.npu@gemma.greedy.ctx1024.out32",
+      "sparse_profile_id": "measured_cpu_cache_warm",
+      "winner_preserved": true,
+      "workload_id": "voice_assistant"
+    }
+  ],
+  "summary": {
+    "cell_count": 12,
+    "exact_winner_match_count": 12,
+    "exact_winner_match_rate": 1.0,
+    "full_profile_family_count": 21,
+    "profile_family_reduction_ratio": 7.0,
+    "sparse_profile_family_count": 3,
+    "sparse_profile_ids": [
+      "doc_modeled_cache_hot",
+      "measured_cpu_cache_warm",
+      "measured_npu_vtcm_8mb"
+    ]
+  }
+}

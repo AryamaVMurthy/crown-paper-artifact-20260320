@@ -1,0 +1,1295 @@
+{
+  "modes": [
+    {
+      "mean_request_latency_ms": 28694.04266554314,
+      "measured_total_latency_ms": 688657.0239730354,
+      "mode": "nocache",
+      "num_cpu_threads": 8,
+      "preload": null,
+      "preload_latency_ms": 0.0,
+      "request_count": 24,
+      "runs": [
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": ":nocache",
+            "cache_load_detected": false,
+            "cache_messages": [
+              "INVALID_ARGUMENT: Cache is explicitly disabled."
+            ],
+            "cache_paths": []
+          },
+          "latency_ms": 28518.30855201115,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/nocache/request_01.log",
+          "mode": "nocache",
+          "response_text": "OK.",
+          "run_index": 1,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": ":nocache",
+            "cache_load_detected": false,
+            "cache_messages": [
+              "INVALID_ARGUMENT: Cache is explicitly disabled."
+            ],
+            "cache_paths": []
+          },
+          "latency_ms": 28677.509121014737,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/nocache/request_02.log",
+          "mode": "nocache",
+          "response_text": "OK.",
+          "run_index": 2,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": ":nocache",
+            "cache_load_detected": false,
+            "cache_messages": [
+              "INVALID_ARGUMENT: Cache is explicitly disabled."
+            ],
+            "cache_paths": []
+          },
+          "latency_ms": 28775.0497990055,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/nocache/request_03.log",
+          "mode": "nocache",
+          "response_text": "OK.",
+          "run_index": 3,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": ":nocache",
+            "cache_load_detected": false,
+            "cache_messages": [
+              "INVALID_ARGUMENT: Cache is explicitly disabled."
+            ],
+            "cache_paths": []
+          },
+          "latency_ms": 28541.08979200828,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/nocache/request_04.log",
+          "mode": "nocache",
+          "response_text": "OK.",
+          "run_index": 4,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": ":nocache",
+            "cache_load_detected": false,
+            "cache_messages": [
+              "INVALID_ARGUMENT: Cache is explicitly disabled."
+            ],
+            "cache_paths": []
+          },
+          "latency_ms": 28877.98799801385,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/nocache/request_05.log",
+          "mode": "nocache",
+          "response_text": "OK.",
+          "run_index": 5,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": ":nocache",
+            "cache_load_detected": false,
+            "cache_messages": [
+              "INVALID_ARGUMENT: Cache is explicitly disabled."
+            ],
+            "cache_paths": []
+          },
+          "latency_ms": 28603.976282989606,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/nocache/request_06.log",
+          "mode": "nocache",
+          "response_text": "OK.",
+          "run_index": 6,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": ":nocache",
+            "cache_load_detected": false,
+            "cache_messages": [
+              "INVALID_ARGUMENT: Cache is explicitly disabled."
+            ],
+            "cache_paths": []
+          },
+          "latency_ms": 28853.286320983898,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/nocache/request_07.log",
+          "mode": "nocache",
+          "response_text": "OK.",
+          "run_index": 7,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": ":nocache",
+            "cache_load_detected": false,
+            "cache_messages": [
+              "INVALID_ARGUMENT: Cache is explicitly disabled."
+            ],
+            "cache_paths": []
+          },
+          "latency_ms": 28779.051800986053,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/nocache/request_08.log",
+          "mode": "nocache",
+          "response_text": "OK.",
+          "run_index": 8,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": ":nocache",
+            "cache_load_detected": false,
+            "cache_messages": [
+              "INVALID_ARGUMENT: Cache is explicitly disabled."
+            ],
+            "cache_paths": []
+          },
+          "latency_ms": 28564.90865800879,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/nocache/request_09.log",
+          "mode": "nocache",
+          "response_text": "OK.",
+          "run_index": 9,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": ":nocache",
+            "cache_load_detected": false,
+            "cache_messages": [
+              "INVALID_ARGUMENT: Cache is explicitly disabled."
+            ],
+            "cache_paths": []
+          },
+          "latency_ms": 28761.517013976118,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/nocache/request_10.log",
+          "mode": "nocache",
+          "response_text": "OK.",
+          "run_index": 10,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": ":nocache",
+            "cache_load_detected": false,
+            "cache_messages": [
+              "INVALID_ARGUMENT: Cache is explicitly disabled."
+            ],
+            "cache_paths": []
+          },
+          "latency_ms": 28829.592082998715,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/nocache/request_11.log",
+          "mode": "nocache",
+          "response_text": "OK.",
+          "run_index": 11,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": ":nocache",
+            "cache_load_detected": false,
+            "cache_messages": [
+              "INVALID_ARGUMENT: Cache is explicitly disabled."
+            ],
+            "cache_paths": []
+          },
+          "latency_ms": 28563.936324993847,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/nocache/request_12.log",
+          "mode": "nocache",
+          "response_text": "OK.",
+          "run_index": 12,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": ":nocache",
+            "cache_load_detected": false,
+            "cache_messages": [
+              "INVALID_ARGUMENT: Cache is explicitly disabled."
+            ],
+            "cache_paths": []
+          },
+          "latency_ms": 28576.917652011616,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/nocache/request_13.log",
+          "mode": "nocache",
+          "response_text": "OK.",
+          "run_index": 13,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": ":nocache",
+            "cache_load_detected": false,
+            "cache_messages": [
+              "INVALID_ARGUMENT: Cache is explicitly disabled."
+            ],
+            "cache_paths": []
+          },
+          "latency_ms": 28560.747937997803,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/nocache/request_14.log",
+          "mode": "nocache",
+          "response_text": "OK.",
+          "run_index": 14,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": ":nocache",
+            "cache_load_detected": false,
+            "cache_messages": [
+              "INVALID_ARGUMENT: Cache is explicitly disabled."
+            ],
+            "cache_paths": []
+          },
+          "latency_ms": 28563.02178799524,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/nocache/request_15.log",
+          "mode": "nocache",
+          "response_text": "OK.",
+          "run_index": 15,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": ":nocache",
+            "cache_load_detected": false,
+            "cache_messages": [
+              "INVALID_ARGUMENT: Cache is explicitly disabled."
+            ],
+            "cache_paths": []
+          },
+          "latency_ms": 28742.398314003367,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/nocache/request_16.log",
+          "mode": "nocache",
+          "response_text": "OK.",
+          "run_index": 16,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": ":nocache",
+            "cache_load_detected": false,
+            "cache_messages": [
+              "INVALID_ARGUMENT: Cache is explicitly disabled."
+            ],
+            "cache_paths": []
+          },
+          "latency_ms": 28892.935026990017,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/nocache/request_17.log",
+          "mode": "nocache",
+          "response_text": "OK.",
+          "run_index": 17,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": ":nocache",
+            "cache_load_detected": false,
+            "cache_messages": [
+              "INVALID_ARGUMENT: Cache is explicitly disabled."
+            ],
+            "cache_paths": []
+          },
+          "latency_ms": 28722.342071996536,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/nocache/request_18.log",
+          "mode": "nocache",
+          "response_text": "OK.",
+          "run_index": 18,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": ":nocache",
+            "cache_load_detected": false,
+            "cache_messages": [
+              "INVALID_ARGUMENT: Cache is explicitly disabled."
+            ],
+            "cache_paths": []
+          },
+          "latency_ms": 28607.694441016065,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/nocache/request_19.log",
+          "mode": "nocache",
+          "response_text": "OK.",
+          "run_index": 19,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": ":nocache",
+            "cache_load_detected": false,
+            "cache_messages": [
+              "INVALID_ARGUMENT: Cache is explicitly disabled."
+            ],
+            "cache_paths": []
+          },
+          "latency_ms": 28726.369932992384,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/nocache/request_20.log",
+          "mode": "nocache",
+          "response_text": "OK.",
+          "run_index": 20,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": ":nocache",
+            "cache_load_detected": false,
+            "cache_messages": [
+              "INVALID_ARGUMENT: Cache is explicitly disabled."
+            ],
+            "cache_paths": []
+          },
+          "latency_ms": 28752.532460028306,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/nocache/request_21.log",
+          "mode": "nocache",
+          "response_text": "OK.",
+          "run_index": 21,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": ":nocache",
+            "cache_load_detected": false,
+            "cache_messages": [
+              "INVALID_ARGUMENT: Cache is explicitly disabled."
+            ],
+            "cache_paths": []
+          },
+          "latency_ms": 28760.333061014535,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/nocache/request_22.log",
+          "mode": "nocache",
+          "response_text": "OK.",
+          "run_index": 22,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": ":nocache",
+            "cache_load_detected": false,
+            "cache_messages": [
+              "INVALID_ARGUMENT: Cache is explicitly disabled."
+            ],
+            "cache_paths": []
+          },
+          "latency_ms": 28852.976071997546,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/nocache/request_23.log",
+          "mode": "nocache",
+          "response_text": "OK.",
+          "run_index": 23,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": ":nocache",
+            "cache_load_detected": false,
+            "cache_messages": [
+              "INVALID_ARGUMENT: Cache is explicitly disabled."
+            ],
+            "cache_paths": []
+          },
+          "latency_ms": 28552.541468001436,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/nocache/request_24.log",
+          "mode": "nocache",
+          "response_text": "OK.",
+          "run_index": 24,
+          "status": "pass"
+        }
+      ],
+      "status": "pass",
+      "total_with_preload_latency_ms": 688657.0239730354
+    },
+    {
+      "mean_request_latency_ms": 1846.217169250546,
+      "measured_total_latency_ms": 44309.2120620131,
+      "mode": "cold_then_warm",
+      "num_cpu_threads": 8,
+      "preload": null,
+      "preload_latency_ms": 0.0,
+      "request_count": 24,
+      "runs": [
+        {
+          "cache": {
+            "cache_build_detected": true,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": false,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 5188.518105016556,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/cold_then_warm/request_01.log",
+          "mode": "cold_then_warm",
+          "response_text": "OK.",
+          "run_index": 1,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1696.2689030042384,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/cold_then_warm/request_02.log",
+          "mode": "cold_then_warm",
+          "response_text": "OK.",
+          "run_index": 2,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1749.6207779913675,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/cold_then_warm/request_03.log",
+          "mode": "cold_then_warm",
+          "response_text": "OK.",
+          "run_index": 3,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1740.8582929929253,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/cold_then_warm/request_04.log",
+          "mode": "cold_then_warm",
+          "response_text": "OK.",
+          "run_index": 4,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1674.5082709821872,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/cold_then_warm/request_05.log",
+          "mode": "cold_then_warm",
+          "response_text": "OK.",
+          "run_index": 5,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1742.8316810110118,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/cold_then_warm/request_06.log",
+          "mode": "cold_then_warm",
+          "response_text": "OK.",
+          "run_index": 6,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1736.7477889929432,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/cold_then_warm/request_07.log",
+          "mode": "cold_then_warm",
+          "response_text": "OK.",
+          "run_index": 7,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1728.5388440068346,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/cold_then_warm/request_08.log",
+          "mode": "cold_then_warm",
+          "response_text": "OK.",
+          "run_index": 8,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1690.2632470009848,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/cold_then_warm/request_09.log",
+          "mode": "cold_then_warm",
+          "response_text": "OK.",
+          "run_index": 9,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1689.5285419886932,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/cold_then_warm/request_10.log",
+          "mode": "cold_then_warm",
+          "response_text": "OK.",
+          "run_index": 10,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1674.6934920083731,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/cold_then_warm/request_11.log",
+          "mode": "cold_then_warm",
+          "response_text": "OK.",
+          "run_index": 11,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1681.8395089940168,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/cold_then_warm/request_12.log",
+          "mode": "cold_then_warm",
+          "response_text": "OK.",
+          "run_index": 12,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1732.0586319838185,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/cold_then_warm/request_13.log",
+          "mode": "cold_then_warm",
+          "response_text": "OK.",
+          "run_index": 13,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1697.8725749941077,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/cold_then_warm/request_14.log",
+          "mode": "cold_then_warm",
+          "response_text": "OK.",
+          "run_index": 14,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1689.1314430104103,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/cold_then_warm/request_15.log",
+          "mode": "cold_then_warm",
+          "response_text": "OK.",
+          "run_index": 15,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1691.5419470169581,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/cold_then_warm/request_16.log",
+          "mode": "cold_then_warm",
+          "response_text": "OK.",
+          "run_index": 16,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1701.771544991061,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/cold_then_warm/request_17.log",
+          "mode": "cold_then_warm",
+          "response_text": "OK.",
+          "run_index": 17,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1694.6557930205017,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/cold_then_warm/request_18.log",
+          "mode": "cold_then_warm",
+          "response_text": "OK.",
+          "run_index": 18,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1663.5099280101713,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/cold_then_warm/request_19.log",
+          "mode": "cold_then_warm",
+          "response_text": "OK.",
+          "run_index": 19,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1689.713933999883,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/cold_then_warm/request_20.log",
+          "mode": "cold_then_warm",
+          "response_text": "OK.",
+          "run_index": 20,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1682.6211310108192,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/cold_then_warm/request_21.log",
+          "mode": "cold_then_warm",
+          "response_text": "OK.",
+          "run_index": 21,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1707.7496349811554,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/cold_then_warm/request_22.log",
+          "mode": "cold_then_warm",
+          "response_text": "OK.",
+          "run_index": 22,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1686.3365879980847,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/cold_then_warm/request_23.log",
+          "mode": "cold_then_warm",
+          "response_text": "OK.",
+          "run_index": 23,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1678.031457006,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/cold_then_warm/request_24.log",
+          "mode": "cold_then_warm",
+          "response_text": "OK.",
+          "run_index": 24,
+          "status": "pass"
+        }
+      ],
+      "status": "pass",
+      "total_with_preload_latency_ms": 44309.2120620131
+    },
+    {
+      "mean_request_latency_ms": 1705.3467171256973,
+      "measured_total_latency_ms": 40928.32121101674,
+      "mode": "preloaded_warm",
+      "num_cpu_threads": 8,
+      "preload": {
+        "cache": {
+          "cache_build_detected": true,
+          "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+          "cache_load_detected": false,
+          "cache_messages": [],
+          "cache_paths": [
+            "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+          ]
+        },
+        "latency_ms": 5212.253920995863,
+        "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/preloaded_warm/preload.log",
+        "mode": "preloaded_warm",
+        "response_text": "OK.",
+        "run_index": 0,
+        "status": "pass"
+      },
+      "preload_latency_ms": 5212.253920995863,
+      "request_count": 24,
+      "runs": [
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1649.7663309855852,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/preloaded_warm/request_01.log",
+          "mode": "preloaded_warm",
+          "response_text": "OK.",
+          "run_index": 1,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1729.9996840010863,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/preloaded_warm/request_02.log",
+          "mode": "preloaded_warm",
+          "response_text": "OK.",
+          "run_index": 2,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1660.535816976335,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/preloaded_warm/request_03.log",
+          "mode": "preloaded_warm",
+          "response_text": "OK.",
+          "run_index": 3,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1651.1841600004118,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/preloaded_warm/request_04.log",
+          "mode": "preloaded_warm",
+          "response_text": "OK.",
+          "run_index": 4,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1700.190006988123,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/preloaded_warm/request_05.log",
+          "mode": "preloaded_warm",
+          "response_text": "OK.",
+          "run_index": 5,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1745.8562300016638,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/preloaded_warm/request_06.log",
+          "mode": "preloaded_warm",
+          "response_text": "OK.",
+          "run_index": 6,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1686.3253680057824,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/preloaded_warm/request_07.log",
+          "mode": "preloaded_warm",
+          "response_text": "OK.",
+          "run_index": 7,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1738.496567006223,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/preloaded_warm/request_08.log",
+          "mode": "preloaded_warm",
+          "response_text": "OK.",
+          "run_index": 8,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1750.5141100264154,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/preloaded_warm/request_09.log",
+          "mode": "preloaded_warm",
+          "response_text": "OK.",
+          "run_index": 9,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1671.4398089970928,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/preloaded_warm/request_10.log",
+          "mode": "preloaded_warm",
+          "response_text": "OK.",
+          "run_index": 10,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1737.6436390040908,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/preloaded_warm/request_11.log",
+          "mode": "preloaded_warm",
+          "response_text": "OK.",
+          "run_index": 11,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1685.8477469941135,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/preloaded_warm/request_12.log",
+          "mode": "preloaded_warm",
+          "response_text": "OK.",
+          "run_index": 12,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1728.482636011904,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/preloaded_warm/request_13.log",
+          "mode": "preloaded_warm",
+          "response_text": "OK.",
+          "run_index": 13,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1745.7608830009121,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/preloaded_warm/request_14.log",
+          "mode": "preloaded_warm",
+          "response_text": "OK.",
+          "run_index": 14,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1632.5806160166394,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/preloaded_warm/request_15.log",
+          "mode": "preloaded_warm",
+          "response_text": "OK.",
+          "run_index": 15,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1716.8260190228466,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/preloaded_warm/request_16.log",
+          "mode": "preloaded_warm",
+          "response_text": "OK.",
+          "run_index": 16,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1643.1850280205254,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/preloaded_warm/request_17.log",
+          "mode": "preloaded_warm",
+          "response_text": "OK.",
+          "run_index": 17,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1805.4859670228325,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/preloaded_warm/request_18.log",
+          "mode": "preloaded_warm",
+          "response_text": "OK.",
+          "run_index": 18,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1692.0928779873066,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/preloaded_warm/request_19.log",
+          "mode": "preloaded_warm",
+          "response_text": "OK.",
+          "run_index": 19,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1687.850343005266,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/preloaded_warm/request_20.log",
+          "mode": "preloaded_warm",
+          "response_text": "OK.",
+          "run_index": 20,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1691.9294169929344,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/preloaded_warm/request_21.log",
+          "mode": "preloaded_warm",
+          "response_text": "OK.",
+          "run_index": 21,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1739.1833329747897,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/preloaded_warm/request_22.log",
+          "mode": "preloaded_warm",
+          "response_text": "OK.",
+          "run_index": 22,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1679.28342698724,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/preloaded_warm/request_23.log",
+          "mode": "preloaded_warm",
+          "response_text": "OK.",
+          "run_index": 23,
+          "status": "pass"
+        },
+        {
+          "cache": {
+            "cache_build_detected": false,
+            "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service",
+            "cache_load_detected": true,
+            "cache_messages": [],
+            "cache_paths": [
+              "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_cpu_service/gemma3-1b-it-int4.litertlm.xnnpack_cache"
+            ]
+          },
+          "latency_ms": 1757.8611949866172,
+          "log_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req24_20260317/logs/preloaded_warm/request_24.log",
+          "mode": "preloaded_warm",
+          "response_text": "OK.",
+          "run_index": 24,
+          "status": "pass"
+        }
+      ],
+      "status": "pass",
+      "total_with_preload_latency_ms": 46140.5751320126
+    }
+  ],
+  "summary": {
+    "cold_then_warm_speedup_vs_nocache": 15.542073350553451,
+    "cold_then_warm_total_latency_ms": 44309.2120620131,
+    "nocache_total_latency_ms": 688657.0239730354,
+    "num_cpu_threads": 8,
+    "preloaded_warm_measured_total_latency_ms": 40928.32121101674,
+    "preloaded_warm_speedup_vs_nocache_including_preload": 14.92519375848094,
+    "preloaded_warm_speedup_vs_nocache_measured_only": 16.825928931276774,
+    "preloaded_warm_total_with_preload_latency_ms": 46140.5751320126,
+    "request_count": 24,
+    "status": "pass"
+  }
+}

@@ -1,0 +1,33 @@
+<html><body>
+<h1>Hardware Profile Sweep</h1>
+<p>scenarios: <code>4</code></p>
+<p>evaluated rows: <code>768384</code></p>
+<h2>Scenario <code>nominal</code></h2>
+<table border='1'>
+<tr><th>workload</th><th>best_profile</th><th>latency_ms</th><th>quality_score</th><th>speedup_vs_baseline</th></tr>
+<tr><td>vlm_one_shot</td><td>doc_modeled_cache_hot</td><td>4750.539849</td><td>0.99</td><td>1.0204081632996738</td></tr>
+<tr><td>voice_assistant</td><td>doc_modeled_cache_hot</td><td>653.117325</td><td>0.92</td><td>1.743065322911163</td></tr>
+<tr><td>multimodal_rag</td><td>doc_modeled_cache_hot</td><td>5672.49797</td><td>0.9363</td><td>1.1036131135010347</td></tr>
+</table>
+<h2>Scenario <code>warm_cache</code></h2>
+<table border='1'>
+<tr><th>workload</th><th>best_profile</th><th>latency_ms</th><th>quality_score</th><th>speedup_vs_baseline</th></tr>
+<tr><td>vlm_one_shot</td><td>doc_modeled_cache_hot</td><td>251.473371</td><td>0.9567</td><td>19.276353685973373</td></tr>
+<tr><td>voice_assistant</td><td>doc_modeled_cache_hot</td><td>638.5674</td><td>0.92</td><td>1.7827815215747</td></tr>
+<tr><td>multimodal_rag</td><td>doc_modeled_cache_hot</td><td>1158.881567</td><td>0.9363</td><td>5.401969730354681</td></tr>
+</table>
+<h2>Scenario <code>thermal_pressure</code></h2>
+<table border='1'>
+<tr><th>workload</th><th>best_profile</th><th>latency_ms</th><th>quality_score</th><th>speedup_vs_baseline</th></tr>
+<tr><td>vlm_one_shot</td><td>doc_modeled_cache_hot</td><td>4772.099849</td><td>0.99</td><td>1.0204081632995186</td></tr>
+<tr><td>voice_assistant</td><td>doc_modeled_cache_hot</td><td>696.127325</td><td>0.92</td><td>1.6985774276279129</td></tr>
+<tr><td>multimodal_rag</td><td>doc_modeled_cache_hot</td><td>5737.06797</td><td>0.9363</td><td>1.1026962167924255</td></tr>
+</table>
+<h2>Scenario <code>queue_backlog</code></h2>
+<table border='1'>
+<tr><th>workload</th><th>best_profile</th><th>latency_ms</th><th>quality_score</th><th>speedup_vs_baseline</th></tr>
+<tr><td>vlm_one_shot</td><td>doc_modeled_cache_hot</td><td>4770.139849</td><td>0.99</td><td>1.0204081632995325</td></tr>
+<tr><td>voice_assistant</td><td>doc_modeled_cache_hot</td><td>692.217325</td><td>0.92</td><td>1.7023933357923398</td></tr>
+<tr><td>multimodal_rag</td><td>doc_modeled_cache_hot</td><td>5731.19797</td><td>0.9363</td><td>1.102778717308905</td></tr>
+</table>
+</body></html>

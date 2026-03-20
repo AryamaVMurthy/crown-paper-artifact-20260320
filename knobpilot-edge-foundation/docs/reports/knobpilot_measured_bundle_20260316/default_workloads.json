@@ -1,0 +1,59 @@
+[
+  {
+    "dataset_slice": "default",
+    "manifest_id": "vlm-one-shot-default",
+    "measured_runs": 30,
+    "metadata": {},
+    "seed": 17,
+    "stages": [
+      {
+        "stage_id": "fastvlm.npu",
+        "variant_id": "fastvlm.img512.tokens96.frames1"
+      }
+    ],
+    "warmup_runs": 10,
+    "workload_id": "vlm_one_shot"
+  },
+  {
+    "dataset_slice": "default",
+    "manifest_id": "voice-assistant-default",
+    "measured_runs": 30,
+    "metadata": {},
+    "seed": 17,
+    "stages": [
+      {
+        "stage_id": "whisper.cpu",
+        "variant_id": "whisper.chunk1.overlap_small"
+      },
+      {
+        "stage_id": "gemma270.npu",
+        "variant_id": "gemma.greedy.ctx1024.out32"
+      }
+    ],
+    "warmup_runs": 10,
+    "workload_id": "voice_assistant"
+  },
+  {
+    "dataset_slice": "default",
+    "manifest_id": "multimodal-rag-default",
+    "measured_runs": 30,
+    "metadata": {},
+    "seed": 17,
+    "stages": [
+      {
+        "stage_id": "fastvlm.npu",
+        "variant_id": "fastvlm.img512.tokens96.frames1"
+      },
+      {
+        "stage_id": "embeddinggemma.gpu",
+        "variant_id": "embedding.topk8.rerank4.chunk256"
+      },
+      {
+        "stage_id": "gemma270.npu",
+        "variant_id": "gemma.greedy.ctx1024.out32"
+      }
+    ],
+    "warmup_runs": 10,
+    "workload_id": "multimodal_rag"
+  }
+]

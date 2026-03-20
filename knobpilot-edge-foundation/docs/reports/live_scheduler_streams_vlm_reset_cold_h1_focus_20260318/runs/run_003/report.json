@@ -1,0 +1,430 @@
+{
+  "failing_policy_count": 1,
+  "policies": [
+    {
+      "cache_aware": true,
+      "description": "Support-aware scheduler using bounded-quality candidates and warm-state tracking.",
+      "failed_step_id": null,
+      "failure_reason": null,
+      "policy_id": "scheduler_support_cache_aware",
+      "selection_mode": "scheduler",
+      "status": "pass",
+      "step_count": 3,
+      "steps": [
+        {
+          "effective_hot_stage_ids_before": [],
+          "effective_warm_stage_states_before": [],
+          "energy_available": false,
+          "energy_mj": null,
+          "error": null,
+          "executed_preloads": [],
+          "fallback_reason": null,
+          "hot_stage_ids_after": [
+            "fastvlm.cpu"
+          ],
+          "mean_power_mw": null,
+          "measured_latency_ms": 6496.075142000336,
+          "oracle_best_latency_ms": 5755.23410300957,
+          "oracle_best_manifest_id": "vlm-one-shot-npu-small",
+          "planned_evictions": [],
+          "planned_preloads": [
+            "fastvlm.npu"
+          ],
+          "predicted_latency_ms": 4855.4896,
+          "predicted_warm_stage_ids_after": [
+            "fastvlm.cpu",
+            "fastvlm.npu"
+          ],
+          "prediction_error_ms": 1640.5855420003363,
+          "preload_results": [],
+          "preload_skip_reason": null,
+          "preload_total_latency_ms": 0.0,
+          "queue_depth": 1,
+          "regret_ms": 740.8410389907658,
+          "selected_bundle_kind": "serial_with_preload",
+          "selected_estimate": {
+            "evidence_sources": [
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/live_scheduler_baselines_vlm_20260316/report.json|/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/live_scheduler_baselines_vlm_20260316/logs/vlm_one_shot/vlm-one-shot-cpu-small/vlm-one-shot-cpu-small_fastvlm_cpu.log"
+            ],
+            "fully_calibrated": true,
+            "peak_memory_mb": 1143.2,
+            "quality_score": 0.9567,
+            "total_latency_ms": 4855.4896,
+            "total_transfer_mb": 26.0
+          },
+          "selected_manifest_id": "vlm-one-shot-cpu-small",
+          "selected_policy_mode": "scheduler",
+          "skipped_preloads": [],
+          "status": "pass",
+          "step_id": "step-001-vlm-cold",
+          "thermal_headroom": 0.8,
+          "tracked_hot_stage_ids_before": [],
+          "upcoming_stage_ids": [
+            "fastvlm.cpu",
+            "fastvlm.npu"
+          ],
+          "warm_stage_states_after": [
+            {
+              "stage_id": "fastvlm.cpu",
+              "warm_state": "warm_resident"
+            }
+          ],
+          "workload_id": "vlm_one_shot"
+        },
+        {
+          "effective_hot_stage_ids_before": [],
+          "effective_warm_stage_states_before": [],
+          "energy_available": false,
+          "energy_mj": null,
+          "error": null,
+          "executed_preloads": [],
+          "fallback_reason": null,
+          "hot_stage_ids_after": [
+            "fastvlm.npu"
+          ],
+          "mean_power_mw": null,
+          "measured_latency_ms": 5752.419127995381,
+          "oracle_best_latency_ms": 5752.419127995381,
+          "oracle_best_manifest_id": "vlm-one-shot-npu-small",
+          "planned_evictions": [],
+          "planned_preloads": [
+            "fastvlm.cpu"
+          ],
+          "predicted_latency_ms": 5811.1702,
+          "predicted_warm_stage_ids_after": [
+            "fastvlm.npu",
+            "fastvlm.cpu"
+          ],
+          "prediction_error_ms": 58.751072004618436,
+          "preload_results": [],
+          "preload_skip_reason": null,
+          "preload_total_latency_ms": 0.0,
+          "queue_depth": 1,
+          "regret_ms": 0.0,
+          "selected_bundle_kind": "serial_with_preload",
+          "selected_estimate": {
+            "evidence_sources": [
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/live_scheduler_baselines_vlm_20260316/report.json|/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/live_scheduler_baselines_vlm_20260316/logs/vlm_one_shot/vlm-one-shot-npu-small/vlm-one-shot-npu-small_fastvlm_npu.log|proxy:/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/2026-03-09-fastvlm-gqa-short-answer-results.md"
+            ],
+            "fully_calibrated": true,
+            "peak_memory_mb": 1143.2,
+            "quality_score": 0.9567,
+            "total_latency_ms": 5811.1702,
+            "total_transfer_mb": 26.0
+          },
+          "selected_manifest_id": "vlm-one-shot-npu-small",
+          "selected_policy_mode": "scheduler",
+          "skipped_preloads": [],
+          "status": "pass",
+          "step_id": "step-002-vlm-reset",
+          "thermal_headroom": 0.8,
+          "tracked_hot_stage_ids_before": [],
+          "upcoming_stage_ids": [
+            "fastvlm.cpu"
+          ],
+          "warm_stage_states_after": [
+            {
+              "stage_id": "fastvlm.npu",
+              "warm_state": "warm_resident"
+            }
+          ],
+          "workload_id": "vlm_one_shot"
+        },
+        {
+          "effective_hot_stage_ids_before": [],
+          "effective_warm_stage_states_before": [],
+          "energy_available": false,
+          "energy_mj": null,
+          "error": null,
+          "executed_preloads": [],
+          "fallback_reason": null,
+          "hot_stage_ids_after": [
+            "fastvlm.npu"
+          ],
+          "mean_power_mw": null,
+          "measured_latency_ms": 5700.689516990678,
+          "oracle_best_latency_ms": 5700.689516990678,
+          "oracle_best_manifest_id": "vlm-one-shot-npu-small",
+          "planned_evictions": [],
+          "planned_preloads": [],
+          "predicted_latency_ms": 5811.1702,
+          "predicted_warm_stage_ids_after": [
+            "fastvlm.npu"
+          ],
+          "prediction_error_ms": 110.48068300932118,
+          "preload_results": [],
+          "preload_skip_reason": null,
+          "preload_total_latency_ms": 0.0,
+          "queue_depth": 1,
+          "regret_ms": 0.0,
+          "selected_bundle_kind": "serial",
+          "selected_estimate": {
+            "evidence_sources": [
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/live_scheduler_baselines_vlm_20260316/report.json|/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/live_scheduler_baselines_vlm_20260316/logs/vlm_one_shot/vlm-one-shot-npu-small/vlm-one-shot-npu-small_fastvlm_npu.log|proxy:/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/2026-03-09-fastvlm-gqa-short-answer-results.md"
+            ],
+            "fully_calibrated": true,
+            "peak_memory_mb": 1143.2,
+            "quality_score": 0.9567,
+            "total_latency_ms": 5811.1702,
+            "total_transfer_mb": 26.0
+          },
+          "selected_manifest_id": "vlm-one-shot-npu-small",
+          "selected_policy_mode": "scheduler",
+          "skipped_preloads": [],
+          "status": "pass",
+          "step_id": "step-003-vlm-reset",
+          "thermal_headroom": 0.8,
+          "tracked_hot_stage_ids_before": [],
+          "upcoming_stage_ids": [],
+          "warm_stage_states_after": [
+            {
+              "stage_id": "fastvlm.npu",
+              "warm_state": "warm_resident"
+            }
+          ],
+          "workload_id": "vlm_one_shot"
+        }
+      ],
+      "total_latency_ms": 17949.1838,
+      "total_regret_ms": 740.841
+    },
+    {
+      "cache_aware": false,
+      "description": "Same bounded candidate set, but hot-stage state is ignored between requests.",
+      "failed_step_id": "step-001-vlm-cold",
+      "failure_reason": "Policy scheduler_support_cache_oblivious selected manifest vlm-one-shot-cpu-small for step step-001-vlm-cold, and the device run failed with status error: Command failed with rc=139: adb shell 'cd /data/local/tmp/vlm_phase1 && export LD_LIBRARY_PATH=/data/local/tmp/vlm_phase1:/data/local/tmp/vlm_phase1/dispatch_libs && export LITERT_LM_EVENT_MODE=1 && ./litert_lm_advanced_main --backend=cpu --vision_backend=cpu --model_path=/data/local/tmp/vlm_phase1/FastVLM-0.5B.litertlm --input_prompt='\"'\"'Describe the person in one sentence. [image:/data/local/tmp/vlm_phase1/image.jpg]'\"'\"' --max_num_tokens=384 --max_output_tokens=16 --max_visual_tokens=96 --visual_token_pruning_strategy=prompt_conditioned_v1 --benchmark=1 '\nSee log: docs/reports/live_scheduler_streams_vlm_reset_cold_h1_focus_20260318/runs/run_003/logs/scheduler_support_cache_oblivious/step-001-vlm-cold/oracle/vlm-one-shot-cpu-small/vlm-one-shot-cpu-small_fastvlm_cpu.log",
+      "policy_id": "scheduler_support_cache_oblivious",
+      "selection_mode": "scheduler",
+      "status": "fail",
+      "step_count": 1,
+      "steps": [
+        {
+          "effective_hot_stage_ids_before": [],
+          "effective_warm_stage_states_before": [],
+          "energy_available": false,
+          "energy_mj": null,
+          "error": "Command failed with rc=139: adb shell 'cd /data/local/tmp/vlm_phase1 && export LD_LIBRARY_PATH=/data/local/tmp/vlm_phase1:/data/local/tmp/vlm_phase1/dispatch_libs && export LITERT_LM_EVENT_MODE=1 && ./litert_lm_advanced_main --backend=cpu --vision_backend=cpu --model_path=/data/local/tmp/vlm_phase1/FastVLM-0.5B.litertlm --input_prompt='\"'\"'Describe the person in one sentence. [image:/data/local/tmp/vlm_phase1/image.jpg]'\"'\"' --max_num_tokens=384 --max_output_tokens=16 --max_visual_tokens=96 --visual_token_pruning_strategy=prompt_conditioned_v1 --benchmark=1 '\nSee log: docs/reports/live_scheduler_streams_vlm_reset_cold_h1_focus_20260318/runs/run_003/logs/scheduler_support_cache_oblivious/step-001-vlm-cold/oracle/vlm-one-shot-cpu-small/vlm-one-shot-cpu-small_fastvlm_cpu.log",
+          "executed_preloads": [],
+          "fallback_reason": null,
+          "hot_stage_ids_after": [],
+          "mean_power_mw": null,
+          "measured_latency_ms": 0.0,
+          "oracle_best_latency_ms": 5835.23798600072,
+          "oracle_best_manifest_id": "vlm-one-shot-npu-small",
+          "planned_evictions": [],
+          "planned_preloads": [],
+          "predicted_latency_ms": 4855.4896,
+          "predicted_warm_stage_ids_after": [
+            "fastvlm.cpu"
+          ],
+          "prediction_error_ms": 4855.4896,
+          "preload_results": [],
+          "preload_skip_reason": null,
+          "preload_total_latency_ms": 0.0,
+          "queue_depth": 1,
+          "regret_ms": null,
+          "selected_bundle_kind": "serial",
+          "selected_estimate": {
+            "evidence_sources": [
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/live_scheduler_baselines_vlm_20260316/report.json|/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/live_scheduler_baselines_vlm_20260316/logs/vlm_one_shot/vlm-one-shot-cpu-small/vlm-one-shot-cpu-small_fastvlm_cpu.log"
+            ],
+            "fully_calibrated": true,
+            "peak_memory_mb": 1143.2,
+            "quality_score": 0.9567,
+            "total_latency_ms": 4855.4896,
+            "total_transfer_mb": 26.0
+          },
+          "selected_manifest_id": "vlm-one-shot-cpu-small",
+          "selected_policy_mode": "scheduler",
+          "skipped_preloads": [],
+          "status": "error",
+          "step_id": "step-001-vlm-cold",
+          "thermal_headroom": 0.8,
+          "tracked_hot_stage_ids_before": [],
+          "upcoming_stage_ids": [],
+          "warm_stage_states_after": [],
+          "workload_id": "vlm_one_shot"
+        }
+      ],
+      "total_latency_ms": 0.0,
+      "total_regret_ms": 0.0
+    },
+    {
+      "cache_aware": true,
+      "description": "Fixed baseline using the current isolated-workload winners.",
+      "failed_step_id": null,
+      "failure_reason": null,
+      "policy_id": "static_isolated_best",
+      "selection_mode": "static",
+      "status": "pass",
+      "step_count": 3,
+      "steps": [
+        {
+          "effective_hot_stage_ids_before": [],
+          "effective_warm_stage_states_before": [],
+          "energy_available": false,
+          "energy_mj": null,
+          "error": null,
+          "executed_preloads": [],
+          "fallback_reason": null,
+          "hot_stage_ids_after": [
+            "fastvlm.cpu"
+          ],
+          "mean_power_mw": null,
+          "measured_latency_ms": 6449.327367998194,
+          "oracle_best_latency_ms": 5715.002969984198,
+          "oracle_best_manifest_id": "vlm-one-shot-npu-small",
+          "planned_evictions": [],
+          "planned_preloads": [],
+          "predicted_latency_ms": 4855.4896,
+          "predicted_warm_stage_ids_after": [],
+          "prediction_error_ms": 1593.837767998194,
+          "preload_results": [],
+          "preload_skip_reason": null,
+          "preload_total_latency_ms": 0.0,
+          "queue_depth": 1,
+          "regret_ms": 734.324398013996,
+          "selected_bundle_kind": "serial",
+          "selected_estimate": {
+            "evidence_sources": [
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/live_scheduler_baselines_vlm_20260316/report.json|/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/live_scheduler_baselines_vlm_20260316/logs/vlm_one_shot/vlm-one-shot-cpu-small/vlm-one-shot-cpu-small_fastvlm_cpu.log"
+            ],
+            "fully_calibrated": true,
+            "peak_memory_mb": 1143.2,
+            "quality_score": 0.9567,
+            "total_latency_ms": 4855.4896,
+            "total_transfer_mb": 26.0
+          },
+          "selected_manifest_id": "vlm-one-shot-cpu-small",
+          "selected_policy_mode": "static",
+          "skipped_preloads": [],
+          "status": "pass",
+          "step_id": "step-001-vlm-cold",
+          "thermal_headroom": 0.8,
+          "tracked_hot_stage_ids_before": [],
+          "upcoming_stage_ids": [
+            "fastvlm.cpu"
+          ],
+          "warm_stage_states_after": [
+            {
+              "stage_id": "fastvlm.cpu",
+              "warm_state": "warm_resident"
+            }
+          ],
+          "workload_id": "vlm_one_shot"
+        },
+        {
+          "effective_hot_stage_ids_before": [],
+          "effective_warm_stage_states_before": [],
+          "energy_available": false,
+          "energy_mj": null,
+          "error": null,
+          "executed_preloads": [],
+          "fallback_reason": null,
+          "hot_stage_ids_after": [
+            "fastvlm.cpu"
+          ],
+          "mean_power_mw": null,
+          "measured_latency_ms": 6451.3300379912835,
+          "oracle_best_latency_ms": 5760.4068299988285,
+          "oracle_best_manifest_id": "vlm-one-shot-npu-small",
+          "planned_evictions": [],
+          "planned_preloads": [],
+          "predicted_latency_ms": 6055.4896,
+          "predicted_warm_stage_ids_after": [],
+          "prediction_error_ms": 395.8404379912836,
+          "preload_results": [],
+          "preload_skip_reason": null,
+          "preload_total_latency_ms": 0.0,
+          "queue_depth": 1,
+          "regret_ms": 690.923207992455,
+          "selected_bundle_kind": "serial",
+          "selected_estimate": {
+            "evidence_sources": [
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/live_scheduler_baselines_vlm_20260316/report.json|/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/live_scheduler_baselines_vlm_20260316/logs/vlm_one_shot/vlm-one-shot-cpu-small/vlm-one-shot-cpu-small_fastvlm_cpu.log"
+            ],
+            "fully_calibrated": true,
+            "peak_memory_mb": 1143.2,
+            "quality_score": 0.9567,
+            "total_latency_ms": 6055.4896,
+            "total_transfer_mb": 26.0
+          },
+          "selected_manifest_id": "vlm-one-shot-cpu-small",
+          "selected_policy_mode": "static",
+          "skipped_preloads": [],
+          "status": "pass",
+          "step_id": "step-002-vlm-reset",
+          "thermal_headroom": 0.8,
+          "tracked_hot_stage_ids_before": [],
+          "upcoming_stage_ids": [
+            "fastvlm.cpu"
+          ],
+          "warm_stage_states_after": [
+            {
+              "stage_id": "fastvlm.cpu",
+              "warm_state": "warm_resident"
+            }
+          ],
+          "workload_id": "vlm_one_shot"
+        },
+        {
+          "effective_hot_stage_ids_before": [],
+          "effective_warm_stage_states_before": [],
+          "energy_available": false,
+          "energy_mj": null,
+          "error": null,
+          "executed_preloads": [],
+          "fallback_reason": null,
+          "hot_stage_ids_after": [
+            "fastvlm.cpu"
+          ],
+          "mean_power_mw": null,
+          "measured_latency_ms": 6443.595225980971,
+          "oracle_best_latency_ms": 5738.36253900663,
+          "oracle_best_manifest_id": "vlm-one-shot-npu-small",
+          "planned_evictions": [],
+          "planned_preloads": [],
+          "predicted_latency_ms": 6055.4896,
+          "predicted_warm_stage_ids_after": [],
+          "prediction_error_ms": 388.1056259809711,
+          "preload_results": [],
+          "preload_skip_reason": null,
+          "preload_total_latency_ms": 0.0,
+          "queue_depth": 1,
+          "regret_ms": 705.232686974341,
+          "selected_bundle_kind": "serial",
+          "selected_estimate": {
+            "evidence_sources": [
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/live_scheduler_baselines_vlm_20260316/report.json|/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/live_scheduler_baselines_vlm_20260316/logs/vlm_one_shot/vlm-one-shot-cpu-small/vlm-one-shot-cpu-small_fastvlm_cpu.log"
+            ],
+            "fully_calibrated": true,
+            "peak_memory_mb": 1143.2,
+            "quality_score": 0.9567,
+            "total_latency_ms": 6055.4896,
+            "total_transfer_mb": 26.0
+          },
+          "selected_manifest_id": "vlm-one-shot-cpu-small",
+          "selected_policy_mode": "static",
+          "skipped_preloads": [],
+          "status": "pass",
+          "step_id": "step-003-vlm-reset",
+          "thermal_headroom": 0.8,
+          "tracked_hot_stage_ids_before": [],
+          "upcoming_stage_ids": [],
+          "warm_stage_states_after": [
+            {
+              "stage_id": "fastvlm.cpu",
+              "warm_state": "warm_resident"
+            }
+          ],
+          "workload_id": "vlm_one_shot"
+        }
+      ],
+      "total_latency_ms": 19344.2526,
+      "total_regret_ms": 2130.4803
+    }
+  ],
+  "policy_count": 3,
+  "status": "pass",
+  "stream_length": 3
+}

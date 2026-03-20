@@ -1,0 +1,3 @@
+workload_id,gemma1b_manifest_count,multi_model_manifest_count,backend_patterns,response_stage_ids,sources
+multimodal_rag,1,1,cpu -> cpu -> npu,gemma1b.npu,docs/reports/knobpilot_hardware_profile_sweep_measured_htp_20260316/report.json
+voice_assistant,1,1,cpu -> npu,gemma1b.npu,docs/reports/knobpilot_hardware_profile_sweep_measured_htp_20260316/report.json

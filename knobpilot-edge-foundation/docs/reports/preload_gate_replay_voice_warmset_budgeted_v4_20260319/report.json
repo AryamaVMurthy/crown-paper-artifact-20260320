@@ -1,0 +1,56 @@
+{
+  "baseline_total_latency_ms": 3910.161,
+  "counterfactual_total_latency_ms": 3910.161,
+  "evaluation_mode": "replay",
+  "policy_id": "scheduler_support_warmset_budgeted",
+  "source_report_policy_total_latency_ms": 3910.161,
+  "speedup_vs_baseline": 1.0,
+  "status": "pass",
+  "steps": [
+    {
+      "recorded_measured_latency_ms": 1300.436,
+      "recorded_preload_latency_ms": 0.0,
+      "recorded_preloads": [
+        "whisper.npu"
+      ],
+      "recorded_selected_manifest_id": "voice-assistant-hybrid-small",
+      "recorded_total_latency_ms": 1300.436,
+      "replayed_preloads": [],
+      "replayed_selected_manifest_id": "voice-assistant-hybrid-small",
+      "replayed_total_latency_ms": 1300.436,
+      "selected_bundle_kind": "resident_set",
+      "step_id": "step-001-voice-cold",
+      "suppressed_preloads": true,
+      "workload_id": "voice_assistant"
+    },
+    {
+      "recorded_measured_latency_ms": 1298.903,
+      "recorded_preload_latency_ms": 0.0,
+      "recorded_preloads": [],
+      "recorded_selected_manifest_id": "voice-assistant-hybrid-small",
+      "recorded_total_latency_ms": 1298.903,
+      "replayed_preloads": [],
+      "replayed_selected_manifest_id": "voice-assistant-hybrid-small",
+      "replayed_total_latency_ms": 1298.903,
+      "selected_bundle_kind": "resident_set",
+      "step_id": "step-002-voice-repeat",
+      "suppressed_preloads": false,
+      "workload_id": "voice_assistant"
+    },
+    {
+      "recorded_measured_latency_ms": 1310.8220000000001,
+      "recorded_preload_latency_ms": 0.0,
+      "recorded_preloads": [],
+      "recorded_selected_manifest_id": "voice-assistant-hybrid-small",
+      "recorded_total_latency_ms": 1310.8220000000001,
+      "replayed_preloads": [],
+      "replayed_selected_manifest_id": "voice-assistant-hybrid-small",
+      "replayed_total_latency_ms": 1310.8220000000001,
+      "selected_bundle_kind": "resident_set",
+      "step_id": "step-003-voice-repeat",
+      "suppressed_preloads": false,
+      "workload_id": "voice_assistant"
+    }
+  ],
+  "suppressed_preload_count": 1
+}

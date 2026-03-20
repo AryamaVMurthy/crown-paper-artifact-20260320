@@ -1,0 +1,32 @@
+{
+  "legacy_mean_latency_ms": 1987.9176666666667,
+  "legacy_pass_count": 3,
+  "repeat_count": 3,
+  "resident_mean_latency_ms": 1982.489,
+  "resident_pass_count": 3,
+  "runs": [
+    {
+      "legacy_status": "pass",
+      "legacy_total_latency_ms": 2008.799,
+      "resident_set_status": "pass",
+      "resident_set_total_latency_ms": 1965.963,
+      "run_id": "run_001"
+    },
+    {
+      "legacy_status": "pass",
+      "legacy_total_latency_ms": 1976.867,
+      "resident_set_status": "pass",
+      "resident_set_total_latency_ms": 2022.482,
+      "run_id": "run_002"
+    },
+    {
+      "legacy_status": "pass",
+      "legacy_total_latency_ms": 1978.087,
+      "resident_set_status": "pass",
+      "resident_set_total_latency_ms": 1959.022,
+      "run_id": "run_003"
+    }
+  ],
+  "scenario": "voice_repeat_hot",
+  "speedup_vs_legacy_mean": 1.00273830859423
+}

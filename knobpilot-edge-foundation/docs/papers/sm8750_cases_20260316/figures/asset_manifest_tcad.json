@@ -1,0 +1,17 @@
+{
+  "files": [
+    "cache_state_speedups.csv",
+    "fastvlm_budget_tradeoff.csv",
+    "fastvlm_state_comparison.csv",
+    "gqa_latency_quantiles.csv",
+    "hardware_profile_speedups.csv",
+    "knob_speedups.csv",
+    "knobpilot_workload_comparisons.csv",
+    "live_scheduler_policies.csv",
+    "preload_first_request_latencies.csv",
+    "stream_policies_pass_only.csv",
+    "stream_policy_failures.csv",
+    "selected_prediction_errors.csv",
+    "workload_scheduler_results.csv"
+  ]
+}

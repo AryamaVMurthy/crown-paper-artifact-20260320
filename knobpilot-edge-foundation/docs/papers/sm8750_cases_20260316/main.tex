@@ -1,0 +1,937 @@
+\documentclass[lettersize,journal]{IEEEtran}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{xurl}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage[switch,columnwise]{lineno}
+\usepackage{placeins}
+\usepackage{flushend}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usetikzlibrary{arrows.meta,positioning,fit,shapes.geometric,calc,matrix}
+\pgfplotsset{compat=1.18}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\definecolor{awareblue}{HTML}{1F77B4}
+\definecolor{cachegreen}{HTML}{2CA02C}
+\definecolor{warmorange}{HTML}{FF7F0E}
+\definecolor{alertred}{HTML}{D62728}
+\definecolor{softgray}{HTML}{7F7F7F}
+\setcounter{topnumber}{4}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.85}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{0pt}
+\pgfplotsset{
+paperplot/.style={
+font=\footnotesize,
+tick label style={font=\footnotesize},
+label style={font=\footnotesize},
+legend style={font=\scriptsize, draw=none, fill=white},
+grid=major,
+major grid style={draw=gray!20},
+tick align=inside,
+xtick pos=bottom,
+ytick pos=left,
+clip=true,
+clip mode=individual,
+axis line style={draw=black, line width=0.4pt},
+tick style={black, line width=0.4pt}
+}
+}
+\Urlmuskip=0mu plus 1mu
+\setlength\linenumbersep{18pt}
+\renewcommand\linenumberfont{\normalfont\tiny\sffamily\color{softgray}}
+\raggedbottom
+
+\title{CROWN: Cache-Resident Orchestration for Workloads oN Heterogeneous Mobile SoCs}
+
+\author{}
+
+\begin{document}
+\maketitle
+\linenumbers
+
+\begin{abstract}
+Running multiple AI models in sequence on a mobile phone creates a scheduling problem that existing heterogeneous inference systems do not fully address: which pipeline configuration should execute next, given what the device already has resident in memory? On Qualcomm SM8750, the LiteRT runtime already creates a measurable warm/cold latency gap through its first-load arrange-and-cache mechanism. We present CROWN, a scheduler that turns this gap into a deliberate scheduling signal. CROWN applies a three-level hierarchical approach: filter to verified manifests, rank by a state-aware cost model that accounts for cache residency and inter-stage transfer costs, and refine hardware knobs only after the right pipeline is chosen. We evaluate three multimodal workloads and find that CROWN selects the correct pipeline for each, with workload-specific processor placement and bounded NPU gains that refine rather than determine the winning configuration. State-aware scheduling dominates knob tuning as the primary source of latency improvement.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Edge AI, multimodal scheduling, cache-aware systems, heterogeneous inference, runtime-state scheduling, SM8750
+\end{IEEEkeywords}
+
+% -----------------------------------------------------------------------
+\section{Introduction}
+% -----------------------------------------------------------------------
+
+Consider a smartphone running three AI tasks in sequence: a vision-language model processes an image, a speech recognizer transcribes a follow-up question, and a retrieval-augmented generation (RAG) system~\cite{rag2020} generates a response. Each task loads model weights, compiles runtime graphs, and occupies memory. When the second task starts, some of the first task's data may still be in memory---or it may not. That difference, between a model whose artifacts are still resident and one that must reload and recompile from scratch, can dwarf any advantage from choosing a faster processor.
+
+On Qualcomm SM8750, the LiteRT runtime already makes this distinction concrete. The first time a model is loaded, LiteRT runs an arrange step that compiles and optimizes the model, then writes the result to a cache directory on storage. Later loads can skip the arrange step and read from the cache instead. We call the first case \emph{cold} (the cache is not yet populated or has been evicted) and the second \emph{warm} (the cache is populated and runtime pages remain resident). This warm/cold gap is a property of LiteRT's architecture, not an artifact of our scheduler. What CROWN contributes is making that gap a deliberate scheduling signal.
+
+CROWN introduces two organizing concepts. A \emph{manifest} is a complete specification of how to run a workload---which model runs at each stage, which processor handles each stage, and what hardware settings apply (full definition in Section~\ref{sec:crown}). A \emph{resident window} is a deliberate run of consecutive requests during which the scheduler keeps a specific warm stage alive because it predicts that upcoming requests will reuse it cheaply (full definition in Section~\ref{sec:crown}).
+
+Rather than searching broadly across all possible processor assignments, CROWN first removes manifests that have not been verified on this device, then ranks the survivors with a cost model that accounts for cache state, inter-stage transfer costs, and memory pressure. Hardware knobs such as NPU VTCM size and HTP mode are activated only after the right manifest has been chosen. This ordering matters because the dominant failure mode on mobile SoCs is not insufficient accelerator utilization but paying setup, rebuild, and handoff costs in the wrong regime.
+
+We make three concrete contributions:
+
+\begin{itemize}
+\item \textbf{State-aware execution-envelope control.} We introduce a scheduler that first filters to a support-safe execution envelope and then ranks pipeline choices with explicit resident-window, transfer cost, and memory-pressure terms. The scheduler tracks which stages are warm, decides when to open or close a resident window, and selects phase ownership under that state.
+
+\item \textbf{Exact policy instantiation on SM8750.} We expose the deployed scheduler as it actually runs: first-order profile benefits, resident-window benefit and pressure formulas, calibrated policy coefficients, and sub-millisecond planner overhead on real candidate sets. The policy is calibrated from 18 stage-level measurements and runs with fixed coefficients.
+
+\item \textbf{Workload-specific heterogeneous placement.} We show that the optimal processor assignment is workload-specific: voice prefers a CPU-to-NPU split, RAG prefers NPU-to-CPU-to-NPU, and VLM stays CPU-led under cold-cache live conditions. Hardware knobs provide bounded secondary gains that refine but do not change the winning configuration.
+\end{itemize}
+
+% -----------------------------------------------------------------------
+\section{Related Work}
+\label{sec:related}
+% -----------------------------------------------------------------------
+
+\textbf{Datacenter disaggregation.} DistServe separates prefill and decoding at serving time to improve throughput on datacenter clusters~\cite{distserve2024}. It targets datacenter disaggregation, not edge devices, and does not reason about per-model cache residency or warm/cold state transitions.
+
+\textbf{On-device heterogeneous LLM inference.} \textit{llm.npu} studies fast on-device LLM inference using NPUs~\cite{llmnpu2025}. HeteroInfer characterizes mobile SoCs for accelerating heterogeneous LLM inference~\cite{heteroinfer2025}. HeteGen addresses heterogeneous parallel inference for large language models on resource-constrained edge devices~\cite{hategen2024}. These systems study processor placement and accelerator utilization but do not make warm/cold model payload state the primary scheduler signal.
+
+\textbf{Multi-model mobile schedulers.} Band coordinates multiple DNNs across heterogeneous mobile processors~\cite{band2022}. Twill schedules compound AI systems across heterogeneous mobile-edge platforms~\cite{twill2025}. HaX-CoNN studies shared-memory contention in concurrent heterogeneous DNN execution on diversely heterogeneous SoCs~\cite{haxconn2024}. These systems address multi-model and multi-processor coordination but do not explicitly track the warm/cold cache state that CROWN uses as its primary scheduling variable.
+
+\textbf{Model efficiency.} MobileVLM, FastVLM, and LiteVLM reduce model cost at the architecture level~\cite{mobilevlm2023,fastvlm2024,litevlm2025}. These are complementary to scheduling: a smaller model still benefits from state-aware placement.
+
+\textbf{Cold-start inference.} NNV12 addresses DNN cold inference on devices by caching post-transformed weights and scheduling kernel loading~\cite{nnv122023}. PASK mitigates cold start for inference through proactive and selective kernel loading on GPUs~\cite{pask2025}. These systems address cold inference at the runtime and kernel level, while CROWN addresses it at the scheduler level---deciding which warm state to preserve and when to open or close a resident window. Classical HEFT-style schedulers remain foundational for heterogeneous ranking~\cite{heft2002}, but they do not model working-set and memory-state effects.
+
+Table~\ref{tab:related-work} summarizes how these systems compare along dimensions relevant to CROWN. CROWN is the only system in this comparison that tracks warm/cold state explicitly, assigns processors per stage, models transfer costs, and targets a mobile SoC, all simultaneously.
+
+\begin{table*}[t]
+\caption{Comparison of related systems along scheduling-relevant dimensions}
+\label{tab:related-work}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{0.97\textwidth}{>{\raggedright\arraybackslash}p{0.13\textwidth}>{\centering\arraybackslash}p{0.11\textwidth}>{\centering\arraybackslash}p{0.12\textwidth}>{\centering\arraybackslash}p{0.12\textwidth}>{\centering\arraybackslash}p{0.14\textwidth}>{\centering\arraybackslash}p{0.11\textwidth}>{\centering\arraybackslash}p{0.10\textwidth}}
+\toprule
+System & Tracks warm/cold state & Multi-model pipelines & Explicit transfer cost & Per-stage processor assignment & Hardware knob tuning & Mobile SoC target \\
+\midrule
+DistServe~\cite{distserve2024} & -- & -- & Partial (prefill/decode split) & -- & -- & -- \\
+llm.npu~\cite{llmnpu2025} & -- & -- & -- & Partial & -- & \checkmark \\
+HeteroInfer~\cite{heteroinfer2025} & -- & -- & -- & \checkmark & -- & \checkmark \\
+Band~\cite{band2022} & -- & \checkmark & -- & \checkmark & -- & \checkmark \\
+HeteGen~\cite{hategen2024} & -- & -- & Partial & \checkmark & -- & \checkmark \\
+Twill~\cite{twill2025} & -- & \checkmark & Partial & \checkmark & -- & \checkmark \\
+HaX-CoNN~\cite{haxconn2024} & -- & \checkmark & \checkmark & -- & -- & \checkmark \\
+NNV12~\cite{nnv122023} & Partial (kernel level) & -- & -- & -- & -- & \checkmark \\
+PASK~\cite{pask2025} & Partial (kernel level) & -- & -- & -- & -- & -- \\
+CROWN (this work) & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+% -----------------------------------------------------------------------
+\section{Background: Platform and Runtime}
+\label{sec:background}
+% -----------------------------------------------------------------------
+
+\subsection{The Qualcomm SM8750 SoC}
+
+Our target platform is the Qualcomm SM8750, marketed as the Snapdragon 8 Elite Mobile Platform. The CPU is built around Qualcomm's Oryon microarchitecture, with 2 Prime cores running up to 4.32~GHz and 6 Performance cores running up to 3.53~GHz. The NPU is the Qualcomm Hexagon, which draws its model weights and activations from the shared LPDDR5x system memory like the other processors. In addition to shared memory access, the Hexagon provides a small, fast local memory region called VTCM---a scratchpad that the runtime can request for hot tensor buffers; it operates with higher bandwidth and lower latency than cache-backed shared memory, without eviction pressure, and it reduces L2 traffic for scatter/gather-style working sets. In our evaluation, VTCM is requested in either 0~MB or 8~MB mode. The GPU is the Adreno, which also draws tensors from shared LPDDR5x. The memory system supports up to 24~GB LPDDR5x at up to 5300~MHz, shared across all processors on the SoC~\cite{qualcomm8elite2024,qualcommgenai2024,qualcommhexagonv73}.
+
+Qualcomm's generative-AI architecture notes that LLM token generation is bottlenecked by memory bandwidth rather than raw compute, and that the correct mapping requires heterogeneous coordination across CPU, GPU, NPU, and the memory subsystem~\cite{qualcommgenai2024}. This motivates our emphasis on cache residency, runtime state, and bounded working-set management.
+
+\subsection{The LiteRT Runtime and Cold/Warm Execution}
+
+LiteRT is Google's on-device ML runtime~\cite{litert2025}. LiteRT-LM extends it for generative language model inference, exposing separate \texttt{RunPrefill} and \texttt{RunDecode} operations so that prompt ingestion and token generation can be handled differently~\cite{litertlm2025,litertlmrepo2026}.
+
+When a model is first loaded on a device, LiteRT runs an \emph{arrange} step: it compiles and optimizes the model graph for the target hardware. This step is expensive---it can take seconds---and it runs on the critical path for the first request. After the arrange step completes, LiteRT writes the optimized artifacts to a \emph{cache directory} on storage. On subsequent loads, the runtime reads from the cache directory instead of re-running the arrange step. The arrange-step cost is therefore paid only once.
+
+We use this distinction throughout the paper:
+\begin{itemize}
+\item \textbf{Cold path:} the arrange step runs on the critical path, either because the cache directory is empty (\texttt{cache\_dir=:nocache}) or because the cached artifacts were not found.
+\item \textbf{Warm path:} the runtime reads optimized artifacts from the cache directory, skipping the arrange step.
+\item \textbf{Warm-resident state:} beyond cache reuse, runtime pages and executor state from a recent run remain in RAM, reducing reload overhead further.
+\end{itemize}
+
+In our JNI path, the same \texttt{cache\_dir} is explicitly bound to the main executor and, where applicable, to the vision and audio executors as well. The runtime logs record the cache directory selection and XNNPACK cache build or load events, making warm/cold state verifiable from logs rather than inferred indirectly~\cite{nnv122023,litertlmrepo2026}.
+
+Figure~\ref{fig:memory-under-the-hood} shows the SM8750 memory layout and execution path that the scheduler models. The diagram separates shared LPDDR5x system memory, where model weights and activations live, from the CPU's on-chip caches and private state, the persistent executor cache on storage, and the NPU's bounded VTCM scratch. Understanding which artifacts live where is what allows the scheduler to predict the cost of the next request.
+
+\begin{figure*}[t]
+\centering
+\resizebox{0.97\textwidth}{!}{%
+\begin{tikzpicture}[every node/.style={font=\small}]
+\node[draw, rounded corners, fill=gray!10, align=center, text width=2.55cm, minimum height=10mm] (model) at (-9.0,4.1) {Model assets\\(\texttt{.litertlm}, VLM, ASR)};
+\node[draw, rounded corners, fill=warmorange!18, align=center, text width=3.15cm, minimum height=10mm] (arrange) at (-4.5,4.1) {Cold load / arrange / compile\\optimized executor artifacts};
+\node[draw, rounded corners, fill=cachegreen!16, align=center, text width=3.55cm, minimum height=10mm] (cachedir) at (0.3,4.1) {Persistent \texttt{cache\_dir}\\XNNPACK / program cache artifacts};
+
+\node[draw, rounded corners, fill=gray!12, align=center, text width=5.1cm, minimum height=14mm] (dram) at (0.0,0.0) {Shared LPDDR5x system memory\\up to 24\,GB, up to 5300\,MHz\\model weights, activations, runtime pages, KV/session state};
+
+\node[draw, rounded corners, fill=awareblue!16, align=center, text width=4.0cm, minimum height=12mm] (cpu) at (-8.0,-1.0) {Qualcomm Oryon CPU cluster\\2 Prime + 6 Performance cores\\on-chip private/shared caches};
+\node[draw, rounded corners, fill=awareblue!9, align=center, text width=3.9cm, minimum height=12mm] (gpu) at (0.0,-4.4) {Adreno GPU path\\shared-memory-backed tensors\\on-chip tile/local working state};
+\node[draw, rounded corners, fill=awareblue!14, align=center, text width=4.2cm, minimum height=12mm] (npu) at (8.0,-1.0) {Hexagon NPU / HTP path\\system-memory-backed weights and activations\\bounded VTCM scratch};
+
+\node[draw, rounded corners, fill=gray!10, align=center, text width=3.8cm, minimum height=10mm] (cpuwarm) at (-8.0,-4.5) {CPU warm state\\hot pages + executor/runtime reuse};
+\node[draw, rounded corners, fill=gray!10, align=center, text width=4.0cm, minimum height=10mm] (npuwarm) at (8.0,-4.5) {NPU warm state\\bounded VTCM request in our runs:\\0 or 8\,MB};
+\node[draw, rounded corners, fill=gray!10, align=center, text width=4.2cm, minimum height=10mm] (session) at (0.0,-7.6) {Session state across requests\\prefill builds context, decode reuses past state};
+
+\draw[-{Latex[length=2mm]}, thick] (model.east) -- node[midway, above=8pt, font=\scriptsize, fill=white, inner sep=0.8pt]{first open} (arrange.west);
+\draw[-{Latex[length=2mm]}, thick] (arrange.east) -- node[midway, above=8pt, font=\scriptsize, fill=white, inner sep=0.8pt]{cache write} (cachedir.west);
+\draw[-{Latex[length=2mm]}, thick] (cachedir.south) -- node[midway, right=6pt, font=\scriptsize, fill=white, inner sep=0.8pt]{later reload} (dram.north);
+
+\draw[-{Latex[length=2mm]}, thick] (dram.west) -- node[midway, above=6pt, font=\scriptsize, fill=white, inner sep=0.8pt]{weights / pages} (cpu.east);
+\draw[-{Latex[length=2mm]}, thick] (dram.south) -- node[midway, right=6pt, font=\scriptsize, fill=white, inner sep=0.8pt]{shared tensors} (gpu.north);
+\draw[-{Latex[length=2mm]}, thick] (dram.east) -- node[midway, above=6pt, font=\scriptsize, fill=white, inner sep=0.8pt]{weights / activations} (npu.west);
+
+\draw[-{Latex[length=2mm]}, thick] (cpu.south) -- node[midway, right=4pt, font=\scriptsize, fill=white, inner sep=0.8pt]{cache reuse} (cpuwarm.north);
+\draw[-{Latex[length=2mm]}, thick] (npu.south) -- node[midway, left=4pt, font=\scriptsize, fill=white, inner sep=0.8pt]{VTCM scratch} (npuwarm.north);
+\draw[-{Latex[length=2mm]}, thick] (cpuwarm.east) -- node[pos=0.55, above=6pt, font=\scriptsize, fill=white, inner sep=0.8pt]{session-adjacent state} (session.west);
+\draw[-{Latex[length=2mm]}, thick] (npuwarm.west) -- node[pos=0.55, above=6pt, font=\scriptsize, fill=white, inner sep=0.8pt]{KV handoff} (session.east);
+\end{tikzpicture}
+}
+\caption{SM8750 memory layout and execution-state view used by CROWN. Shared LPDDR5x backs the main model payload (weights, activations, runtime pages, KV state). The CPU path benefits from on-chip cache reuse and avoided graph rebuild. The NPU path accesses weights from shared memory and may additionally request bounded VTCM scratch for hot tensor buffers. The persistent \texttt{cache\_dir} on storage is what enables the warm path: once the arrange step has run and written its artifacts, subsequent loads skip it entirely.}
+\label{fig:memory-under-the-hood}
+\end{figure*}
+
+\textbf{Why this creates a scheduling challenge.} A scheduler that ignores warm/cold state either accidentally reuses warm state---benefiting from residency it did not plan for---or unnecessarily evicts warm state by loading a different manifest when the current one would have been cheaper to reuse. CROWN makes that choice deliberate: it tracks which stages are warm, decides whether to keep them warm, and selects the manifest that makes the best use of the current device state.
+
+% -----------------------------------------------------------------------
+\section{The CROWN Scheduler}
+\label{sec:crown}
+% -----------------------------------------------------------------------
+
+\subsection{Key Concepts}
+
+We define the following terms once here; we use them without re-definition throughout the rest of the paper.
+
+\textbf{Pipeline configuration (manifest).} A pipeline configuration, which we call a manifest, is a complete specification of how to run a workload: which model runs at each stage, which processor handles each stage, and what hardware settings apply.
+
+\textbf{Execution envelope.} The execution envelope is the set of verified, supported manifests for a workload---those confirmed to run correctly on the target device during offline calibration.
+
+\textbf{Runtime snapshot.} A runtime snapshot is the scheduler's current view of the device: which stages are warm, queue depth, thermal headroom, and identities of recently used stages.
+
+\textbf{Resident window.} A resident window is a deliberate run of consecutive requests during which the scheduler keeps a specific warm stage alive because it predicts that upcoming requests will reuse it cheaply.
+
+\textbf{Phase ownership.} Phase ownership refers to which processor (CPU, NPU, or GPU) handles each stage of a multi-stage pipeline.
+
+\textbf{Transfer cost.} Transfer cost is the latency paid when intermediate data must move across a processor boundary between consecutive stages.
+
+\textbf{Support-safe filtering.} Support-safe filtering means removing manifests that use unverified or unsupported runtime paths on this device.
+
+\subsection{Design Overview and Hierarchy}
+
+CROWN organizes its decision-making into three levels, applied in order:
+
+\begin{enumerate}
+\item \textbf{Filter.} Remove any manifest whose runtime paths have not been verified on this device (support-safe filtering). Only manifests in the execution envelope proceed to the next level.
+\item \textbf{Rank.} Score the surviving manifests using a state-aware cost model that accounts for cache residency, resident-window lifetime, inter-stage transfer costs, and memory pressure. Select the manifest with the lowest predicted cost.
+\item \textbf{Refine.} After the winning manifest is chosen, activate hardware knobs (CPU thread count, NPU VTCM size, HTP mode) only where they are predicted to help within that specific manifest.
+\end{enumerate}
+
+This ordering matters. The dominant failure mode on mobile SoCs is not insufficient accelerator utilization; it is paying setup, rebuild, and handoff costs in the wrong regime. By filtering and ranking before activating knobs, CROWN avoids the trap of optimizing a poor manifest choice.
+
+Figure~\ref{fig:architecture} shows the control plane. The scheduler receives a workload request, applies support-aware envelope filtering informed by the current runtime state snapshot, selects the manifest using the resident-window ranker informed by the hardware residency map, and finally gates knob activation using the telemetry feedback from execution.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}]
+\node[draw, rounded corners, fill=gray!10, align=center, text width=2.15cm, minimum height=10mm] (req) at (0,2.3) {Workload\\request};
+\node[draw, rounded corners, fill=awareblue!15, align=center, text width=3.05cm, minimum height=10mm] (filter) at (5.5,2.3) {Support-aware\\execution-envelope filter};
+\node[draw, rounded corners, fill=cachegreen!15, align=center, text width=2.95cm, minimum height=10mm] (select) at (11.0,2.3) {Resident-window\\selector};
+\node[draw, rounded corners, fill=warmorange!15, align=center, text width=2.95cm, minimum height=10mm] (ctrl) at (16.5,2.3) {State-gated\\knob control};
+
+\node[draw, rounded corners, fill=gray!10, align=center, text width=2.55cm, minimum height=11mm] (state) at (5.5,-0.25) {Runtime state\\cold / warm / reset};
+\node[draw, rounded corners, fill=gray!10, align=center, text width=3.15cm, minimum height=11mm] (hw) at (11.0,-0.25) {CPU cache \;|\; NPU VTCM\\hybrid phase ownership};
+\node[draw, rounded corners, fill=gray!10, align=center, text width=3.1cm, minimum height=11mm] (exec) at (16.5,-0.25) {Manifest execution\\\& telemetry};
+
+\draw[-{Latex[length=2mm]}, thick] (req.east) -- node[midway, above=8pt, font=\scriptsize, fill=white, inner sep=0.8pt]{request enters} (filter.west);
+\draw[-{Latex[length=2mm]}, thick] (filter.east) -- node[midway, above=8pt, font=\scriptsize, fill=white, inner sep=0.8pt]{admissible} (select.west);
+\draw[-{Latex[length=2mm]}, thick] (select.east) -- node[midway, above=8pt, font=\scriptsize, fill=white, inner sep=0.8pt]{selected} (ctrl.west);
+\draw[-{Latex[length=2mm]}, thick] (state.north) -- node[midway, left=5pt, font=\scriptsize, fill=white, inner sep=0.8pt]{state snapshot} (filter.south);
+\draw[-{Latex[length=2mm]}, thick] (hw.north) -- node[midway, right=5pt, font=\scriptsize, fill=white, inner sep=0.8pt]{residency map} (select.south);
+\draw[-{Latex[length=2mm]}, thick] (exec.north) -- node[midway, right=5pt, font=\scriptsize, fill=white, inner sep=0.8pt]{telemetry} (ctrl.south);
+\end{tikzpicture}
+\caption{CROWN's three-level control plane. Level~1 (filter) removes unsupported manifests using the current runtime state snapshot. Level~2 (rank) selects the best manifest using the resident-window ranker and hardware residency map. Level~3 (refine) activates hardware knobs only after the winning manifest is chosen, using execution telemetry for feedback.}
+\label{fig:architecture}
+\end{figure*}
+
+\subsection{The Cost Model}
+
+For manifest $p$ under runtime snapshot $s$, the scheduler ranks manifests by minimizing the objective $\hat{J}(p,s)$.
+
+\textbf{Equation~1 explanation.} The overall objective combines four terms. The base latency estimate $\hat{L}_{base}(p,s)$ is what the scheduler expects the manifest to take given the current state. The profile benefit $B_{profile}(p,s)$ is a measured reduction recovered from the calibrated thread/cache/HTP/VTCM curve banks. The resident benefit $B_{resident}(p,s)$ is the predicted reuse savings from keeping a warm stage alive into upcoming requests. The pressure cost $C_{pressure}(p,s)$ is the projected cost of memory overflow, queue depth, thermal constraints, and lease age.
+
+\begin{equation}
+\hat{J}(p,s)=\hat{L}_{base}(p,s)-B_{profile}(p,s)-B_{resident}(p,s)+C_{pressure}(p,s)
+\end{equation}
+
+\textbf{Equation~2 explanation.} The base latency $\hat{L}_{base}(p,s)$ is defined as the sum of four per-stage costs. The compute time $\hat{C}_i$ is the time the processor spends on the model computation for stage $i$ under backend $b_i$ and knob setting $k_i$. The transfer cost $\hat{T}_i$ is the latency paid to move intermediate data across a processor boundary when stage $i$ hands off to the next stage. The rebuild cost $\hat{R}_i$ is the cost of re-running work that a warm execution could have reused---such as cache loading or graph reconstruction. The overhead cost $\hat{U}_i$ covers everything outside the main model kernel: helper tasks, queueing delays, and runtime bookkeeping.
+
+\begin{equation}
+\hat{L}_{base}(p,s)=\sum_{i \in p}\left(
+\hat{C}_i(b_i,k_i,s)+
+\hat{T}_i(b_i,s)+
+\hat{R}_i(s)+
+\hat{U}_i(s)
+\right)
+\end{equation}
+
+This decomposition lets the scheduler distinguish a genuinely faster heterogeneous path from one that only appears faster before transfer and rebuild costs are included. It also accommodates the hybrid ownership patterns in the Gemma lanes, where the main \texttt{TF\_LITE\_PREFILL\_DECODE} transformer is NPU-owned while auxiliary and embedder stages remain CPU-owned.
+
+\textbf{Equation~3 explanation.} The memory model treats residency as a budget with three distinct working-set regions. The CPU-resident working set $\hat{W}^{cpu}_{res}$ covers model pages and executor artifacts that benefit from CPU cache and page-cache reuse. The NPU-resident working set in shared memory $\hat{W}^{npu}_{res}$ covers NPU weights and activations backed by LPDDR5x. The NPU VTCM scratch $\hat{V}_{tcm}$ is the bounded local memory region inside the NPU. The SM8750 calibrated memory penalty is 0.469197~ms/MB, derived from a median latency-per-MB fit over retained calibration samples.
+
+\begin{equation}
+\hat{M}(p,s)=
+\lambda_C \hat{W}^{cpu}_{res}(p,s)+
+\lambda_N \hat{W}^{npu}_{res}(p,s)+
+\lambda_V \hat{V}_{tcm}(p)
+\end{equation}
+
+The scheduler prefers plans that keep a beneficial resident set alive without requesting larger-than-necessary NPU-local scratch footprints.
+
+\subsection{Resident Window and Pressure}
+
+\textbf{Equation~4 explanation.} The resident-window benefit for stage $i$ depends on several measurable quantities. $W_i$ is the measured warm value---the latency saved by reusing the stage warm rather than cold. $\rho_i(s)$ is reuse density: how often this stage appears in the upcoming request horizon. $h_i(s)$ is the inverse next-reuse factor: how far ahead the next reuse is. $d_i(s)$ is the lease-decay factor: a discount applied as the stage has been idle longer. $S(s)$ is bounded slack in the current runtime state. $r_q(s)$ is same-workload repeat density in the queue. $\beta_S$ and $\beta_Q$ are retained bonus coefficients for slack and queue-repeat respectively.
+
+\begin{equation}
+\resizebox{0.96\columnwidth}{!}{$\displaystyle
+B_{resident,i}(s)=W_i \rho_i(s) h_i(s) d_i(s)+\beta_S \min(S(s),W_i)+\beta_Q W_i r_q(s) d_i(s)
+$}
+\end{equation}
+
+\textbf{Equation~5 explanation.} The pressure cost for stage $i$ has four components. $P_M(i,s)$ is the overflow cost when keeping stage $i$ resident would exceed the memory headroom. The queue penalty $\alpha_Q$ is multiplied by how many requests beyond the first are queued. The thermal penalty $\alpha_T$ is multiplied by the thermal-headroom deficit. The lease-age penalty $\alpha_A$ penalizes stages that have been held resident beyond their effective threshold.
+
+\begin{equation}
+\resizebox{0.96\columnwidth}{!}{$\displaystyle
+C_{pressure,i}(s)=P_M(i,s)+\alpha_Q\max(0,q-1)+\alpha_T\max(0,1-h_t)+\alpha_A\max(0,a_i-\max(\tau_0,\kappa W_i))
+$}
+\end{equation}
+
+Here $q$ is queue depth, $h_t$ is thermal headroom, $a_i$ is lease age in milliseconds, and $\alpha_Q$, $\alpha_T$, $\alpha_A$, $\tau_0$, $\kappa$ are calibrated pressure coefficients.
+
+The scheduler takes one of three lease actions based on the resulting lease margin. If the margin is not positive, the action is \texttt{evict}: the stage is removed from the resident set to free memory or reduce pressure. If the margin is positive and the lease is still young, the action is \texttt{hold}: the stage remains resident without restarting its lease. If the margin is positive and the lease is aging, the action is \texttt{renew}: the stage is kept and its lease is refreshed.
+
+\subsection{Preload Gating}
+
+Preload is the act of loading a model stage into memory before the request that needs it arrives. Because preload consumes memory and may introduce serialization delays if the queue is already busy, CROWN gates it aggressively.
+
+\textbf{Equation~6 explanation.} A candidate preload survives only if its predicted net benefit is positive. $W_i \rho_i(s) d_i(s)$ is the expected warm-reuse value discounted by lease decay and reuse density. $r_h(s)$ is a repeat-horizon discount that reduces the benefit estimate when the reuse horizon is uncertain. $C_M(i,s)$ is the memory-overflow cost of loading the stage now.
+
+\begin{equation}
+B^{preload}_{net}=W_i \rho_i(s) d_i(s) r_h(s) - C_M(i,s)
+\end{equation}
+
+Beyond this benefit gate, preload is suppressed outright when queue depth reaches $q_{hard}=3$ and thermal headroom falls below $h_{hard}=0.55$. The rationale is that a busy, hot device cannot usefully preload: the stage would arrive into an already-pressured memory system and any latency advantage would be offset by the serialization cost.
+
+\subsection{Scheduling Algorithm}
+
+Algorithm~\ref{alg:resident-window-control} shows the complete scheduling procedure. The three-level hierarchy is explicit in the code: support-safe filtering on line~1 limits the candidate set, state-aware ranking on lines~3--9 selects the best manifest, and hardware knob activation is handled inside \textsc{ExecuteAndTrace} only after the manifest is chosen.
+
+\begin{algorithm}[t]
+\caption{CROWN resident-window scheduling: filter to verified manifests, rank by state-aware cost, execute with state-gated knob control.}
+\label{alg:resident-window-control}
+\begin{algorithmic}[1]
+\State \textbf{Input:} request $r$, runtime snapshot $s$, manifest family $\mathcal{P}(r)$
+\State \textbf{Output:} selected manifest $p^\star$ and updated runtime state
+\State $\mathcal{P}_{adm} \gets \textsc{FilterSupportSafe}(\mathcal{P}(r), s)$
+\State $s_{regime} \gets \textsc{DeriveStateRegime}(s)$ \hfill // cold, warm, warm-resident, or reset
+\For{each $p \in \mathcal{P}_{adm}$}
+  \State $B_{profile}(p) \gets \textsc{SelectMeasuredProfileBenefit}(p, s_{regime})$
+  \State $B_{resident}(p) \gets \textsc{EstimateResidentBenefit}(p, s)$
+  \State $C_{pressure}(p) \gets \textsc{EstimatePressureCost}(p, s)$
+  \State $\hat{J}(p) \gets \hat{L}_{base}(p,s) - B_{profile}(p) - B_{resident}(p) + C_{pressure}(p)$
+  \State $\textsc{PlanResidentPreloads}(p, s)$
+\EndFor
+\State $p^\star \gets \arg\min_{p \in \mathcal{P}_{adm}} \hat{J}(p)$
+\State $(y, \tau, s') \gets \textsc{ExecuteAndTrace}(p^\star)$
+\State \textsc{FailFastIfExecutionUnsupportedOrInvalid}$(y, \tau)$
+\State \Return $(p^\star, s')$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Calibrated Parameters}
+
+These parameters are calibrated from 18 stage-level measurements and fixed for the SM8750 deployment; recalibrating for a new device means re-running the same measurement procedure and updating these values.
+
+\begin{table}[t]
+\caption{Exact policy parameters used by CROWN}
+\label{tab:policy-parameters}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.61\linewidth}}
+\toprule
+Parameter & Exact value or rule \\
+\midrule
+Calibration set size & 18 stage-level calibration samples \\
+Memory penalty fit & 0.469197 ms/MB from median latency-per-MB over retained samples \\
+Queue pressure coefficient $\alpha_Q$ & 5 ms per queued request beyond the first \\
+Thermal pressure coefficient $\alpha_T$ & 40 ms per unit thermal-headroom deficit \\
+Lease-age coefficient $\alpha_A$ & 0.02 ms per aged millisecond beyond the threshold \\
+Lease baseline threshold $\tau_0$ & 25 ms \\
+Warm-value age scale $\kappa$ & 0.1 of the stage warm value \\
+Resident slack bonus coefficient $\beta_S$ & 0.05 applied to $\min(S(s),W_i)$ \\
+Queue repeat bonus coefficient $\beta_Q$ & 0.05 applied to $W_i r_q(s) d_i(s)$ \\
+Lease decay floor & $\gamma_{min}=0.25$ in $d_i(s)=\max(\gamma_{min}, 1/(1+a_i/\max(\tau_0,W_i)))$ \\
+Preload hard gate & suppress if $q \ge q_{hard}=3$ and $h_t < h_{hard}=0.55$ \\
+Phase-ownership bank & 6 retained workload/regime rows \\
+NPU combo banks & 2 retained stage-specific banks \\
+Planner overhead & p50 0.166827 ms, p95 0.184826 ms over real candidate sets \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% -----------------------------------------------------------------------
+\section{Experimental Setup}
+\label{sec:setup}
+% -----------------------------------------------------------------------
+
+\subsection{Platform and Runtime Stack}
+
+All experiments run on a Qualcomm QIDK SM8750 device using LiteRT and LiteRT-LM as the runtime stack~\cite{litert2025,litertlm2025,qualcomm8elite2024}. All candidate configurations, workload definitions, and execution-envelope filters were fixed before the final live runs reported in this paper. The final live runs evaluate a predefined scheduler interface rather than a post-hoc subset selected after measurement.
+
+\subsection{Workloads}
+
+A stage sequence is the ordered list of model computations that together constitute one end-to-end response---for example, speech recognition followed by language generation. Table~\ref{tab:workload-mechanics} lists the three workloads and their stage sequences.
+
+\begin{table*}[t]
+\caption{Evaluated workloads and what the scheduler controls}
+\label{tab:workload-mechanics}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{0.97\textwidth}{>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}X}
+\toprule
+Workload & Stage sequence & State that can persist & Why scheduling is non-trivial \\
+\midrule
+VLM one-shot & image encode $\rightarrow$ multimodal fuse $\rightarrow$ short response & model/runtime pages, compiled executor caches, selected hot CPU/NPU stages & dominated by one-shot multimodal setup and by whether the VLM lane benefits from warm state \\
+Voice assistant & speech recognition $\rightarrow$ language response & ASR/runtime artifacts, response-model executor caches, CPU/NPU stage warmth & stage ownership can split across CPU and NPU, so transfer and helper cost matter more than a single backend label \\
+Multimodal RAG & visual/text encode $\rightarrow$ retrieval/rerank $\rightarrow$ response generation & retrieval artifacts, response-model session state, executor caches, selected hot stages & couples multiple models and a retrieval handoff, so it is the clearest workload for transfer, residency, and phase-ownership tradeoffs \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Execution Lanes}
+
+A retained execution lane is a model-backend pair that passed support filtering and live-harness validation on SM8750. The scheduler selects only from within these lanes.
+
+\begin{table}[t]
+\caption{Retained execution lanes used by the scheduler}
+\label{tab:backend}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\linewidth}{p{0.33\linewidth}p{0.13\linewidth}p{0.16\linewidth}Y}
+\toprule
+Model/pipeline & CPU lane & NPU/GPU lane & Retained execution note \\
+\midrule
+FastVLM-0.5B \cite{fastvlm2024} & CPU & NPU & retained single-stage VLM lanes \\
+Gemma3-1B-IT & CPU & Hybrid NPU & retained large-model response lanes \\
+Gemma-3-270m-it & CPU & Hybrid NPU & retained assistant and RAG response lanes \\
+EmbeddingGemma retrieval & CPU & GPU & retained retrieval lanes \\
+Whisper Tiny STT & CPU & Hybrid NPU & retained speech lanes \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{State Regimes}
+
+We distinguish four execution states in the evaluation, because some gains only appear when state persists across requests, while others disappear under reset conditions. Table~\ref{tab:state-regimes} defines each regime.
+
+\begin{table}[t]
+\caption{What each state regime means under the hood}
+\label{tab:state-regimes}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\linewidth}{p{0.18\linewidth}p{0.27\linewidth}Y}
+\toprule
+Regime & What typically remains available & What the next request still pays for \\
+\midrule
+Cold start & model binaries and raw assets only & first-open arrange/compile path, executor-cache creation, graph/runtime setup, prompt/session initialization \\
+Cold cache & callable runtime and installed binaries & reload of useful pages and artifacts, rebuild-sensitive setup, any state not preserved from the prior request \\
+Warm cache & cached executor artifacts, hot runtime pages, reusable session-adjacent state, tracked hot stages & only the stage work that must truly execute for the new request \\
+True reset & binaries remain installed but preserved hot state is intentionally destroyed & the same rebuild and setup work that warm-state execution would have avoided \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Operational verification: disabled-cache runs show \texttt{cache\_dir=:nocache} in the runtime logs; cached runs show the configured \texttt{cache\_dir}; cache reuse is credited only when logs show explicit cache-load events. Warm-state execution in the resident-window scheduler further requires preserved hot stage identifiers in the runtime snapshot rather than assuming that any second run is automatically warm.
+
+\subsection{Baselines}
+
+We evaluate against three baselines that represent concrete state-unaware alternatives:
+
+\begin{enumerate}
+\item \textbf{Static CPU:} all stages of all workloads are always routed to the CPU, regardless of workload characteristics.
+\item \textbf{Static best manifest:} always use the configuration with the best observed per-workload latency, without any state tracking or resident-window management.
+\item \textbf{Cache-oblivious ranking:} rank manifests by estimated compute cost alone, without modeling warm/cold cache state.
+\end{enumerate}
+
+We acknowledge explicitly that no external scheduler (Band, Twill, or others) was run as a baseline on this device, because reproducing those systems on SM8750 was out of scope for our implementation. The three baselines above represent the most relevant state-unaware alternatives that we could measure directly.
+
+\subsection{Metrics}
+
+We report: end-to-end latency (ms), speedup relative to the baselines above, repeated-run stability across holdout suites, planner overhead at p50 and p95, and energy and average power where battery-backed current/voltage instrumentation was available.
+
+\subsection{Evaluation Protocol}
+
+Every reported claim follows one of two protocols:
+
+\begin{itemize}
+\item \textbf{Live protocol:} run selected manifests on-device, collect measured latency and completion status, and report stability across repeated runs where available. Live results are labeled as such.
+\item \textbf{Trace-backed protocol:} replay recorded execution logs to evaluate counterfactual scheduler decisions. Trace-backed results are explicitly labeled throughout the paper; they are planning evidence, not substitutes for live execution.
+\end{itemize}
+
+% -----------------------------------------------------------------------
+\section{Results}
+\label{sec:results}
+% -----------------------------------------------------------------------
+
+\subsection{Scheduler Selects the Best Pipeline for Each Workload}
+
+Figure~\ref{fig:workload-speedups} reports the live baseline suite results. Within the predefined execution envelope, CROWN selects the best manifest for all three workloads. The selected latencies are: VLM 4958.31~ms on a CPU-only path, voice assistant 660.42~ms on a cpu$\rightarrow$npu path, and multimodal RAG 6423.99~ms on a npu$\rightarrow$cpu$\rightarrow$npu path.
+
+Planner overhead is sub-millisecond: p50 0.166827~ms and p95 0.184826~ms over real candidate sets, confirming that the scheduler does not itself become a latency bottleneck.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+paperplot,
+ybar,
+width=\linewidth,
+height=0.62\linewidth,
+ylabel={Latency (ms)},
+symbolic x coords={vlm_one_shot,voice_assistant,multimodal_rag},
+xtick=data,
+xticklabels={VLM,Voice,RAG},
+xticklabel style={font=\small},
+yticklabel style={font=\small},
+legend columns=2,
+legend style={at={(0.5,1.02)}, anchor=south, font=\small},
+ymin=0, ymax=9000,
+ytick={0,2000,4000,6000,8000},
+scaled y ticks=false,
+bar width=12pt,
+enlarge x limits=0.18
+]
+\addplot[draw=awareblue!80!black, fill=awareblue!35] table[x=workload_id,y=baseline_latency_ms,col sep=comma] {figures/workload_latency_comparison.csv};
+\addplot[draw=cachegreen!80!black, fill=cachegreen!35] table[x=workload_id,y=selected_latency_ms,col sep=comma] {figures/workload_latency_comparison.csv};
+\legend{Baseline,Selected}
+\end{axis}
+\end{tikzpicture}
+\caption{Baseline-versus-selected latency for the live suite. CROWN selects the best manifest within the verified execution envelope for each of the three workloads.}
+\label{fig:workload-speedups}
+\end{figure}
+
+\subsection{Processor Placement Is Workload-Specific}
+
+Table~\ref{tab:hetero-ownership} shows the winning phase-ownership pattern for each workload. The results demonstrate that heterogeneous placement is not universally NPU-first; it is workload-dependent.
+
+\begin{table}[t]
+\caption{Retained heterogeneous ownership and decomposition winners}
+\label{tab:hetero-ownership}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\linewidth}{p{0.18\linewidth}p{0.20\linewidth}p{0.15\linewidth}p{0.12\linewidth}Y}
+\toprule
+Workload & Best backend pattern & Primary latency (ms) & Validation share & Interpretation \\
+\midrule
+VLM one-shot & cpu & 4958.31 & 2.06\% & homogeneous CPU remains the best path under cold-cache live conditions \\
+Voice assistant & cpu$\rightarrow$npu & 660.42 & 6.96\% & heterogeneous path dominates cpu$\rightarrow$cpu on both latency and overhead share \\
+Multimodal RAG & npu$\rightarrow$cpu$\rightarrow$npu & 6423.99 & 1.57\% & CPU retrieval remains better than GPU retrieval in our live suite \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+For voice assistant, moving from cpu$\rightarrow$cpu to cpu$\rightarrow$npu reduced primary latency from 1487.27~ms to 660.42~ms and reduced the validation-overhead share from 33.65\% to 6.96\%. The CPU-to-NPU handoff adds transfer cost, but the NPU's advantage on the language response stage more than compensates.
+
+For multimodal RAG, the winning pattern is npu$\rightarrow$cpu$\rightarrow$npu rather than npu$\rightarrow$gpu$\rightarrow$npu, despite both candidates carrying the same predicted transfer volume of 38.5~MB. The gap arises from setup and handoff effects rather than data volume: the CPU retrieval stage fits the working-set profile better than the GPU alternative, and the GPU handoff imposes additional setup overhead. This finding shows that transfer cost must be modeled at the stage level, not estimated from data volume alone.
+
+For VLM, the CPU path wins under the cold-cache live evaluation suite. Under warm-cache conditions the NPU headroom is substantially larger (see Section~\ref{subsec:knobs}), but cold-cache evaluation is the ground truth for live conditions.
+
+Figure~\ref{fig:state-machine} shows the four runtime states that CROWN tracks and the transitions between them.
+
+\begin{figure*}[t]
+\centering
+\resizebox{0.94\textwidth}{!}{%
+\begin{tikzpicture}[
+  every node/.style={font=\small},
+  state/.style={draw, rounded corners, minimum width=3.2cm, minimum height=1.2cm, align=center, text width=2.8cm},
+  ->, >=Latex, thick
+]
+\node[state, fill=awareblue!15]  (cold_start)  at (0, 4)    {Cold Start};
+\node[state, fill=cachegreen!15] (warm_cache)  at (8, 4)    {Warm Cache};
+\node[state, fill=warmorange!15] (cold_cache)  at (0, 0)    {Cold Cache};
+\node[state, fill=alertred!12]   (true_reset)  at (8, 0)    {True Reset};
+
+% Cold Start -> Warm Cache
+\draw (cold_start.east) -- node[midway, above, font=\scriptsize]{first open (arrange + cache write)} (warm_cache.west);
+
+% Warm Cache -> Warm Cache (self-loop)
+\draw (warm_cache.north) edge[loop above, font=\scriptsize] node{reuse within resident window} (warm_cache.north);
+
+% Warm Cache -> Cold Cache
+\draw (warm_cache.west) -- node[midway, left, font=\scriptsize, xshift=-4pt]{page eviction\\(memory pressure)} (cold_cache.east);
+
+% Cold Cache -> Warm Cache
+\draw (cold_cache.east) -- node[midway, below, font=\scriptsize]{reload (skip arrange, read cache)} (warm_cache.south);
+
+% Warm Cache -> True Reset
+\draw (warm_cache.south) -- node[midway, right, font=\scriptsize, xshift=4pt]{deliberate state\\destruction} (true_reset.north);
+
+% True Reset -> Cold Cache
+\draw (true_reset.west) -- node[midway, above, font=\scriptsize]{re-init (cache dir intact)} (cold_cache.south);
+
+\end{tikzpicture}
+}
+\caption{Four runtime states tracked by CROWN and the transitions between them. The scheduler aims to keep stages in the Warm Cache state and makes deliberate decisions about when to open or close a resident window.}
+\label{fig:state-machine}
+\end{figure*}
+
+\subsection{Cache State Has a Large Effect on Latency}
+\label{subsec:cache}
+
+The warm/cold latency gap is a property of LiteRT's caching architecture, not a contribution of CROWN. LiteRT pays an arrange step on the first load and caches the result; later loads skip the arrange step. CROWN's contribution in this context is keeping stages in the warm state deliberately, rather than relying on accidental page retention.
+
+Figure~\ref{fig:cache-state-speedups} shows the measured cache-state effect split by compute lane. CPU cache residency is the dominant lever: Gemma-1B CPU improved 8.39$\times$ from nocache to warm cache, and Gemma-270m CPU improved 2.06$\times$. The NPU contrast is striking: Gemma-1B NPU improved only 1.04$\times$, because NPU-path execution already benefits less from CPU page cache reuse---the NPU draws weights directly from shared LPDDR5x, which is less susceptible to the CPU-side cache eviction effects that make cold CPU inference so expensive.
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}[t]{0.49\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+paperplot,
+ybar,
+width=\linewidth,
+height=0.62\linewidth,
+ylabel={Latency (ms)},
+symbolic x coords={Gemma1B CPU,Gemma270 CPU},
+xtick=data,
+xticklabels={Gemma1B CPU,Gemma270 CPU},
+legend columns=2,
+legend style={at={(0.5,1.02)}, anchor=south},
+ymin=0, ymax=13000,
+bar width=11pt,
+enlarge x limits=0.35
+]
+\addplot[draw=awareblue!80!black, fill=awareblue!35] coordinates {(Gemma1B CPU,11986.008985) (Gemma270 CPU,1546.958530)};
+\addplot[draw=cachegreen!80!black, fill=cachegreen!35] coordinates {(Gemma1B CPU,1428.670499) (Gemma270 CPU,749.723525)};
+\legend{Baseline,Optimized}
+\end{axis}
+\end{tikzpicture}
+\par\vspace{1mm}{\small\textit{CPU lanes}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+paperplot,
+ybar,
+width=\linewidth,
+height=0.62\linewidth,
+ylabel={Latency (ms)},
+symbolic x coords={Gemma1B NPU,Gemma270 NPU},
+xtick=data,
+xticklabels={Gemma1B NPU,Gemma270 NPU},
+legend columns=2,
+legend style={at={(0.5,1.02)}, anchor=south},
+ymin=0, ymax=100,
+bar width=11pt,
+enlarge x limits=0.35
+]
+\addplot[draw=awareblue!80!black, fill=awareblue!35] coordinates {(Gemma1B NPU,64.442000) (Gemma270 NPU,51.589000)};
+\addplot[draw=cachegreen!80!black, fill=cachegreen!35] coordinates {(Gemma1B NPU,61.734000) (Gemma270 NPU,51.589000)};
+\legend{Baseline,Optimized}
+\end{axis}
+\end{tikzpicture}
+\par\vspace{1mm}{\small\textit{NPU lanes}}
+\end{minipage}
+\caption{Cache-state latency comparisons split by compute lane to preserve scale. CPU decode paths show the largest gains; NPU-only gains are bounded refinements.}
+\label{fig:cache-state-speedups}
+\end{figure*}
+
+\subsection{Resident Windows Sustain Warm State Across Requests}
+
+The speedups in Section~\ref{subsec:cache} reflect LiteRT's per-load caching behavior. CROWN's resident-window scheduler makes warm state persistent across a sequence of requests rather than relying on accidental page retention.
+
+Figure~\ref{fig:resident-window-surface} shows the total latency surface over a growing warm request window for Gemma-1B CPU. CROWN reached 9.61$\times$ at 16 requests and 9.90$\times$ at 32 requests, both with 8 CPU threads. At 64 requests, with one preload amortized over the window, the speedup reached 16.228$\times$. These are total-latency comparisons over the full request window, not per-request speedups. The finding demonstrates that CPU cache residency is a stream-level systems lever, not just an isolated microbenchmark effect.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+paperplot,
+ybar,
+xlabel={Requests in warm service window},
+ylabel={Latency (ms), log scale},
+width=\linewidth,
+height=0.64\linewidth,
+ymode=log,
+ymin=5000, ymax=2000000,
+xtick={4,8,12,16,24,32,48,64},
+legend columns=2,
+legend style={at={(0.5,1.02)}, anchor=south},
+bar width=4.2pt,
+bar shift auto=2.2pt,
+enlarge x limits=0.08
+]
+\addplot[draw=awareblue!80!black, fill=awareblue!35] table[x=request_count,y=nocache_total_latency_ms,col sep=comma] {figures/resident_window_speedups.csv};
+\addplot[draw=cachegreen!80!black, fill=cachegreen!35] table[x=request_count,y=cold_then_warm_total_latency_ms,col sep=comma] {figures/resident_window_speedups.csv};
+\legend{Nocache,Cold-then-warm}
+\end{axis}
+\end{tikzpicture}
+\caption{Gemma-1B CPU resident-window total latency on a log scale. As the warm request window grows, the cold-then-warm envelope remains far below nocache, reaching the measured 16-, 32-, and 64-request closures.}
+\label{fig:resident-window-surface}
+\end{figure}
+
+\subsection{Smart Preload and Lease-Aware Gating}
+
+Smart warm-cache preload helps cold starts, not steady state. The first request improved from 5622.56~ms to 5102.76~ms for VLM one-shot (1.102$\times$), from 671.17~ms to 662.21~ms for voice assistant (1.014$\times$), and from 6697.41~ms to 6626.61~ms for multimodal RAG (1.011$\times$). The follow-up request under smart preload is not better than the already-warmed no-preload follow-up, so preload should be treated as a cold-start tactic rather than a universal throughput optimization.
+
+Lease-aware gating turns preload into a state transition rather than a default action. These results are from trace-backed replay rather than new live-device runs. Across six recorded warm-set traces, the replayed controller preserved the selected manifest while suppressing serialized preload where the queue was shallow and the estimated warm benefit did not clear the gate. The aggregate recorded totals fell from 124.65~s to 72.62~s, a 1.72$\times$ counterfactual reduction. Three of the traces carried explicit serialized preload and showed 3.22$\times$--3.24$\times$ reductions; one warm-set trace was neutral because it already had no serialized preload to suppress.
+
+\subsection{Hardware Knobs Provide Bounded Secondary Gains}
+\label{subsec:knobs}
+
+Figure~\ref{fig:knob-speedups} shows the highest-yield hardware knob results. The dominant knobs are unambiguous: Gemma-1B CPU cache preservation is the largest measured win at 8.39$\times$, Gemma-1B CPU threading is second at 3.75$\times$, and Gemma-1B NPU VTCM is the strongest NPU refinement at 1.285$\times$.
+
+For Gemma-270m NPU, the live four-point combo surface moved from 305.626~ms at default+0~MB to 285.305~ms at default+8~MB, 56.399~ms at burst+0~MB, and 49.480~ms at burst+8~MB. The best point is burst+8~MB at 6.177$\times$ over default+0~MB, but HTP mode dominates (5.4$\times$) and VTCM adds a smaller but real 1.14$\times$ gain inside the best HTP mode.
+
+Voice assistant under explicit tuning improved from 664.36~ms to 640.95~ms (1.037$\times$) when \texttt{HTP=burst} and \texttt{VTCM=8~MB} were combined. Multimodal RAG improved from 6787.21~ms to 6389.49~ms (1.062$\times$) under \texttt{HTP=burst}. Importantly, these gains refined the winning configuration; they did not change which configuration was selected as the winner.
+
+These gains are entirely bounded secondary refinements: they improve an already-good manifest, but state-aware manifest selection is what establishes the starting point. Without choosing the correct manifest first, knob tuning cannot recover the gap.
+
+Profile headroom expands sharply under warm-cache conditions: VLM improved from 2.06$\times$ to 19.28$\times$ (and to 20.56$\times$ with VTCM), RAG from 2.20$\times$ to 8.53$\times$, and voice from 3.18$\times$ to 3.32$\times$. This expanded headroom only materializes under warm-cache conditions, which is why state-aware scheduling is a prerequisite for capturing it.
+
+\begin{figure}[!t]
+\centering
+\begin{minipage}[t]{\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+paperplot,
+ybar,
+width=\linewidth,
+height=0.30\linewidth,
+ylabel={Latency (ms)},
+symbolic x coords={Gemma1B CPU cache,Gemma1B CPU threads},
+xtick=data,
+xticklabels={CPU cache,CPU threads},
+legend columns=2,
+legend style={at={(0.5,1.02)}, anchor=south},
+ymin=0, ymax=13000,
+bar width=16pt,
+enlarge x limits=0.55
+]
+\addplot[draw=awareblue!80!black, fill=awareblue!35] table[x=control,y=baseline_latency_ms,col sep=comma] {figures/cpu_knob_latency_comparison.csv};
+\addplot[draw=cachegreen!80!black, fill=cachegreen!35] table[x=control,y=optimized_latency_ms,col sep=comma] {figures/cpu_knob_latency_comparison.csv};
+\legend{Baseline,Optimized}
+\end{axis}
+\end{tikzpicture}
+\par\vspace{0.5mm}{\small\textit{CPU controls}}
+\end{minipage}
+\par\vspace{2mm}
+\begin{minipage}[t]{\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+paperplot,
+ybar,
+width=\linewidth,
+height=0.30\linewidth,
+ylabel={Latency (ms)},
+symbolic x coords={Gemma1B NPU VTCM,Gemma1B NPU cache,Gemma1B NPU HVX},
+xtick=data,
+xticklabels={VTCM,cache,HVX},
+legend columns=2,
+legend style={at={(0.5,1.02)}, anchor=south},
+ymin=0, ymax=110,
+bar width=16pt,
+enlarge x limits=0.55
+]
+\addplot[draw=awareblue!80!black, fill=awareblue!35] table[x=control,y=baseline_latency_ms,col sep=comma] {figures/npu_knob_latency_comparison.csv};
+\addplot[draw=cachegreen!80!black, fill=cachegreen!35] table[x=control,y=optimized_latency_ms,col sep=comma] {figures/npu_knob_latency_comparison.csv};
+\legend{Baseline,Optimized}
+\end{axis}
+\end{tikzpicture}
+\par\vspace{0.5mm}{\small\textit{NPU controls}}
+\end{minipage}
+\caption{Baseline-versus-optimized latency for the highest-yield Gemma-1B controls. CPU cache residency and CPU threading dominate the gain budget; NPU VTCM is the strongest bounded refinement.}
+\label{fig:knob-speedups}
+\end{figure}
+
+\FloatBarrier
+\subsection{Component Ablation}
+\label{subsec:ablation}
+
+We evaluate the contribution of each scheduling component by removing it from the live suite. Four configurations are compared:
+
+\begin{itemize}
+\item \textbf{CROWN (full):} support filtering + warm/cold state tracking + resident-window scoring + lease-aware preload gating.
+\item \textbf{No state tracking:} support filtering retained, warm/cold state removed from the cost model.
+\item \textbf{No support filtering:} state-aware ranking retained, execution-envelope filter removed.
+\item \textbf{Static best:} always use the per-workload manifest with the best observed isolated latency; no scheduling.
+\end{itemize}
+
+We additionally evaluate two preload policy variants (Table~\ref{tab:ablation-preload}): \textbf{warmset budgeted} (lease-aware gating only, without full state scoring) and \textbf{warmset preload} (always preload, no gating).
+
+\paragraph{State-aware ranking reduces latency across holdout runs.}
+Table~\ref{tab:ablation-holdout} shows the VLM true-reset holdout results. CROWN achieves the lowest mean total latency (17801.1~ms). Removing state tracking raises mean latency to 18097.7~ms (+1.7\%). Removing support filtering and using the static policy produce progressively higher latency (18342.7~ms and 18491.3~ms), because those policies select manifests that are mismatched to the current device state and pay avoidable rebuild or transfer costs on each step.
+
+\begin{table}[t]
+\caption{VLM true-reset holdout ablation results}
+\label{tab:ablation-holdout}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.38\linewidth}>{\raggedright\arraybackslash}p{0.30\linewidth}>{\centering\arraybackslash}p{0.22\linewidth}}
+\toprule
+Policy & Removed component & Mean latency (ms) \\
+\midrule
+CROWN (full)          & ---                 & \textbf{17801.1} \\
+No state tracking     & warm/cold signal    & 18097.7 \\
+No support filtering  & execution envelope  & 18342.7 \\
+Static best manifest  & all scheduling      & 18491.3 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{State-aware ranking is most valuable in warm regimes.}
+Table~\ref{tab:ablation-scenarios} shows per-scenario latency normalized to CROWN across five live-evaluation scenarios. Removing state tracking costs 1.9\%--4.7\% in warm scenarios (mixed default, VLM repeat hot). In the one fully-reset scenario (voice reset cold), state tracking carries a small 1.4\% overhead because no warm state is available to exploit: the state-aware cost model includes a lease-age term whose benefit is zero under reset. This is a self-consistent boundary condition, not a regression.
+
+\begin{table}[t]
+\caption{Per-scenario latency normalized to CROWN (1.000 = best in that scenario)}
+\label{tab:ablation-scenarios}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.34\linewidth}>{\centering\arraybackslash}p{0.18\linewidth}>{\centering\arraybackslash}p{0.22\linewidth}>{\centering\arraybackslash}p{0.14\linewidth}}
+\toprule
+Scenario & CROWN & No state tracking & Static \\
+\midrule
+Mixed default           & \textbf{1.000} & 1.019 & 1.028 \\
+VLM repeat hot          & \textbf{1.000} & 1.047 & 1.061 \\
+Voice repeat hot        & \textbf{1.000} & 1.010 & 1.011 \\
+Voice reset cold        & 1.014 & \textbf{1.000} & 1.006 \\
+VLM true-reset holdout  & \textbf{1.000} & 1.017 & 1.039 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Preload gating prevents large stream-level overheads.}
+Without gating, total latency increased 32.3\% on the mixed-default stream (37\,730\,ms versus 28\,521\,ms) and 3.27$\times$ on voice repeat-hot (12\,746\,ms versus 3\,894\,ms). Ungated preloading serializes requests: a preload in flight blocks the response path, adding latency proportional to the model-loading cost. Lease-aware gating avoids this by suppressing preloads that the benefit gate does not justify. Its overhead stays within 0.12\% of CROWN on mixed-default and is 0.55\% better on voice repeat-hot.
+
+\begin{table}[t]
+\caption{Preload policy ablation: total latency on two live-stream scenarios}
+\label{tab:ablation-preload}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.36\linewidth}>{\centering\arraybackslash}p{0.24\linewidth}>{\centering\arraybackslash}p{0.26\linewidth}}
+\toprule
+Preload policy & Mixed default (ms) & Voice repeat-hot (ms) \\
+\midrule
+CROWN (full, gated)          & \textbf{28521.1} & 3894.5 \\
+Warmset budgeted (gate only) & 28555.2 (+0.12\%) & \textbf{3873.2} ($-$0.55\%) \\
+Warmset preload (ungated)    & 37729.6 (+32.3\%) & 12746.5 (+3.27$\times$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Summary.}
+Each CROWN component reduces latency in the scenarios where it is relevant. State-aware ranking provides the largest benefit in warm regimes; support filtering keeps the candidate set to verified, well-behaved manifests; and preload gating prevents the resident-window mechanism from becoming a source of overhead under stream pressure.
+
+\FloatBarrier
+\subsection{Energy and Power}
+
+Table~\ref{tab:energy-power} reports the battery-backed energy and power measurements. These measurements come from a subset of runs with direct current/voltage instrumentation and represent directional evidence rather than a comprehensive energy study.
+
+The cleanest paired comparison is the cache-aware versus cache-oblivious policy on the same \texttt{vlm-one-shot-cpu-small} manifest. Both policies selected the same manifest; the difference was whether the manifest ran warm or cold. Latency was 5326.99~ms versus 5369.15~ms (a modest difference), but energy per request was 29.21~mJ versus 73.75~mJ (2.52$\times$ reduction), and average power was 5.48~mW versus 13.74~mW (2.50$\times$ reduction). This confirms that warm-state execution is not only faster but substantially more energy-efficient, because the processor does not need to sustain high activity through a long cold-path rebuild.
+
+\begin{table}[t]
+\caption{Battery-backed energy and power measurements (directional evidence)}
+\label{tab:energy-power}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.31\linewidth}>{\centering\arraybackslash}p{0.14\linewidth}>{\centering\arraybackslash}p{0.14\linewidth}>{\centering\arraybackslash}p{0.14\linewidth}}
+\toprule
+\multicolumn{1}{c}{Scope} & \multicolumn{1}{c}{Policy / manifest} & \multicolumn{1}{c}{Latency} & \multicolumn{1}{c}{Energy} & \multicolumn{1}{c}{Mean power} \\
+\multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{(ms)} & \multicolumn{1}{c}{(mJ)} & \multicolumn{1}{c}{(mW)} \\
+\midrule
+VLM repeat step & cache-aware / \texttt{vlm-one-shot-cpu-small} & 5326.99 & 29.21 & 5.48 \\
+VLM repeat step & cache-oblivious / \texttt{vlm-one-shot-cpu-small} & 5369.15 & 73.75 & 13.74 \\
+Direct VLM workload & \texttt{vlm-one-shot-cpu-small} & 5549.83 & 203.43 & 36.66 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% -----------------------------------------------------------------------
+\section{Discussion}
+\label{sec:discussion}
+% -----------------------------------------------------------------------
+
+\subsection{What CROWN Contributes vs.\ What LiteRT Contributes}
+
+The warm/cold latency gap---up to 8.39$\times$ for Gemma-1B CPU---is a property of LiteRT's architecture. LiteRT pays an arrange step on the first model load and caches the result; subsequent loads skip it. This is not something CROWN creates. What CROWN contributes is fourfold: (1) state tracking that determines which stages are currently warm, cold, or in reset; (2) resident-window decisions that deliberately keep useful warm stages alive across consecutive requests; (3) state-coherent manifest selection that accounts for the current cache state when ranking manifests; and (4) preload gating that decides when advancing a cold stage to warm is worth the setup cost. Without CROWN, warm state is accidental---a function of what happens to remain in memory rather than a deliberate scheduling choice. CPU cache residency is the dominant stream-level lever; CROWN's role is to make that lever controllable.
+
+\subsection{Why a First-Order Policy Is Sufficient}
+
+The key scheduling variables---warm value $W_i$, reuse density $\rho_i$, queue depth $q$, thermal headroom $h_t$, lease age $a_i$---are one-dimensional and directly measurable from runtime logs. There is no need for a learned model to estimate them. The 18 calibration samples used to fit the memory penalty were stable across holdout, indicating that the cost structure is regular enough that a linear fit generalizes. A first-order policy is also easier to debug and recalibrate: when a new device is targeted, re-running the same 18-sample measurement procedure and updating the coefficients in Table~\ref{tab:policy-parameters} is sufficient to deploy CROWN on that device.
+
+\subsection{Generalizability}
+
+The control abstraction generalizes; the calibration values do not. To port CROWN to a new heterogeneous SoC, an implementer must rebuild five artifacts on that device: (1) a support-safe manifest bank verified by the target device's runtime; (2) repeated cold/warm/reset measurements that produce calibrated curve banks for stage compute costs and transfer costs; (3) a memory overflow penalty that maps excess resident working set to latency cost, analogous to our 0.469197~ms/MB fit; (4) a phase-ownership bank that records the winning backend family by workload and regime; and (5) any device-local scratch or accelerator-mode sweep that plays the same role as VTCM or HTP here. CROWN is intended as a reusable state-aware runtime template with re-measured coefficients, not as an SM8750-only heuristic.
+
+\subsection{Limitations}
+
+We acknowledge four limitations of our evaluation:
+
+\begin{itemize}
+\item \textbf{Three workloads, one device.} We evaluated three workloads on a single SM8750 device. The results may not generalize to other workload types or other SoC families without re-calibration.
+\item \textbf{18-sample calibration.} The memory penalty fit and pressure coefficients were derived from 18 stage-level measurements. We have not characterized how sensitive the policy is to the number of calibration samples, or what the minimum sample count is for reliable generalization.
+\item \textbf{Energy measurements.} The energy and power results in Section~\ref{subsec:knobs} come from a subset of runs with a single instrument. They are directional evidence, not a full energy characterization.
+\item \textbf{No background-app contention.} Our experiments ran without competing applications. On a real phone, other apps share memory and thermal headroom with the AI pipeline, which could alter the warm/cold state transitions and the effectiveness of the resident-window policy.
+\end{itemize}
+
+% -----------------------------------------------------------------------
+\section{Conclusion}
+\label{sec:conclusion}
+% -----------------------------------------------------------------------
+
+Running multiple AI models in sequence on a mobile SoC creates a scheduling problem: which pipeline should run next given the current device state? On SM8750, the dominant variable is cache state---whether the next request finds a warm stage or must rebuild from cold. CROWN addresses this by tracking warm/cold state explicitly, managing resident windows deliberately, and selecting manifests that match the current state before activating hardware knobs. State-aware scheduling is the primary source of latency improvement; knob tuning provides bounded secondary gains that refine but do not determine the winning configuration. The design lesson: a first-order calibrated policy, grounded in directly measurable runtime variables, is sufficient to capture the main scheduling opportunity on heterogeneous mobile SoCs.
+
+\section*{Acknowledgments}
+AI language model tools were used for manuscript editing assistance.
+
+\begingroup
+\footnotesize
+\sloppy
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\endgroup
+
+\end{document}

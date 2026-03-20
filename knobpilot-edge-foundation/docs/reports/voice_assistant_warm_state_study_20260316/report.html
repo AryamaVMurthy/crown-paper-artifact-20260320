@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Voice Assistant Warm-State Study</title>
+<style>body{font-family:sans-serif;margin:2rem;}table{border-collapse:collapse;width:100%;}th,td{border:1px solid #ccc;padding:0.4rem;text-align:left;}th{background:#f2f2f2;}</style>
+</head>
+<body>
+<h1>Voice Assistant Warm-State Study</h1>
+<p>Status: <strong>pass</strong></p>
+<p>Best cold manifest: <code>voice-assistant-hybrid-small</code></p>
+<p>Best warm manifest: <code>voice-assistant-hybrid-small</code></p>
+<table>
+<thead><tr><th>Manifest</th><th>Cold total ms</th><th>Warm total ms</th><th>Cold primary ms</th><th>Warm primary ms</th><th>Warm total speedup</th><th>Warm primary speedup</th></tr></thead>
+<tbody>
+<tr><td><code>voice-assistant-cpu-small</code></td><td>1512.9113130050246</td><td>1486.2634494948434</td><td>1512.9113130050246</td><td>1486.2634494948434</td><td>1.017929</td><td>1.017929</td></tr>
+<tr><td><code>voice-assistant-hybrid-small</code></td><td>661.064</td><td>666.9214999999999</td><td>661.064</td><td>666.9214999999999</td><td>0.991217</td><td>0.991217</td></tr>
+<tr><td><code>voice-assistant-npu-small</code></td><td>4768.985</td><td>4770.24</td><td>4768.985</td><td>4770.24</td><td>0.999737</td><td>0.999737</td></tr>
+</tbody>
+</table>
+</body>
+</html>

@@ -1,0 +1,8 @@
+category,report_path,status,best_speedup_vs_baseline,best_latency_ms
+cpu_threads,docs/reports/gemma1b_cpu_thread_sweep_20260317/report.json,pass,3.7462117427343498,1699.426631006645
+cpu_cache,docs/reports/gemma1b_cpu_cache_sweep_20260317/report.json,pass,8.389624474865569,1428.670499008149
+npu_cache,docs/reports/gemma1b_npu_cache_sweep_20260317/report.json,pass,1.043865617001976,61.734
+npu_vtcm,docs/reports/gemma1b_npu_vtcm_sweep_20260317/report.json,pass,1.2852571176340766,72.496
+npu_hvx,docs/reports/gemma1b_npu_hvx_sweep_20260317/report.json,pass,1.0210885664730336,72.646
+npu_htp,docs/reports/gemma1b_npu_htp_sweep_20260318/report.json,pass,1.0,59.176
+npu_htp_vtcm_combo,docs/reports/gemma1b_npu_htp_vtcm_combo_sweep_20260318/report.json,pass,1.0,59.531

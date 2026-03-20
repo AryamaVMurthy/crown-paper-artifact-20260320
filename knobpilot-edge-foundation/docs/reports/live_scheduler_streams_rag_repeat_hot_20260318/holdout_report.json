@@ -1,0 +1,329 @@
+{
+  "fail_count": 3,
+  "pass_count": 0,
+  "policies": [
+    {
+      "all_pass": false,
+      "cache_aware": true,
+      "description": "Support-aware scheduler using bounded-quality candidates and warm-state tracking.",
+      "fail_count": 3,
+      "failed_step_ids": [
+        "step-001-rag-cold"
+      ],
+      "failure_reasons": [
+        "Policy scheduler_support_cache_aware selected manifest multimodal-rag-mixed-cpu for step step-001-rag-cold, and the device run failed with status error: adb push failed: src=/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/third_party/litert/tflite/experimental/acceleration/mini_benchmark/data/person_192_192_3.jpeg dst=/data/local/tmp/vlm_phase1/image.jpg stderr="
+      ],
+      "oracle_flip_count": 0,
+      "oracle_flip_rate": null,
+      "oracle_observation_count": 0,
+      "pass_count": 0,
+      "pass_rate": 0.0,
+      "policy_id": "scheduler_support_cache_aware",
+      "repeat_count": 3,
+      "selection_mode": "scheduler",
+      "steps": [
+        {
+          "all_pass": false,
+          "fail_count": 3,
+          "measured_latency_ms": null,
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 0,
+          "prediction_error_ms": {
+            "max": 6794.3615,
+            "mean": 6794.3615,
+            "min": 6794.3615
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "multimodal-rag-mixed-cpu"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-001-rag-cold",
+          "unique_errors": [
+            "adb push failed: src=/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/third_party/litert/tflite/experimental/acceleration/mini_benchmark/data/person_192_192_3.jpeg dst=/data/local/tmp/vlm_phase1/image.jpg stderr="
+          ],
+          "workload_id": "multimodal_rag"
+        }
+      ],
+      "total_latency_ms": null,
+      "total_regret_ms": null
+    },
+    {
+      "all_pass": false,
+      "cache_aware": false,
+      "description": "Same bounded candidate set, but hot-stage state is ignored between requests.",
+      "fail_count": 3,
+      "failed_step_ids": [
+        "step-001-rag-cold"
+      ],
+      "failure_reasons": [
+        "Policy scheduler_support_cache_oblivious selected manifest multimodal-rag-mixed-cpu for step step-001-rag-cold, and the device run failed with status error: adb push failed: src=/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/third_party/litert/tflite/experimental/acceleration/mini_benchmark/data/person_192_192_3.jpeg dst=/data/local/tmp/vlm_phase1/image.jpg stderr="
+      ],
+      "oracle_flip_count": 0,
+      "oracle_flip_rate": null,
+      "oracle_observation_count": 0,
+      "pass_count": 0,
+      "pass_rate": 0.0,
+      "policy_id": "scheduler_support_cache_oblivious",
+      "repeat_count": 3,
+      "selection_mode": "scheduler",
+      "steps": [
+        {
+          "all_pass": false,
+          "fail_count": 3,
+          "measured_latency_ms": null,
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 0,
+          "prediction_error_ms": {
+            "max": 6794.3615,
+            "mean": 6794.3615,
+            "min": 6794.3615
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "multimodal-rag-mixed-cpu"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-001-rag-cold",
+          "unique_errors": [
+            "adb push failed: src=/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/third_party/litert/tflite/experimental/acceleration/mini_benchmark/data/person_192_192_3.jpeg dst=/data/local/tmp/vlm_phase1/image.jpg stderr="
+          ],
+          "workload_id": "multimodal_rag"
+        }
+      ],
+      "total_latency_ms": null,
+      "total_regret_ms": null
+    },
+    {
+      "all_pass": false,
+      "cache_aware": true,
+      "description": "Scheduler sees the broader candidate set, including quality-excluded manifests.",
+      "fail_count": 3,
+      "failed_step_ids": [
+        "step-001-rag-cold"
+      ],
+      "failure_reasons": [
+        "Policy scheduler_support_oblivious selected manifest multimodal-rag-cpu for step step-001-rag-cold, and the device run failed with status error: adb push failed: src=/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/third_party/litert/tflite/experimental/acceleration/mini_benchmark/data/person_192_192_3.jpeg dst=/data/local/tmp/vlm_phase1/image.jpg stderr="
+      ],
+      "oracle_flip_count": 0,
+      "oracle_flip_rate": null,
+      "oracle_observation_count": 0,
+      "pass_count": 0,
+      "pass_rate": 0.0,
+      "policy_id": "scheduler_support_oblivious",
+      "repeat_count": 3,
+      "selection_mode": "scheduler",
+      "steps": [
+        {
+          "all_pass": false,
+          "fail_count": 3,
+          "measured_latency_ms": null,
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 0,
+          "prediction_error_ms": {
+            "max": 6284.2431,
+            "mean": 6284.2431,
+            "min": 6284.2431
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "multimodal-rag-cpu"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-001-rag-cold",
+          "unique_errors": [
+            "adb push failed: src=/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/third_party/litert/tflite/experimental/acceleration/mini_benchmark/data/person_192_192_3.jpeg dst=/data/local/tmp/vlm_phase1/image.jpg stderr="
+          ],
+          "workload_id": "multimodal_rag"
+        }
+      ],
+      "total_latency_ms": null,
+      "total_regret_ms": null
+    },
+    {
+      "all_pass": false,
+      "cache_aware": true,
+      "description": "Support-aware scheduler with warm-state tracking and explicit preload gating; serialized preloads execute only when predicted warm benefit clears a strict cost budget.",
+      "fail_count": 3,
+      "failed_step_ids": [
+        "step-001-rag-cold"
+      ],
+      "failure_reasons": [
+        "Policy scheduler_support_warmset_budgeted selected manifest multimodal-rag-mixed-cpu for step step-001-rag-cold, and the device run failed with status error: adb push failed: src=/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/third_party/litert/tflite/experimental/acceleration/mini_benchmark/data/person_192_192_3.jpeg dst=/data/local/tmp/vlm_phase1/image.jpg stderr="
+      ],
+      "oracle_flip_count": 0,
+      "oracle_flip_rate": null,
+      "oracle_observation_count": 0,
+      "pass_count": 0,
+      "pass_rate": 0.0,
+      "policy_id": "scheduler_support_warmset_budgeted",
+      "repeat_count": 3,
+      "selection_mode": "scheduler",
+      "steps": [
+        {
+          "all_pass": false,
+          "fail_count": 3,
+          "measured_latency_ms": null,
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 0,
+          "prediction_error_ms": {
+            "max": 6794.3615,
+            "mean": 6794.3615,
+            "min": 6794.3615
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "multimodal-rag-mixed-cpu"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-001-rag-cold",
+          "unique_errors": [
+            "adb push failed: src=/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/third_party/litert/tflite/experimental/acceleration/mini_benchmark/data/person_192_192_3.jpeg dst=/data/local/tmp/vlm_phase1/image.jpg stderr="
+          ],
+          "workload_id": "multimodal_rag"
+        }
+      ],
+      "total_latency_ms": null,
+      "total_regret_ms": null
+    },
+    {
+      "all_pass": false,
+      "cache_aware": true,
+      "description": "Support-aware scheduler with warm-state tracking and explicit serialized preload execution for predicted next-use stages.",
+      "fail_count": 3,
+      "failed_step_ids": [
+        "step-001-rag-cold"
+      ],
+      "failure_reasons": [
+        "Policy scheduler_support_warmset_preload selected manifest multimodal-rag-mixed-cpu for step step-001-rag-cold, and the device run failed with status error: adb push failed: src=/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/third_party/litert/tflite/experimental/acceleration/mini_benchmark/data/person_192_192_3.jpeg dst=/data/local/tmp/vlm_phase1/image.jpg stderr="
+      ],
+      "oracle_flip_count": 0,
+      "oracle_flip_rate": null,
+      "oracle_observation_count": 0,
+      "pass_count": 0,
+      "pass_rate": 0.0,
+      "policy_id": "scheduler_support_warmset_preload",
+      "repeat_count": 3,
+      "selection_mode": "scheduler",
+      "steps": [
+        {
+          "all_pass": false,
+          "fail_count": 3,
+          "measured_latency_ms": null,
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 0,
+          "prediction_error_ms": {
+            "max": 6794.3615,
+            "mean": 6794.3615,
+            "min": 6794.3615
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "multimodal-rag-mixed-cpu"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-001-rag-cold",
+          "unique_errors": [
+            "adb push failed: src=/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/third_party/litert/tflite/experimental/acceleration/mini_benchmark/data/person_192_192_3.jpeg dst=/data/local/tmp/vlm_phase1/image.jpg stderr="
+          ],
+          "workload_id": "multimodal_rag"
+        }
+      ],
+      "total_latency_ms": null,
+      "total_regret_ms": null
+    },
+    {
+      "all_pass": false,
+      "cache_aware": true,
+      "description": "Fixed baseline using the current isolated-workload winners.",
+      "fail_count": 3,
+      "failed_step_ids": [
+        "step-001-rag-cold"
+      ],
+      "failure_reasons": [
+        "Policy static_isolated_best selected manifest multimodal-rag-mixed-cpu for step step-001-rag-cold, and the device run failed with status error: adb push failed: src=/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/third_party/litert/tflite/experimental/acceleration/mini_benchmark/data/person_192_192_3.jpeg dst=/data/local/tmp/vlm_phase1/image.jpg stderr="
+      ],
+      "oracle_flip_count": 0,
+      "oracle_flip_rate": null,
+      "oracle_observation_count": 0,
+      "pass_count": 0,
+      "pass_rate": 0.0,
+      "policy_id": "static_isolated_best",
+      "repeat_count": 3,
+      "selection_mode": "static",
+      "steps": [
+        {
+          "all_pass": false,
+          "fail_count": 3,
+          "measured_latency_ms": null,
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 0,
+          "prediction_error_ms": {
+            "max": 6794.3615,
+            "mean": 6794.3615,
+            "min": 6794.3615
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "multimodal-rag-mixed-cpu"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-001-rag-cold",
+          "unique_errors": [
+            "adb push failed: src=/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/third_party/litert/tflite/experimental/acceleration/mini_benchmark/data/person_192_192_3.jpeg dst=/data/local/tmp/vlm_phase1/image.jpg stderr="
+          ],
+          "workload_id": "multimodal_rag"
+        }
+      ],
+      "total_latency_ms": null,
+      "total_regret_ms": null
+    }
+  ],
+  "policy_count": 6,
+  "repeat_count": 3,
+  "runs": [
+    {
+      "failing_policy_count": 6,
+      "policy_count": 6,
+      "run_id": "run_001",
+      "status": "fail"
+    },
+    {
+      "failing_policy_count": 6,
+      "policy_count": 6,
+      "run_id": "run_002",
+      "status": "fail"
+    },
+    {
+      "failing_policy_count": 6,
+      "policy_count": 6,
+      "run_id": "run_003",
+      "status": "fail"
+    }
+  ],
+  "status": "fail"
+}

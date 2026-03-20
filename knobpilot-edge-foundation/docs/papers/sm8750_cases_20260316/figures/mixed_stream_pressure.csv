@@ -1,0 +1,13 @@
+latency_spread_ms,max_latency_ms,mean_latency_ms,min_latency_ms,policy_id,repeat_count,selected_manifest_id,stable_selected_manifest,step_id,workload_id
+25.61973000609214,11420.852383013467,11410.147512333724,11395.232653007375,scheduler_support_cache_aware,3,multimodal-rag-mixed-cpu,True,step-001-rag-cold,multimodal_rag
+40.7219179905951,7901.998118002666,7879.786900331965,7861.276200012071,scheduler_support_cache_aware,3,vlm-one-shot-cpu-small,True,step-002-vlm-after-rag,vlm_one_shot
+27.782000000000153,1313.815,1295.761,1286.033,scheduler_support_cache_aware,3,voice-assistant-hybrid-small,True,step-003-voice-after-vlm,voice_assistant
+63.46102003590204,7967.172933014808,7935.407177331702,7903.711912978906,scheduler_support_cache_aware,3,vlm-one-shot-cpu-small,True,step-004-vlm-repeat,vlm_one_shot
+23.324260972634875,11443.58079597363,11429.634514658675,11420.256535000995,scheduler_support_warmset_budgeted,3,multimodal-rag-mixed-cpu,True,step-001-rag-cold,multimodal_rag
+103.95981400506571,7963.1433130125515,7896.830121666426,7859.183499007486,scheduler_support_warmset_budgeted,3,vlm-one-shot-cpu-small,True,step-002-vlm-after-rag,vlm_one_shot
+10.09199999999987,1298.166,1294.1316666666667,1288.074,scheduler_support_warmset_budgeted,3,voice-assistant-hybrid-small,True,step-003-voice-after-vlm,voice_assistant
+35.150688025169075,7955.7699100114405,7934.593200673892,7920.619221986271,scheduler_support_warmset_budgeted,3,vlm-one-shot-cpu-small,True,step-004-vlm-repeat,vlm_one_shot
+7.112707999800477,11393.246488004848,11389.486493009914,11386.133780005048,scheduler_support_warmset_preload,3,multimodal-rag-mixed-cpu,True,step-001-rag-cold,multimodal_rag
+131.4267489942722,7925.2247939875815,7880.302299658069,7793.798044993309,scheduler_support_warmset_preload,3,vlm-one-shot-cpu-small,True,step-002-vlm-after-rag,vlm_one_shot
+25.420000000000073,1305.775,1296.4516666666666,1280.355,scheduler_support_warmset_preload,3,voice-assistant-hybrid-small,True,step-003-voice-after-vlm,voice_assistant
+34.08519900403917,7936.257296008989,7917.226798007808,7902.17209700495,scheduler_support_warmset_preload,3,vlm-one-shot-cpu-small,True,step-004-vlm-repeat,vlm_one_shot

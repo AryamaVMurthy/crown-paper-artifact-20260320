@@ -1,0 +1,120 @@
+{
+  "cache_runs": [
+    {
+      "baseline_cache_state": "nocache",
+      "baseline_latency_ms": 7053.9726199931465,
+      "best_cache_state": "warm_cache",
+      "best_latency_ms": 5291.97828200995,
+      "best_speedup_vs_baseline": 1.332955700890362,
+      "report_path": "docs/reports/fastvlm_cpu_cache_sweep_20260317/report.json",
+      "stage_id": "fastvlm.cpu",
+      "status": "pass",
+      "warm_vs_cold_speedup": 1.115322957027662
+    },
+    {
+      "baseline_cache_state": "nocache",
+      "baseline_latency_ms": 6036.775149987079,
+      "best_cache_state": "cold_cache",
+      "best_latency_ms": 5984.853458008729,
+      "best_speedup_vs_baseline": 1.0086755160076426,
+      "report_path": "docs/reports/fastvlm_npu_cache_sweep_20260317/report.json",
+      "stage_id": "fastvlm.npu",
+      "status": "fail",
+      "warm_vs_cold_speedup": 0.9969461686742802
+    },
+    {
+      "baseline_cache_state": "nocache",
+      "baseline_latency_ms": 11986.00898499717,
+      "best_cache_state": "warm_cache",
+      "best_latency_ms": 1428.670499008149,
+      "best_speedup_vs_baseline": 8.389624474865569,
+      "report_path": "docs/reports/gemma1b_cpu_cache_sweep_20260317/report.json",
+      "stage_id": "gemma1b.cpu",
+      "status": "pass",
+      "warm_vs_cold_speedup": 1.9442195439190104
+    },
+    {
+      "baseline_cache_state": "nocache",
+      "baseline_latency_ms": 64.442,
+      "best_cache_state": "warm_cache",
+      "best_latency_ms": 61.734,
+      "best_speedup_vs_baseline": 1.043865617001976,
+      "report_path": "docs/reports/gemma1b_npu_cache_sweep_20260317/report.json",
+      "stage_id": "gemma1b.npu",
+      "status": "pass",
+      "warm_vs_cold_speedup": 1.0234392717141283
+    },
+    {
+      "baseline_cache_state": "nocache",
+      "baseline_latency_ms": 1546.9585300015751,
+      "best_cache_state": "warm_cache",
+      "best_latency_ms": 749.7235250048107,
+      "best_speedup_vs_baseline": 2.0633720010208414,
+      "report_path": "docs/reports/gemma270_cpu_cache_sweep_20260316/report.json",
+      "stage_id": "gemma270.cpu",
+      "status": "pass",
+      "warm_vs_cold_speedup": 1.3722745808102268
+    },
+    {
+      "baseline_cache_state": "nocache",
+      "baseline_latency_ms": 51.589,
+      "best_cache_state": "nocache",
+      "best_latency_ms": 51.589,
+      "best_speedup_vs_baseline": 1.0,
+      "report_path": "docs/reports/gemma270_npu_cache_sweep_20260316/report.json",
+      "stage_id": "gemma270.npu",
+      "status": "pass",
+      "warm_vs_cold_speedup": 1.035906573930371
+    }
+  ],
+  "preload_modes": [
+    {
+      "first_request_latency_ms": 6697.407507011292,
+      "followup_request_latency_ms": 6411.653724018084,
+      "mode": "no_preload",
+      "report_path": "docs/reports/preload_vs_no_preload_20260317/no_preload/report.json",
+      "speedup_followup_vs_first": 1.0445678751993066,
+      "workload_id": "multimodal_rag"
+    },
+    {
+      "first_request_latency_ms": 5622.560809017159,
+      "followup_request_latency_ms": 5118.796658993233,
+      "mode": "no_preload",
+      "report_path": "docs/reports/preload_vs_no_preload_20260317/no_preload/report.json",
+      "speedup_followup_vs_first": 1.098414565684859,
+      "workload_id": "vlm_one_shot"
+    },
+    {
+      "first_request_latency_ms": 671.169,
+      "followup_request_latency_ms": 642.141,
+      "mode": "no_preload",
+      "report_path": "docs/reports/preload_vs_no_preload_20260317/no_preload/report.json",
+      "speedup_followup_vs_first": 1.0452050250645886,
+      "workload_id": "voice_assistant"
+    },
+    {
+      "first_request_latency_ms": 6626.60604401174,
+      "followup_request_latency_ms": 6676.858592007082,
+      "mode": "smart_preload",
+      "report_path": "docs/reports/preload_vs_no_preload_20260317/smart_preload/report.json",
+      "speedup_followup_vs_first": 0.992473624039979,
+      "workload_id": "multimodal_rag"
+    },
+    {
+      "first_request_latency_ms": 5102.764606999699,
+      "followup_request_latency_ms": 5236.373769992497,
+      "mode": "smart_preload",
+      "report_path": "docs/reports/preload_vs_no_preload_20260317/smart_preload/report.json",
+      "speedup_followup_vs_first": 0.974484410612845,
+      "workload_id": "vlm_one_shot"
+    },
+    {
+      "first_request_latency_ms": 662.2139999999999,
+      "followup_request_latency_ms": 650.719,
+      "mode": "smart_preload",
+      "report_path": "docs/reports/preload_vs_no_preload_20260317/smart_preload/report.json",
+      "speedup_followup_vs_first": 1.0176650750938576,
+      "workload_id": "voice_assistant"
+    }
+  ]
+}

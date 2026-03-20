@@ -1,0 +1,544 @@
+{
+  "failing_policy_count": 3,
+  "policies": [
+    {
+      "cache_aware": true,
+      "description": "Focused large-model voice probe: scheduler chooses only between the Gemma1B CPU and Gemma1B NPU response lanes.",
+      "failed_step_id": "step-001-voice-cold",
+      "failure_reason": "Policy scheduler_gemma1b_large_voice_only selected manifest voice-assistant-cpu-large for step step-001-voice-cold, and the device run failed with status error: Command failed with rc=134: adb shell 'cd /data/local/tmp/graphpilot_edge && export LD_LIBRARY_PATH=/data/local/tmp/graphpilot_edge:/data/local/tmp/litert_matrix_20260314/runtime_clean/dispatch_libs && export LITERT_LM_EVENT_MODE=1 && ./litert_lm_advanced_main --backend=cpu --model_path=/data/local/tmp/graphpilot_edge/gemma3-1b-it-int4.litertlm --input_prompt='\"'\"'Transcript: And so my fella\nStatement: the transcript ends with fella. Is this statement true? Reply exactly with yes or no.'\"'\"' --max_num_tokens=64 --max_output_tokens=4 --expected_output=yes'\nSee log: docs/reports/gemma1b_large_voice_probe_live_20260319_seq1/logs/scheduler_gemma1b_large_voice_only/step-001-voice-cold/oracle/voice-assistant-cpu-large/voice-assistant-cpu-large_gemma_primary.log",
+      "policy_id": "scheduler_gemma1b_large_voice_only",
+      "selection_mode": "scheduler",
+      "status": "fail",
+      "step_count": 1,
+      "steps": [
+        {
+          "effective_hot_stage_ids_before": [],
+          "effective_warm_stage_states_before": [],
+          "energy_available": false,
+          "energy_mj": null,
+          "error": "Command failed with rc=134: adb shell 'cd /data/local/tmp/graphpilot_edge && export LD_LIBRARY_PATH=/data/local/tmp/graphpilot_edge:/data/local/tmp/litert_matrix_20260314/runtime_clean/dispatch_libs && export LITERT_LM_EVENT_MODE=1 && ./litert_lm_advanced_main --backend=cpu --model_path=/data/local/tmp/graphpilot_edge/gemma3-1b-it-int4.litertlm --input_prompt='\"'\"'Transcript: And so my fella\nStatement: the transcript ends with fella. Is this statement true? Reply exactly with yes or no.'\"'\"' --max_num_tokens=64 --max_output_tokens=4 --expected_output=yes'\nSee log: docs/reports/gemma1b_large_voice_probe_live_20260319_seq1/logs/scheduler_gemma1b_large_voice_only/step-001-voice-cold/oracle/voice-assistant-cpu-large/voice-assistant-cpu-large_gemma_primary.log",
+          "executed_preloads": [],
+          "fallback_reason": "Phase-ownership bank had no matching manifest family for the current workload/state regime; scheduler retained the full feasible set.",
+          "hot_stage_ids_after": [],
+          "mean_power_mw": null,
+          "measured_latency_ms": 0.0,
+          "oracle_best_latency_ms": null,
+          "oracle_best_manifest_id": null,
+          "planned_evictions": [
+            "whisper.cpu"
+          ],
+          "planned_preloads": [],
+          "predicted_latency_ms": 3167.5908,
+          "predicted_warm_stage_ids_after": [
+            "gemma1b.cpu"
+          ],
+          "prediction_error_ms": 3167.5908,
+          "preload_results": [],
+          "preload_skip_reason": null,
+          "preload_total_latency_ms": 0.0,
+          "queue_depth": 1,
+          "regret_ms": null,
+          "selected_bundle_kind": "resident_set",
+          "selected_estimate": {
+            "evidence_sources": [
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/benchmarks/stt_matrix_20260315/logs/whisperkit_cpu_connected_strict_20260315.log",
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/litert_matrix_20260315_status_workspace.md"
+            ],
+            "fully_calibrated": true,
+            "peak_memory_mb": 1864.7,
+            "quality_score": 0.8556,
+            "total_latency_ms": 3167.5908,
+            "total_transfer_mb": 4.0
+          },
+          "selected_manifest_id": "voice-assistant-cpu-large",
+          "selected_manifest_metadata": {
+            "cache_scheduler_terms": {
+              "base_total_latency_ms": 3167.5908,
+              "future_cache_benefit_ms": 521.232,
+              "memory_pressure_cost_ms": 0.0,
+              "objective_ms": 2646.3588,
+              "profile_benefit_ms": 0.0
+            },
+            "phase_ownership_gate": {
+              "applied": true,
+              "fallback_reason": "Phase-ownership bank had no matching manifest family for the current workload/state regime; scheduler retained the full feasible set.",
+              "headline_speedup": 2.28613335409497,
+              "matched_manifest_ids": [],
+              "ownership_class": "heterogeneous",
+              "state_regime": "cold_cache",
+              "winner_backend_family": "heterogeneous_cpu_npu",
+              "winner_manifest_id": "voice-assistant-hybrid-small"
+            },
+            "policy": "static_quality",
+            "resident_decisions": {
+              "gemma1b.cpu": {
+                "age_pressure_cost_ms": 0.0,
+                "future_cache_benefit_ms": 508.882,
+                "keep_resident": true,
+                "lease_action": "hold",
+                "lease_age_ms": 0.0,
+                "lease_decay_factor": 1.0,
+                "lease_horizon_requests": 2,
+                "lease_margin_ms": 500.882,
+                "lease_state": "cold_start",
+                "memory_pressure_cost_ms": 0.0,
+                "pressure_cost_ms": 8.0,
+                "queue_pressure_cost_ms": 0.0,
+                "queue_repeat_bonus_ms": 84.397,
+                "queue_repeat_density": 1.0,
+                "reuse_density": 0.5,
+                "reuse_span_requests": 0,
+                "thermal_pressure_cost_ms": 8.0,
+                "warm_value_ms": 1687.94
+              },
+              "whisper.cpu": {
+                "age_pressure_cost_ms": 0.0,
+                "future_cache_benefit_ms": 12.35,
+                "keep_resident": false,
+                "lease_action": "evict",
+                "lease_age_ms": 0.0,
+                "lease_decay_factor": 1.0,
+                "lease_horizon_requests": 1,
+                "lease_margin_ms": 4.35,
+                "lease_state": "cold_start",
+                "memory_pressure_cost_ms": 0.0,
+                "pressure_cost_ms": 8.0,
+                "queue_pressure_cost_ms": 0.0,
+                "queue_repeat_bonus_ms": 12.35,
+                "queue_repeat_density": 1.0,
+                "reuse_density": 0.5,
+                "reuse_span_requests": 0,
+                "thermal_pressure_cost_ms": 8.0,
+                "warm_value_ms": 247.0
+              }
+            },
+            "sparse_profile_gate": {
+              "exact_winner_match_rate": 1.0,
+              "full_profile_family_count": 21,
+              "profile_family_reduction_ratio": 7.0,
+              "sparse_profile_family_count": 3,
+              "sparse_profile_ids": [
+                "doc_modeled_cache_hot",
+                "measured_cpu_cache_warm",
+                "measured_npu_vtcm_8mb"
+              ]
+            },
+            "stage_tuning": {}
+          },
+          "selected_policy_mode": "scheduler",
+          "selected_resident_decisions": {
+            "gemma1b.cpu": {
+              "age_pressure_cost_ms": 0.0,
+              "future_cache_benefit_ms": 508.882,
+              "keep_resident": true,
+              "lease_action": "hold",
+              "lease_age_ms": 0.0,
+              "lease_decay_factor": 1.0,
+              "lease_horizon_requests": 2,
+              "lease_margin_ms": 500.882,
+              "lease_state": "cold_start",
+              "memory_pressure_cost_ms": 0.0,
+              "pressure_cost_ms": 8.0,
+              "queue_pressure_cost_ms": 0.0,
+              "queue_repeat_bonus_ms": 84.397,
+              "queue_repeat_density": 1.0,
+              "reuse_density": 0.5,
+              "reuse_span_requests": 0,
+              "thermal_pressure_cost_ms": 8.0,
+              "warm_value_ms": 1687.94
+            },
+            "whisper.cpu": {
+              "age_pressure_cost_ms": 0.0,
+              "future_cache_benefit_ms": 12.35,
+              "keep_resident": false,
+              "lease_action": "evict",
+              "lease_age_ms": 0.0,
+              "lease_decay_factor": 1.0,
+              "lease_horizon_requests": 1,
+              "lease_margin_ms": 4.35,
+              "lease_state": "cold_start",
+              "memory_pressure_cost_ms": 0.0,
+              "pressure_cost_ms": 8.0,
+              "queue_pressure_cost_ms": 0.0,
+              "queue_repeat_bonus_ms": 12.35,
+              "queue_repeat_density": 1.0,
+              "reuse_density": 0.5,
+              "reuse_span_requests": 0,
+              "thermal_pressure_cost_ms": 8.0,
+              "warm_value_ms": 247.0
+            }
+          },
+          "skipped_preloads": [],
+          "status": "error",
+          "step_id": "step-001-voice-cold",
+          "thermal_headroom": 0.8,
+          "tracked_hot_stage_ids_before": [],
+          "upcoming_stage_ids": [
+            "whisper.cpu",
+            "gemma1b.cpu"
+          ],
+          "warm_stage_states_after": [],
+          "workload_id": "voice_assistant"
+        }
+      ],
+      "total_latency_ms": 0.0,
+      "total_regret_ms": 0.0
+    },
+    {
+      "cache_aware": true,
+      "description": "Current retained voice winner.",
+      "failed_step_id": null,
+      "failure_reason": null,
+      "policy_id": "static_retained_voice",
+      "selection_mode": "static",
+      "status": "pass",
+      "step_count": 3,
+      "steps": [
+        {
+          "effective_hot_stage_ids_before": [],
+          "effective_warm_stage_states_before": [],
+          "energy_available": false,
+          "energy_mj": null,
+          "error": null,
+          "executed_preloads": [],
+          "fallback_reason": null,
+          "hot_stage_ids_after": [
+            "gemma270.npu"
+          ],
+          "mean_power_mw": null,
+          "measured_latency_ms": 667.739,
+          "oracle_best_latency_ms": 667.739,
+          "oracle_best_manifest_id": "voice-assistant-hybrid-small",
+          "planned_evictions": [],
+          "planned_preloads": [],
+          "predicted_latency_ms": 696.864,
+          "predicted_warm_stage_ids_after": [],
+          "prediction_error_ms": 29.125,
+          "preload_results": [],
+          "preload_skip_reason": null,
+          "preload_total_latency_ms": 0.0,
+          "queue_depth": 1,
+          "regret_ms": 0.0,
+          "selected_bundle_kind": "serial",
+          "selected_estimate": {
+            "evidence_sources": [
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/benchmarks/stt_matrix_20260315/logs/whisperkit_cpu_connected_strict_20260315.log",
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/litert_matrix_20260315_status_workspace.md"
+            ],
+            "fully_calibrated": true,
+            "peak_memory_mb": 833.0,
+            "quality_score": 0.8556,
+            "total_latency_ms": 696.864,
+            "total_transfer_mb": 4.0
+          },
+          "selected_manifest_id": "voice-assistant-hybrid-small",
+          "selected_manifest_metadata": {
+            "policy": "support_aware"
+          },
+          "selected_policy_mode": "static",
+          "selected_resident_decisions": {},
+          "skipped_preloads": [],
+          "status": "pass",
+          "step_id": "step-001-voice-cold",
+          "thermal_headroom": 0.8,
+          "tracked_hot_stage_ids_before": [],
+          "upcoming_stage_ids": [
+            "whisper.cpu",
+            "gemma270.npu"
+          ],
+          "warm_stage_states_after": [
+            {
+              "memory_mb": null,
+              "residency_age_ms": 0.0,
+              "stage_id": "gemma270.npu",
+              "warm_state": "warm_resident"
+            }
+          ],
+          "workload_id": "voice_assistant"
+        },
+        {
+          "effective_hot_stage_ids_before": [
+            "gemma270.npu"
+          ],
+          "effective_warm_stage_states_before": [
+            {
+              "memory_mb": null,
+              "residency_age_ms": 667.739,
+              "stage_id": "gemma270.npu",
+              "warm_state": "warm_resident"
+            }
+          ],
+          "energy_available": false,
+          "energy_mj": null,
+          "error": null,
+          "executed_preloads": [],
+          "fallback_reason": null,
+          "hot_stage_ids_after": [
+            "gemma270.npu"
+          ],
+          "mean_power_mw": null,
+          "measured_latency_ms": 670.048,
+          "oracle_best_latency_ms": 670.048,
+          "oracle_best_manifest_id": "voice-assistant-hybrid-small",
+          "planned_evictions": [],
+          "planned_preloads": [],
+          "predicted_latency_ms": 676.864,
+          "predicted_warm_stage_ids_after": [],
+          "prediction_error_ms": 6.816000000000031,
+          "preload_results": [],
+          "preload_skip_reason": null,
+          "preload_total_latency_ms": 0.0,
+          "queue_depth": 1,
+          "regret_ms": 0.0,
+          "selected_bundle_kind": "serial",
+          "selected_estimate": {
+            "evidence_sources": [
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/benchmarks/stt_matrix_20260315/logs/whisperkit_cpu_connected_strict_20260315.log",
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/litert_matrix_20260315_status_workspace.md"
+            ],
+            "fully_calibrated": true,
+            "peak_memory_mb": 833.0,
+            "quality_score": 0.8556,
+            "total_latency_ms": 676.864,
+            "total_transfer_mb": 4.0
+          },
+          "selected_manifest_id": "voice-assistant-hybrid-small",
+          "selected_manifest_metadata": {
+            "policy": "support_aware"
+          },
+          "selected_policy_mode": "static",
+          "selected_resident_decisions": {},
+          "skipped_preloads": [],
+          "status": "pass",
+          "step_id": "step-002-voice-repeat",
+          "thermal_headroom": 0.8,
+          "tracked_hot_stage_ids_before": [
+            "gemma270.npu"
+          ],
+          "upcoming_stage_ids": [
+            "whisper.cpu",
+            "gemma270.npu"
+          ],
+          "warm_stage_states_after": [
+            {
+              "memory_mb": null,
+              "residency_age_ms": 0.0,
+              "stage_id": "gemma270.npu",
+              "warm_state": "warm_resident"
+            }
+          ],
+          "workload_id": "voice_assistant"
+        },
+        {
+          "effective_hot_stage_ids_before": [
+            "gemma270.npu"
+          ],
+          "effective_warm_stage_states_before": [
+            {
+              "memory_mb": null,
+              "residency_age_ms": 670.048,
+              "stage_id": "gemma270.npu",
+              "warm_state": "warm_resident"
+            }
+          ],
+          "energy_available": false,
+          "energy_mj": null,
+          "error": null,
+          "executed_preloads": [],
+          "fallback_reason": null,
+          "hot_stage_ids_after": [
+            "gemma270.npu"
+          ],
+          "mean_power_mw": null,
+          "measured_latency_ms": 655.115,
+          "oracle_best_latency_ms": 655.115,
+          "oracle_best_manifest_id": "voice-assistant-hybrid-small",
+          "planned_evictions": [],
+          "planned_preloads": [],
+          "predicted_latency_ms": 676.864,
+          "predicted_warm_stage_ids_after": [],
+          "prediction_error_ms": 21.749000000000024,
+          "preload_results": [],
+          "preload_skip_reason": null,
+          "preload_total_latency_ms": 0.0,
+          "queue_depth": 1,
+          "regret_ms": 0.0,
+          "selected_bundle_kind": "serial",
+          "selected_estimate": {
+            "evidence_sources": [
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/benchmarks/stt_matrix_20260315/logs/whisperkit_cpu_connected_strict_20260315.log",
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/litert_matrix_20260315_status_workspace.md"
+            ],
+            "fully_calibrated": true,
+            "peak_memory_mb": 833.0,
+            "quality_score": 0.8556,
+            "total_latency_ms": 676.864,
+            "total_transfer_mb": 4.0
+          },
+          "selected_manifest_id": "voice-assistant-hybrid-small",
+          "selected_manifest_metadata": {
+            "policy": "support_aware"
+          },
+          "selected_policy_mode": "static",
+          "selected_resident_decisions": {},
+          "skipped_preloads": [],
+          "status": "pass",
+          "step_id": "step-003-voice-repeat",
+          "thermal_headroom": 0.8,
+          "tracked_hot_stage_ids_before": [
+            "gemma270.npu"
+          ],
+          "upcoming_stage_ids": [],
+          "warm_stage_states_after": [
+            {
+              "memory_mb": null,
+              "residency_age_ms": 0.0,
+              "stage_id": "gemma270.npu",
+              "warm_state": "warm_resident"
+            }
+          ],
+          "workload_id": "voice_assistant"
+        }
+      ],
+      "total_latency_ms": 1992.902,
+      "total_regret_ms": 0.0
+    },
+    {
+      "cache_aware": true,
+      "description": "Large Gemma1B NPU voice lane probe.",
+      "failed_step_id": "step-001-voice-cold",
+      "failure_reason": "Policy static_large_gemma1b_npu selected manifest voice-assistant-npu-large for step step-001-voice-cold, and the device run failed with status error: Command failed with rc=134: adb shell 'cd /data/local/tmp/graphpilot_edge && export LD_LIBRARY_PATH=/data/local/tmp/litert_matrix_20260314/bin:/data/local/tmp/litert_matrix_20260314/runtime_clean/dispatch_libs && export ADSP_LIBRARY_PATH='\"'\"'/data/local/tmp/litert_matrix_20260314/runtime_clean/hexagon-v79;/vendor/dsp/cdsp;/vendor/lib/rfsa/adsp;/system/lib/rfsa/adsp;/system/vendor/lib/rfsa/adsp;/dsp'\"'\"' && export LITERT_LM_EVENT_MODE=1 && export LITERT_LM_NPU_AUX_BACKEND=cpu && export LITERT_LM_NPU_EMBEDDER_BACKEND=cpu && export LITERT_LM_DISABLE_PROMPT_EMBEDDING_LOOKUP_MANAGER=1 && /data/local/tmp/litert_matrix_20260314/bin/litert_lm_advanced_main --backend=npu --model_path=/data/local/tmp/graphpilot_edge/Gemma3-1B-IT_q4_ekv1280_sm8750.litertlm --litert_dispatch_lib_dir=/data/local/tmp/litert_matrix_20260314/runtime_clean/dispatch_libs --input_prompt='\"'\"'Transcript: And so my fella\nStatement: the transcript ends with fella. Is this statement true? Reply exactly with yes or no.'\"'\"' --max_num_tokens=64 --max_output_tokens=4 --expected_output=yes'\nSee log: docs/reports/gemma1b_large_voice_probe_live_20260319_seq1/logs/static_large_gemma1b_npu/step-001-voice-cold/oracle/voice-assistant-npu-large/voice-assistant-npu-large_gemma_primary.log",
+      "policy_id": "static_large_gemma1b_npu",
+      "selection_mode": "static",
+      "status": "fail",
+      "step_count": 1,
+      "steps": [
+        {
+          "effective_hot_stage_ids_before": [],
+          "effective_warm_stage_states_before": [],
+          "energy_available": false,
+          "energy_mj": null,
+          "error": "Command failed with rc=134: adb shell 'cd /data/local/tmp/graphpilot_edge && export LD_LIBRARY_PATH=/data/local/tmp/litert_matrix_20260314/bin:/data/local/tmp/litert_matrix_20260314/runtime_clean/dispatch_libs && export ADSP_LIBRARY_PATH='\"'\"'/data/local/tmp/litert_matrix_20260314/runtime_clean/hexagon-v79;/vendor/dsp/cdsp;/vendor/lib/rfsa/adsp;/system/lib/rfsa/adsp;/system/vendor/lib/rfsa/adsp;/dsp'\"'\"' && export LITERT_LM_EVENT_MODE=1 && export LITERT_LM_NPU_AUX_BACKEND=cpu && export LITERT_LM_NPU_EMBEDDER_BACKEND=cpu && export LITERT_LM_DISABLE_PROMPT_EMBEDDING_LOOKUP_MANAGER=1 && /data/local/tmp/litert_matrix_20260314/bin/litert_lm_advanced_main --backend=npu --model_path=/data/local/tmp/graphpilot_edge/Gemma3-1B-IT_q4_ekv1280_sm8750.litertlm --litert_dispatch_lib_dir=/data/local/tmp/litert_matrix_20260314/runtime_clean/dispatch_libs --input_prompt='\"'\"'Transcript: And so my fella\nStatement: the transcript ends with fella. Is this statement true? Reply exactly with yes or no.'\"'\"' --max_num_tokens=64 --max_output_tokens=4 --expected_output=yes'\nSee log: docs/reports/gemma1b_large_voice_probe_live_20260319_seq1/logs/static_large_gemma1b_npu/step-001-voice-cold/oracle/voice-assistant-npu-large/voice-assistant-npu-large_gemma_primary.log",
+          "executed_preloads": [],
+          "fallback_reason": null,
+          "hot_stage_ids_after": [],
+          "mean_power_mw": null,
+          "measured_latency_ms": 0.0,
+          "oracle_best_latency_ms": 666.87,
+          "oracle_best_manifest_id": "voice-assistant-hybrid-small",
+          "planned_evictions": [],
+          "planned_preloads": [],
+          "predicted_latency_ms": 4758.787,
+          "predicted_warm_stage_ids_after": [],
+          "prediction_error_ms": 4758.787,
+          "preload_results": [],
+          "preload_skip_reason": null,
+          "preload_total_latency_ms": 0.0,
+          "queue_depth": 1,
+          "regret_ms": null,
+          "selected_bundle_kind": "serial",
+          "selected_estimate": {
+            "evidence_sources": [
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/benchmarks/stt_matrix_20260315/logs/whisperkit_npu_connected_strict_20260315.log",
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/litert_matrix_20260315_status_workspace.md"
+            ],
+            "fully_calibrated": true,
+            "peak_memory_mb": 833.0,
+            "quality_score": 0.8556,
+            "total_latency_ms": 4758.787,
+            "total_transfer_mb": 4.0
+          },
+          "selected_manifest_id": "voice-assistant-npu-large",
+          "selected_manifest_metadata": {
+            "policy": "quality_first"
+          },
+          "selected_policy_mode": "static",
+          "selected_resident_decisions": {},
+          "skipped_preloads": [],
+          "status": "error",
+          "step_id": "step-001-voice-cold",
+          "thermal_headroom": 0.8,
+          "tracked_hot_stage_ids_before": [],
+          "upcoming_stage_ids": [
+            "whisper.npu",
+            "gemma1b.npu"
+          ],
+          "warm_stage_states_after": [],
+          "workload_id": "voice_assistant"
+        }
+      ],
+      "total_latency_ms": 0.0,
+      "total_regret_ms": 0.0
+    },
+    {
+      "cache_aware": true,
+      "description": "Large Gemma1B CPU voice lane probe.",
+      "failed_step_id": "step-001-voice-cold",
+      "failure_reason": "Policy static_large_gemma1b_cpu selected manifest voice-assistant-cpu-large for step step-001-voice-cold, and the device run failed with status error: Command failed with rc=134: adb shell 'cd /data/local/tmp/graphpilot_edge && export LD_LIBRARY_PATH=/data/local/tmp/graphpilot_edge:/data/local/tmp/litert_matrix_20260314/runtime_clean/dispatch_libs && export LITERT_LM_EVENT_MODE=1 && ./litert_lm_advanced_main --backend=cpu --model_path=/data/local/tmp/graphpilot_edge/gemma3-1b-it-int4.litertlm --input_prompt='\"'\"'Transcript: And so my fella\nStatement: the transcript ends with fella. Is this statement true? Reply exactly with yes or no.'\"'\"' --max_num_tokens=64 --max_output_tokens=4 --expected_output=yes'\nSee log: docs/reports/gemma1b_large_voice_probe_live_20260319_seq1/logs/static_large_gemma1b_cpu/step-001-voice-cold/oracle/voice-assistant-cpu-large/voice-assistant-cpu-large_gemma_primary.log",
+      "policy_id": "static_large_gemma1b_cpu",
+      "selection_mode": "static",
+      "status": "fail",
+      "step_count": 1,
+      "steps": [
+        {
+          "effective_hot_stage_ids_before": [],
+          "effective_warm_stage_states_before": [],
+          "energy_available": false,
+          "energy_mj": null,
+          "error": "Command failed with rc=134: adb shell 'cd /data/local/tmp/graphpilot_edge && export LD_LIBRARY_PATH=/data/local/tmp/graphpilot_edge:/data/local/tmp/litert_matrix_20260314/runtime_clean/dispatch_libs && export LITERT_LM_EVENT_MODE=1 && ./litert_lm_advanced_main --backend=cpu --model_path=/data/local/tmp/graphpilot_edge/gemma3-1b-it-int4.litertlm --input_prompt='\"'\"'Transcript: And so my fella\nStatement: the transcript ends with fella. Is this statement true? Reply exactly with yes or no.'\"'\"' --max_num_tokens=64 --max_output_tokens=4 --expected_output=yes'\nSee log: docs/reports/gemma1b_large_voice_probe_live_20260319_seq1/logs/static_large_gemma1b_cpu/step-001-voice-cold/oracle/voice-assistant-cpu-large/voice-assistant-cpu-large_gemma_primary.log",
+          "executed_preloads": [],
+          "fallback_reason": null,
+          "hot_stage_ids_after": [],
+          "mean_power_mw": null,
+          "measured_latency_ms": 0.0,
+          "oracle_best_latency_ms": 666.779,
+          "oracle_best_manifest_id": "voice-assistant-hybrid-small",
+          "planned_evictions": [],
+          "planned_preloads": [],
+          "predicted_latency_ms": 3167.5908,
+          "predicted_warm_stage_ids_after": [],
+          "prediction_error_ms": 3167.5908,
+          "preload_results": [],
+          "preload_skip_reason": null,
+          "preload_total_latency_ms": 0.0,
+          "queue_depth": 1,
+          "regret_ms": null,
+          "selected_bundle_kind": "serial",
+          "selected_estimate": {
+            "evidence_sources": [
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/benchmarks/stt_matrix_20260315/logs/whisperkit_cpu_connected_strict_20260315.log",
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/litert_matrix_20260315_status_workspace.md"
+            ],
+            "fully_calibrated": true,
+            "peak_memory_mb": 1864.7,
+            "quality_score": 0.8556,
+            "total_latency_ms": 3167.5908,
+            "total_transfer_mb": 4.0
+          },
+          "selected_manifest_id": "voice-assistant-cpu-large",
+          "selected_manifest_metadata": {
+            "policy": "static_quality"
+          },
+          "selected_policy_mode": "static",
+          "selected_resident_decisions": {},
+          "skipped_preloads": [],
+          "status": "error",
+          "step_id": "step-001-voice-cold",
+          "thermal_headroom": 0.8,
+          "tracked_hot_stage_ids_before": [],
+          "upcoming_stage_ids": [
+            "whisper.cpu",
+            "gemma1b.cpu"
+          ],
+          "warm_stage_states_after": [],
+          "workload_id": "voice_assistant"
+        }
+      ],
+      "total_latency_ms": 0.0,
+      "total_regret_ms": 0.0
+    }
+  ],
+  "policy_count": 4,
+  "status": "pass",
+  "stream_length": 3
+}

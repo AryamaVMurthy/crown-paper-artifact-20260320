@@ -1,0 +1,180 @@
+{
+  "row_count": 12,
+  "rows": [
+    {
+      "latency_spread_ms": 25.61973000609214,
+      "max_latency_ms": 11420.852383013467,
+      "mean_latency_ms": 11410.147512333724,
+      "min_latency_ms": 11395.232653007375,
+      "policy_id": "scheduler_support_cache_aware",
+      "repeat_count": 3,
+      "selected_manifest_id": "multimodal-rag-mixed-cpu",
+      "stable_selected_manifest": true,
+      "step_id": "step-001-rag-cold",
+      "workload_id": "multimodal_rag"
+    },
+    {
+      "latency_spread_ms": 40.7219179905951,
+      "max_latency_ms": 7901.998118002666,
+      "mean_latency_ms": 7879.786900331965,
+      "min_latency_ms": 7861.276200012071,
+      "policy_id": "scheduler_support_cache_aware",
+      "repeat_count": 3,
+      "selected_manifest_id": "vlm-one-shot-cpu-small",
+      "stable_selected_manifest": true,
+      "step_id": "step-002-vlm-after-rag",
+      "workload_id": "vlm_one_shot"
+    },
+    {
+      "latency_spread_ms": 27.782000000000153,
+      "max_latency_ms": 1313.815,
+      "mean_latency_ms": 1295.761,
+      "min_latency_ms": 1286.033,
+      "policy_id": "scheduler_support_cache_aware",
+      "repeat_count": 3,
+      "selected_manifest_id": "voice-assistant-hybrid-small",
+      "stable_selected_manifest": true,
+      "step_id": "step-003-voice-after-vlm",
+      "workload_id": "voice_assistant"
+    },
+    {
+      "latency_spread_ms": 63.46102003590204,
+      "max_latency_ms": 7967.172933014808,
+      "mean_latency_ms": 7935.407177331702,
+      "min_latency_ms": 7903.711912978906,
+      "policy_id": "scheduler_support_cache_aware",
+      "repeat_count": 3,
+      "selected_manifest_id": "vlm-one-shot-cpu-small",
+      "stable_selected_manifest": true,
+      "step_id": "step-004-vlm-repeat",
+      "workload_id": "vlm_one_shot"
+    },
+    {
+      "latency_spread_ms": 23.324260972634875,
+      "max_latency_ms": 11443.58079597363,
+      "mean_latency_ms": 11429.634514658675,
+      "min_latency_ms": 11420.256535000995,
+      "policy_id": "scheduler_support_warmset_budgeted",
+      "repeat_count": 3,
+      "selected_manifest_id": "multimodal-rag-mixed-cpu",
+      "stable_selected_manifest": true,
+      "step_id": "step-001-rag-cold",
+      "workload_id": "multimodal_rag"
+    },
+    {
+      "latency_spread_ms": 103.95981400506571,
+      "max_latency_ms": 7963.1433130125515,
+      "mean_latency_ms": 7896.830121666426,
+      "min_latency_ms": 7859.183499007486,
+      "policy_id": "scheduler_support_warmset_budgeted",
+      "repeat_count": 3,
+      "selected_manifest_id": "vlm-one-shot-cpu-small",
+      "stable_selected_manifest": true,
+      "step_id": "step-002-vlm-after-rag",
+      "workload_id": "vlm_one_shot"
+    },
+    {
+      "latency_spread_ms": 10.09199999999987,
+      "max_latency_ms": 1298.166,
+      "mean_latency_ms": 1294.1316666666667,
+      "min_latency_ms": 1288.074,
+      "policy_id": "scheduler_support_warmset_budgeted",
+      "repeat_count": 3,
+      "selected_manifest_id": "voice-assistant-hybrid-small",
+      "stable_selected_manifest": true,
+      "step_id": "step-003-voice-after-vlm",
+      "workload_id": "voice_assistant"
+    },
+    {
+      "latency_spread_ms": 35.150688025169075,
+      "max_latency_ms": 7955.7699100114405,
+      "mean_latency_ms": 7934.593200673892,
+      "min_latency_ms": 7920.619221986271,
+      "policy_id": "scheduler_support_warmset_budgeted",
+      "repeat_count": 3,
+      "selected_manifest_id": "vlm-one-shot-cpu-small",
+      "stable_selected_manifest": true,
+      "step_id": "step-004-vlm-repeat",
+      "workload_id": "vlm_one_shot"
+    },
+    {
+      "latency_spread_ms": 7.112707999800477,
+      "max_latency_ms": 11393.246488004848,
+      "mean_latency_ms": 11389.486493009914,
+      "min_latency_ms": 11386.133780005048,
+      "policy_id": "scheduler_support_warmset_preload",
+      "repeat_count": 3,
+      "selected_manifest_id": "multimodal-rag-mixed-cpu",
+      "stable_selected_manifest": true,
+      "step_id": "step-001-rag-cold",
+      "workload_id": "multimodal_rag"
+    },
+    {
+      "latency_spread_ms": 131.4267489942722,
+      "max_latency_ms": 7925.2247939875815,
+      "mean_latency_ms": 7880.302299658069,
+      "min_latency_ms": 7793.798044993309,
+      "policy_id": "scheduler_support_warmset_preload",
+      "repeat_count": 3,
+      "selected_manifest_id": "vlm-one-shot-cpu-small",
+      "stable_selected_manifest": true,
+      "step_id": "step-002-vlm-after-rag",
+      "workload_id": "vlm_one_shot"
+    },
+    {
+      "latency_spread_ms": 25.420000000000073,
+      "max_latency_ms": 1305.775,
+      "mean_latency_ms": 1296.4516666666666,
+      "min_latency_ms": 1280.355,
+      "policy_id": "scheduler_support_warmset_preload",
+      "repeat_count": 3,
+      "selected_manifest_id": "voice-assistant-hybrid-small",
+      "stable_selected_manifest": true,
+      "step_id": "step-003-voice-after-vlm",
+      "workload_id": "voice_assistant"
+    },
+    {
+      "latency_spread_ms": 34.08519900403917,
+      "max_latency_ms": 7936.257296008989,
+      "mean_latency_ms": 7917.226798007808,
+      "min_latency_ms": 7902.17209700495,
+      "policy_id": "scheduler_support_warmset_preload",
+      "repeat_count": 3,
+      "selected_manifest_id": "vlm-one-shot-cpu-small",
+      "stable_selected_manifest": true,
+      "step_id": "step-004-vlm-repeat",
+      "workload_id": "vlm_one_shot"
+    }
+  ],
+  "status": "pass",
+  "summary": {
+    "policy_count": 3,
+    "reference_policy": "scheduler_support_cache_aware",
+    "reference_step_count": 4,
+    "reference_steps_all_stable": true,
+    "repeat_count": 3,
+    "summary_by_policy": [
+      {
+        "all_step_manifests_stable": true,
+        "pass_rate": 1.0,
+        "policy_id": "scheduler_support_cache_aware",
+        "total_latency_spread_ms": 24.922899999997753,
+        "total_mean_latency_ms": 28521.1026
+      },
+      {
+        "all_step_manifests_stable": true,
+        "pass_rate": 1.0,
+        "policy_id": "scheduler_support_warmset_budgeted",
+        "total_latency_spread_ms": 88.51870000000054,
+        "total_mean_latency_ms": 28555.189499999997
+      },
+      {
+        "all_step_manifests_stable": true,
+        "pass_rate": 1.0,
+        "policy_id": "scheduler_support_warmset_preload",
+        "total_latency_spread_ms": 112.63739999999962,
+        "total_mean_latency_ms": 37729.627466666665
+      }
+    ]
+  }
+}

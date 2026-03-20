@@ -1,0 +1,7 @@
+evidence_note,headline_speedup,ownership_class,state_regime,winner_backend_family,winner_manifest_id,workload_id
+retained live baseline suite,1.0,homogeneous,cold_cache,cpu,vlm-one-shot-cpu-small,vlm_one_shot
+retained live baseline suite,2.28613335409497,heterogeneous,cold_cache,heterogeneous_cpu_npu,voice-assistant-hybrid-small,voice_assistant
+retained live baseline suite,1.267771160437528,heterogeneous,cold_cache,heterogeneous_npu_cpu_npu,multimodal-rag-mixed-cpu,multimodal_rag
+FastVLM warm-state study,1.001867443390081,homogeneous,warm_cache,npu_only,vlm-one-shot-npu-small,vlm_one_shot
+FastVLM true-reset study,1.0,homogeneous,true_reset,npu_only,vlm-one-shot-npu-small,vlm_one_shot
+Resident-window optimization surface; best at 64 requests with 8 CPU threads,16.050009211767804,homogeneous,warm_resident,cpu,gemma1b.cpu.resident_window,gemma1b_cpu_resident_window

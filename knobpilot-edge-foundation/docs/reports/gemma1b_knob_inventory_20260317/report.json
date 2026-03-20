@@ -1,0 +1,185 @@
+{
+  "rows": [
+    {
+      "category": "cpu_threads",
+      "knob_name": "thread_count",
+      "knob_value": 1,
+      "latency_ms": 6366.412000992568,
+      "report_path": "docs/reports/gemma1b_cpu_thread_sweep_20260317/report.json",
+      "status": "pass"
+    },
+    {
+      "category": "cpu_threads",
+      "knob_name": "thread_count",
+      "knob_value": 2,
+      "latency_ms": 1948.1751290149987,
+      "report_path": "docs/reports/gemma1b_cpu_thread_sweep_20260317/report.json",
+      "status": "pass"
+    },
+    {
+      "category": "cpu_threads",
+      "knob_name": "thread_count",
+      "knob_value": 4,
+      "latency_ms": 1707.8573379840236,
+      "report_path": "docs/reports/gemma1b_cpu_thread_sweep_20260317/report.json",
+      "status": "pass"
+    },
+    {
+      "category": "cpu_threads",
+      "knob_name": "thread_count",
+      "knob_value": 8,
+      "latency_ms": 1699.426631006645,
+      "report_path": "docs/reports/gemma1b_cpu_thread_sweep_20260317/report.json",
+      "status": "pass"
+    },
+    {
+      "category": "cpu_cache",
+      "knob_name": "cache_state",
+      "knob_value": "nocache",
+      "latency_ms": 11986.00898499717,
+      "report_path": "docs/reports/gemma1b_cpu_cache_sweep_20260317/report.json",
+      "status": "pass"
+    },
+    {
+      "category": "cpu_cache",
+      "knob_name": "cache_state",
+      "knob_value": "cold_cache",
+      "latency_ms": 2777.649105992168,
+      "report_path": "docs/reports/gemma1b_cpu_cache_sweep_20260317/report.json",
+      "status": "pass"
+    },
+    {
+      "category": "cpu_cache",
+      "knob_name": "cache_state",
+      "knob_value": "warm_cache",
+      "latency_ms": 1428.670499008149,
+      "report_path": "docs/reports/gemma1b_cpu_cache_sweep_20260317/report.json",
+      "status": "pass"
+    },
+    {
+      "category": "npu_cache",
+      "knob_name": "cache_state",
+      "knob_value": "nocache",
+      "latency_ms": 64.442,
+      "report_path": "docs/reports/gemma1b_npu_cache_sweep_20260317/report.json",
+      "status": "pass"
+    },
+    {
+      "category": "npu_cache",
+      "knob_name": "cache_state",
+      "knob_value": "cold_cache",
+      "latency_ms": 63.181,
+      "report_path": "docs/reports/gemma1b_npu_cache_sweep_20260317/report.json",
+      "status": "pass"
+    },
+    {
+      "category": "npu_cache",
+      "knob_name": "cache_state",
+      "knob_value": "warm_cache",
+      "latency_ms": 61.734,
+      "report_path": "docs/reports/gemma1b_npu_cache_sweep_20260317/report.json",
+      "status": "pass"
+    },
+    {
+      "category": "npu_vtcm",
+      "knob_name": "vtcm_size_mb",
+      "knob_value": 0,
+      "latency_ms": 93.176,
+      "report_path": "docs/reports/gemma1b_npu_vtcm_sweep_20260317/report.json",
+      "status": "pass"
+    },
+    {
+      "category": "npu_vtcm",
+      "knob_name": "vtcm_size_mb",
+      "knob_value": 2,
+      "latency_ms": 75.623,
+      "report_path": "docs/reports/gemma1b_npu_vtcm_sweep_20260317/report.json",
+      "status": "pass"
+    },
+    {
+      "category": "npu_vtcm",
+      "knob_name": "vtcm_size_mb",
+      "knob_value": 4,
+      "latency_ms": 81.136,
+      "report_path": "docs/reports/gemma1b_npu_vtcm_sweep_20260317/report.json",
+      "status": "pass"
+    },
+    {
+      "category": "npu_vtcm",
+      "knob_name": "vtcm_size_mb",
+      "knob_value": 8,
+      "latency_ms": 72.496,
+      "report_path": "docs/reports/gemma1b_npu_vtcm_sweep_20260317/report.json",
+      "status": "pass"
+    },
+    {
+      "category": "npu_hvx",
+      "knob_name": "num_hvx_threads",
+      "knob_value": 0,
+      "latency_ms": 74.178,
+      "report_path": "docs/reports/gemma1b_npu_hvx_sweep_20260317/report.json",
+      "status": "pass"
+    },
+    {
+      "category": "npu_hvx",
+      "knob_name": "num_hvx_threads",
+      "knob_value": 1,
+      "latency_ms": 76.193,
+      "report_path": "docs/reports/gemma1b_npu_hvx_sweep_20260317/report.json",
+      "status": "pass"
+    },
+    {
+      "category": "npu_hvx",
+      "knob_name": "num_hvx_threads",
+      "knob_value": 2,
+      "latency_ms": 78.43,
+      "report_path": "docs/reports/gemma1b_npu_hvx_sweep_20260317/report.json",
+      "status": "pass"
+    },
+    {
+      "category": "npu_hvx",
+      "knob_name": "num_hvx_threads",
+      "knob_value": 4,
+      "latency_ms": 72.646,
+      "report_path": "docs/reports/gemma1b_npu_hvx_sweep_20260317/report.json",
+      "status": "pass"
+    }
+  ],
+  "summary": [
+    {
+      "best_latency_ms": 1699.426631006645,
+      "best_speedup_vs_baseline": 3.7462117427343498,
+      "category": "cpu_threads",
+      "report_path": "docs/reports/gemma1b_cpu_thread_sweep_20260317/report.json",
+      "status": "pass"
+    },
+    {
+      "best_latency_ms": 1428.670499008149,
+      "best_speedup_vs_baseline": 8.389624474865569,
+      "category": "cpu_cache",
+      "report_path": "docs/reports/gemma1b_cpu_cache_sweep_20260317/report.json",
+      "status": "pass"
+    },
+    {
+      "best_latency_ms": 61.734,
+      "best_speedup_vs_baseline": 1.043865617001976,
+      "category": "npu_cache",
+      "report_path": "docs/reports/gemma1b_npu_cache_sweep_20260317/report.json",
+      "status": "pass"
+    },
+    {
+      "best_latency_ms": 72.496,
+      "best_speedup_vs_baseline": 1.2852571176340766,
+      "category": "npu_vtcm",
+      "report_path": "docs/reports/gemma1b_npu_vtcm_sweep_20260317/report.json",
+      "status": "pass"
+    },
+    {
+      "best_latency_ms": 72.646,
+      "best_speedup_vs_baseline": 1.0210885664730336,
+      "category": "npu_hvx",
+      "report_path": "docs/reports/gemma1b_npu_hvx_sweep_20260317/report.json",
+      "status": "pass"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+policy_id,pass_rate,oracle_flip_rate,mean_total_latency_ms,mean_total_regret_ms
+scheduler_support_cache_aware,1.0,0.8889,17801.0947,906.6542
+scheduler_support_cache_oblivious,0.6667,1.0,18097.6966,1062.918
+scheduler_support_oblivious,1.0,1.0,18342.7117,1304.6478
+static_isolated_best,1.0,1.0,18491.3065,1390.4977

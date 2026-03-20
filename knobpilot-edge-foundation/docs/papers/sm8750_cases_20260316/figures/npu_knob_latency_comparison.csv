@@ -1,0 +1,4 @@
+control,baseline_latency_ms,optimized_latency_ms,difference_ms
+Gemma1B NPU VTCM,93.176000,72.496000,20.680000
+Gemma1B NPU cache,64.442000,61.734000,2.708000
+Gemma1B NPU HVX,74.178000,72.646000,1.532000

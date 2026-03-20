@@ -1,0 +1,30 @@
+{
+  "status": "pass",
+  "total_latency_ms": 6408.580503012721,
+  "output_text": "NPU",
+  "semantic_pass": true,
+  "semantic_checks": [
+    {
+      "check_id": "caption_mentions_man",
+      "expected_output": "yes",
+      "observed_output": "yes",
+      "pass": true,
+      "log_path": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/gemma1b_rag_large_cpu_retrieval_probe_20260319/multimodal-rag-large-cpu-retrieval-probe_gemma_positive.log"
+    },
+    {
+      "check_id": "caption_mentions_dog",
+      "expected_output": "no",
+      "observed_output": "no",
+      "pass": true,
+      "log_path": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/gemma1b_rag_large_cpu_retrieval_probe_20260319/multimodal-rag-large-cpu-retrieval-probe_gemma_negative.log"
+    },
+    {
+      "check_id": "vision_encoder_hardware",
+      "expected_output": "npu",
+      "observed_output": "npu",
+      "pass": true,
+      "log_path": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/gemma1b_rag_large_cpu_retrieval_probe_20260319/multimodal-rag-large-cpu-retrieval-probe_gemma_primary.log"
+    }
+  ],
+  "retrieval_top_hit_title": "Vision pipeline note"
+}

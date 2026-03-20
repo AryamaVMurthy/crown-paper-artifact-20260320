@@ -1,0 +1,78 @@
+{
+  "source_groups": [
+    {
+      "group_id": "litert_matrix",
+      "max_latency_ape": 0.9881916901925362,
+      "mean_latency_ape": 0.7258751203601759,
+      "mean_memory_ape": 0.5474547726408432,
+      "sample_count": 6,
+      "source_family": "litert_matrix"
+    },
+    {
+      "group_id": "live_workload_proxy",
+      "max_latency_ape": 20.948780139243556,
+      "mean_latency_ape": 17.582808148075507,
+      "mean_memory_ape": "",
+      "sample_count": 2,
+      "source_family": "live_workload_proxy"
+    },
+    {
+      "group_id": "stt_matrix",
+      "max_latency_ape": 0.48822429906542053,
+      "mean_latency_ape": 0.4296645574647216,
+      "mean_memory_ape": "",
+      "sample_count": 2,
+      "source_family": "stt_matrix"
+    }
+  ],
+  "stage_groups": [
+    {
+      "group_id": "embeddinggemma",
+      "max_latency_ape": 0.9881916901925362,
+      "mean_latency_ape": 0.970685614622116,
+      "mean_memory_ape": "",
+      "sample_count": 2,
+      "source_family": "litert_matrix"
+    },
+    {
+      "group_id": "fastvlm",
+      "max_latency_ape": 20.948780139243556,
+      "mean_latency_ape": 17.582808148075507,
+      "mean_memory_ape": "",
+      "sample_count": 2,
+      "source_family": "live_workload_proxy"
+    },
+    {
+      "group_id": "gemma",
+      "max_latency_ape": 0.8651334772479534,
+      "mean_latency_ape": 0.6034698732292059,
+      "mean_memory_ape": 0.5474547726408432,
+      "sample_count": 4,
+      "source_family": "litert_matrix"
+    },
+    {
+      "group_id": "whisper",
+      "max_latency_ape": 0.48822429906542053,
+      "mean_latency_ape": 0.4296645574647216,
+      "mean_memory_ape": "",
+      "sample_count": 2,
+      "source_family": "stt_matrix"
+    }
+  ],
+  "status": "pass",
+  "summary": {
+    "comparison_count": 3,
+    "comparison_direction_preserved_count": 3,
+    "headline_conclusion": "Variant ranking is strong and scenario winners are stable, while scalar stage error is concentrated in FastVLM live-workload proxy stages and retrieval-stage modeling.",
+    "scenario_stability": {
+      "scenario_count": 4,
+      "stable_workload_count": 3,
+      "workload_count": 3
+    },
+    "stage_latency_mape": 4.038019613324152,
+    "stage_memory_mape": 0.5474547726408432,
+    "variant_best_match_rate": 1.0,
+    "variant_latency_mape": 0.1744963212824348,
+    "variant_top3_recall": 1.0
+  }
+}

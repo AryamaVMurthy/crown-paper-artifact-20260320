@@ -1,0 +1,22 @@
+{
+  "task": "gqa",
+  "questions_json": "/home/aryamavmurthy/work/Liquid_benchmarking_image tokens pruning/bench_data/gqa/questions/val_balanced_questions_quick500_local_seed42.json",
+  "images_dir": "/home/aryamavmurthy/work/Liquid_benchmarking_image tokens pruning/bench_data/gqa/images",
+  "predictions_jsonl": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/fastvlm_gqa_budget160_20260318/gqa_quick500_20260318_050502/predictions.jsonl",
+  "output_dir": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/fastvlm_gqa_budget160_20260318/gqa_quick500_20260318_050502",
+  "max_visual_tokens": 160,
+  "visual_token_pruning_strategy": "prompt_conditioned_v1",
+  "constraint_regex": "",
+  "total_scored": 50.0,
+  "correct": 25.0,
+  "accuracy": 0.5,
+  "errors": 0.0,
+  "sample_count": 50,
+  "ttft_mean_s": 0.193612,
+  "ttft_median_s": 0.1938,
+  "prefill_mean_s": 0.18297154,
+  "decode_mean_s": 0.07007442,
+  "prefill_tokens_per_s_mean": 1399.3612,
+  "decode_tokens_per_s_mean": 94.31928400000001,
+  "vision_tokens_mean": 160.0
+}

@@ -1,0 +1,54 @@
+{
+  "row_count": 4,
+  "rows": [
+    {
+      "base_latency_ms": 6390.810837002485,
+      "holdout_mean_latency_ms": 11410.147512333724,
+      "holdout_spread_ms": 25.61973000609214,
+      "refresh_delta_ms": -5.667113999172216,
+      "refresh_delta_pct": -0.08867597780175092,
+      "refresh_latency_ms": 6385.1437230033125,
+      "selected_manifest_id": "multimodal-rag-mixed-cpu",
+      "step_id": "step-001-rag-cold",
+      "workload_id": "multimodal_rag"
+    },
+    {
+      "base_latency_ms": 4968.539323002915,
+      "holdout_mean_latency_ms": 7879.786900331965,
+      "holdout_spread_ms": 40.7219179905951,
+      "refresh_delta_ms": 281.7325539945159,
+      "refresh_delta_pct": 5.670329561249013,
+      "refresh_latency_ms": 5250.271876997431,
+      "selected_manifest_id": "vlm-one-shot-cpu-small",
+      "step_id": "step-002-vlm-after-rag",
+      "workload_id": "vlm_one_shot"
+    },
+    {
+      "base_latency_ms": 670.692,
+      "holdout_mean_latency_ms": 1295.761,
+      "holdout_spread_ms": 27.782000000000153,
+      "refresh_delta_ms": -2.63900000000001,
+      "refresh_delta_pct": -0.39347420276371425,
+      "refresh_latency_ms": 668.053,
+      "selected_manifest_id": "voice-assistant-hybrid-small",
+      "step_id": "step-003-voice-after-vlm",
+      "workload_id": "voice_assistant"
+    },
+    {
+      "base_latency_ms": 5108.0759939941345,
+      "holdout_mean_latency_ms": 7935.407177331702,
+      "holdout_spread_ms": 63.46102003590204,
+      "refresh_delta_ms": 218.91519099881407,
+      "refresh_delta_pct": 4.285668248792804,
+      "refresh_latency_ms": 5326.991184992949,
+      "selected_manifest_id": "vlm-one-shot-cpu-small",
+      "step_id": "step-004-vlm-repeat",
+      "workload_id": "vlm_one_shot"
+    }
+  ],
+  "status": "pass",
+  "summary": {
+    "max_refresh_delta_pct": 5.670329561249013,
+    "stable_manifest_count": 4
+  }
+}

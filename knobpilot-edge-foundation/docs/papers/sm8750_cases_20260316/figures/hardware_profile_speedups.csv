@@ -1,0 +1,13 @@
+scenario_id,workload_id,best_speedup_vs_baseline
+nominal,multimodal_rag,2.2044
+nominal,vlm_one_shot,2.0634
+nominal,voice_assistant,3.1838
+queue_backlog,multimodal_rag,2.1951
+queue_backlog,vlm_one_shot,2.0634
+queue_backlog,voice_assistant,3.0429
+thermal_pressure,multimodal_rag,2.1942
+thermal_pressure,vlm_one_shot,2.0634
+thermal_pressure,voice_assistant,3.03
+warm_cache,multimodal_rag,8.5345
+warm_cache,vlm_one_shot,19.2764
+warm_cache,voice_assistant,3.3224

@@ -1,0 +1,1158 @@
+{
+  "device_serial": "b360f38e",
+  "gqa_slice": {
+    "case_count": 5,
+    "cases": [
+      {
+        "backend": "npu",
+        "case_id": "gqa.07429187",
+        "comparison_mode": "first_token_normalized",
+        "expected_output": "no",
+        "latency_ms": 5527.445061001345,
+        "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/gqa_slice_07429187.log",
+        "observed_output": "no",
+        "question": "Are there hammers or trays in this photograph?",
+        "raw_output": "no",
+        "sample_id": "07429187",
+        "status": "pass"
+      },
+      {
+        "backend": "npu",
+        "case_id": "gqa.10579961",
+        "comparison_mode": "first_token_normalized",
+        "expected_output": "yes",
+        "latency_ms": 5626.6460710030515,
+        "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/gqa_slice_10579961.log",
+        "observed_output": "yes",
+        "question": "Does the hydrant near the water look metallic and yellow?",
+        "raw_output": "yes",
+        "sample_id": "10579961",
+        "status": "pass"
+      },
+      {
+        "backend": "npu",
+        "case_id": "gqa.001017606",
+        "comparison_mode": "first_token_normalized",
+        "expected_output": "bottom",
+        "latency_ms": 5606.666146995849,
+        "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/gqa_slice_001017606.log",
+        "observed_output": "bottom",
+        "question": "In which part is the flag, the bottom or the top?",
+        "raw_output": "bottom",
+        "sample_id": "001017606",
+        "status": "pass"
+      },
+      {
+        "backend": "npu",
+        "case_id": "gqa.11734253",
+        "comparison_mode": "first_token_normalized",
+        "expected_output": "suit",
+        "latency_ms": 5609.535618001246,
+        "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/gqa_slice_11734253.log",
+        "observed_output": "suit",
+        "question": "How do you think is the blue clothing item called?",
+        "raw_output": "suit",
+        "sample_id": "11734253",
+        "status": "pass"
+      },
+      {
+        "backend": "npu",
+        "case_id": "gqa.16648936",
+        "comparison_mode": "first_token_normalized",
+        "expected_output": "surfer",
+        "latency_ms": 5542.0923859928735,
+        "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/gqa_slice_16648936.log",
+        "observed_output": "surfer",
+        "question": "Who is walking on the sand?",
+        "raw_output": "surfer",
+        "sample_id": "16648936",
+        "status": "pass"
+      }
+    ],
+    "fail_count": 0,
+    "pass_count": 5,
+    "status": "pass"
+  },
+  "gqa_study": {
+    "accuracy": 0.6,
+    "case_count": 20,
+    "cases": [
+      {
+        "backend": "npu",
+        "case_id": "gqa_study.02112498",
+        "comparison_mode": "benchmark_gqa_matcher",
+        "correct": false,
+        "expected_output": "no",
+        "latency_ms": 5545.560051992652,
+        "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/gqa_study_02112498.log",
+        "observed_output": "yes",
+        "question": "Is this a black fence?",
+        "raw_output": "yes",
+        "sample_id": "02112498",
+        "status": "fail"
+      },
+      {
+        "backend": "npu",
+        "case_id": "gqa_study.14146980",
+        "comparison_mode": "benchmark_gqa_matcher",
+        "correct": false,
+        "expected_output": "van",
+        "latency_ms": 5517.65249199525,
+        "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/gqa_study_14146980.log",
+        "observed_output": "car",
+        "question": "What vehicle is on top of the street?",
+        "raw_output": "car",
+        "sample_id": "14146980",
+        "status": "fail"
+      },
+      {
+        "backend": "npu",
+        "case_id": "gqa_study.02497729",
+        "comparison_mode": "benchmark_gqa_matcher",
+        "correct": false,
+        "expected_output": "lady",
+        "latency_ms": 5525.290664998465,
+        "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/gqa_study_02497729.log",
+        "observed_output": "Surfer",
+        "question": "Who is on the rock?",
+        "raw_output": "Surfer",
+        "sample_id": "02497729",
+        "status": "fail"
+      },
+      {
+        "backend": "npu",
+        "case_id": "gqa_study.07429187",
+        "comparison_mode": "benchmark_gqa_matcher",
+        "correct": true,
+        "expected_output": "no",
+        "latency_ms": 5541.449037002167,
+        "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/gqa_study_07429187.log",
+        "observed_output": "no",
+        "question": "Are there hammers or trays in this photograph?",
+        "raw_output": "no",
+        "sample_id": "07429187",
+        "status": "pass"
+      },
+      {
+        "backend": "npu",
+        "case_id": "gqa_study.10579961",
+        "comparison_mode": "benchmark_gqa_matcher",
+        "correct": true,
+        "expected_output": "yes",
+        "latency_ms": 5613.511129995459,
+        "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/gqa_study_10579961.log",
+        "observed_output": "yes",
+        "question": "Does the hydrant near the water look metallic and yellow?",
+        "raw_output": "yes",
+        "sample_id": "10579961",
+        "status": "pass"
+      },
+      {
+        "backend": "npu",
+        "case_id": "gqa_study.06460482",
+        "comparison_mode": "benchmark_gqa_matcher",
+        "correct": true,
+        "expected_output": "yes",
+        "latency_ms": 5492.172792000929,
+        "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/gqa_study_06460482.log",
+        "observed_output": "yes",
+        "question": "Are there any dispensers by the sign?",
+        "raw_output": "yes",
+        "sample_id": "06460482",
+        "status": "pass"
+      },
+      {
+        "backend": "npu",
+        "case_id": "gqa_study.03993870",
+        "comparison_mode": "benchmark_gqa_matcher",
+        "correct": false,
+        "expected_output": "left",
+        "latency_ms": 5616.837545996532,
+        "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/gqa_study_03993870.log",
+        "observed_output": "right",
+        "question": "Is the pillow to the left or to the right of the small child?",
+        "raw_output": "right",
+        "sample_id": "03993870",
+        "status": "fail"
+      },
+      {
+        "backend": "npu",
+        "case_id": "gqa_study.16648936",
+        "comparison_mode": "benchmark_gqa_matcher",
+        "correct": true,
+        "expected_output": "surfer",
+        "latency_ms": 5551.4557550050085,
+        "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/gqa_study_16648936.log",
+        "observed_output": "surfer",
+        "question": "Who is walking on the sand?",
+        "raw_output": "surfer",
+        "sample_id": "16648936",
+        "status": "pass"
+      },
+      {
+        "backend": "npu",
+        "case_id": "gqa_study.00803712",
+        "comparison_mode": "benchmark_gqa_matcher",
+        "correct": false,
+        "expected_output": "truck",
+        "latency_ms": 5568.397795999772,
+        "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/gqa_study_00803712.log",
+        "observed_output": "Ford Ranger",
+        "question": "What vehicle is parked?",
+        "raw_output": "Ford Ranger",
+        "sample_id": "00803712",
+        "status": "fail"
+      },
+      {
+        "backend": "npu",
+        "case_id": "gqa_study.02813110",
+        "comparison_mode": "benchmark_gqa_matcher",
+        "correct": true,
+        "expected_output": "carriage",
+        "latency_ms": 5676.6267950006295,
+        "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/gqa_study_02813110.log",
+        "observed_output": "Horse and carriage",
+        "question": "What is the name of the vehicle on the road?",
+        "raw_output": "Horse and carriage",
+        "sample_id": "02813110",
+        "status": "pass"
+      },
+      {
+        "backend": "npu",
+        "case_id": "gqa_study.13326990",
+        "comparison_mode": "benchmark_gqa_matcher",
+        "correct": false,
+        "expected_output": "brown",
+        "latency_ms": 5513.678299001185,
+        "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/gqa_study_13326990.log",
+        "observed_output": "Blue",
+        "question": "What is the color of the clock?",
+        "raw_output": "Blue",
+        "sample_id": "13326990",
+        "status": "fail"
+      },
+      {
+        "backend": "npu",
+        "case_id": "gqa_study.001017606",
+        "comparison_mode": "benchmark_gqa_matcher",
+        "correct": true,
+        "expected_output": "bottom",
+        "latency_ms": 5645.00480699644,
+        "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/gqa_study_001017606.log",
+        "observed_output": "bottom",
+        "question": "In which part is the flag, the bottom or the top?",
+        "raw_output": "bottom",
+        "sample_id": "001017606",
+        "status": "pass"
+      },
+      {
+        "backend": "npu",
+        "case_id": "gqa_study.11734253",
+        "comparison_mode": "benchmark_gqa_matcher",
+        "correct": true,
+        "expected_output": "suit",
+        "latency_ms": 5615.858407007181,
+        "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/gqa_study_11734253.log",
+        "observed_output": "suit",
+        "question": "How do you think is the blue clothing item called?",
+        "raw_output": "suit",
+        "sample_id": "11734253",
+        "status": "pass"
+      },
+      {
+        "backend": "npu",
+        "case_id": "gqa_study.14195512",
+        "comparison_mode": "benchmark_gqa_matcher",
+        "correct": true,
+        "expected_output": "no",
+        "latency_ms": 5491.8150329904165,
+        "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/gqa_study_14195512.log",
+        "observed_output": "no",
+        "question": "Is the cabinet in the bottom of the photo?",
+        "raw_output": "no",
+        "sample_id": "14195512",
+        "status": "pass"
+      },
+      {
+        "backend": "npu",
+        "case_id": "gqa_study.00581491",
+        "comparison_mode": "benchmark_gqa_matcher",
+        "correct": false,
+        "expected_output": "right",
+        "latency_ms": 5640.737421999802,
+        "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/gqa_study_00581491.log",
+        "observed_output": "Left",
+        "question": "On which side of the photo is the folding chair?",
+        "raw_output": "Left",
+        "sample_id": "00581491",
+        "status": "fail"
+      },
+      {
+        "backend": "npu",
+        "case_id": "gqa_study.07877676",
+        "comparison_mode": "benchmark_gqa_matcher",
+        "correct": true,
+        "expected_output": "no",
+        "latency_ms": 5653.753490987583,
+        "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/gqa_study_07877676.log",
+        "observed_output": "no",
+        "question": "Is the person to the left of the bus wearing a cap?",
+        "raw_output": "no",
+        "sample_id": "07877676",
+        "status": "pass"
+      },
+      {
+        "backend": "npu",
+        "case_id": "gqa_study.18396952",
+        "comparison_mode": "benchmark_gqa_matcher",
+        "correct": false,
+        "expected_output": "bottom",
+        "latency_ms": 5658.536636998178,
+        "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/gqa_study_18396952.log",
+        "observed_output": "top",
+        "question": "Is the plastic bottle in the top part or in the bottom of the photo?",
+        "raw_output": "top",
+        "sample_id": "18396952",
+        "status": "fail"
+      },
+      {
+        "backend": "npu",
+        "case_id": "gqa_study.12278875",
+        "comparison_mode": "benchmark_gqa_matcher",
+        "correct": true,
+        "expected_output": "no",
+        "latency_ms": 5507.921506999992,
+        "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/gqa_study_12278875.log",
+        "observed_output": "no",
+        "question": "Is there any table that is not silver?",
+        "raw_output": "no",
+        "sample_id": "12278875",
+        "status": "pass"
+      },
+      {
+        "backend": "npu",
+        "case_id": "gqa_study.01109414",
+        "comparison_mode": "benchmark_gqa_matcher",
+        "correct": true,
+        "expected_output": "no",
+        "latency_ms": 5651.721048008767,
+        "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/gqa_study_01109414.log",
+        "observed_output": "no",
+        "question": "Are there any sandwiches to the left of the tomato that is to the left of the bottles?",
+        "raw_output": "no",
+        "sample_id": "01109414",
+        "status": "pass"
+      },
+      {
+        "backend": "npu",
+        "case_id": "gqa_study.12603227",
+        "comparison_mode": "benchmark_gqa_matcher",
+        "correct": true,
+        "expected_output": "green",
+        "latency_ms": 5514.324824995128,
+        "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/gqa_study_12603227.log",
+        "observed_output": "green",
+        "question": "Is the grass under the child brown or green?",
+        "raw_output": "green",
+        "sample_id": "12603227",
+        "status": "pass"
+      }
+    ],
+    "correct_count": 12,
+    "incorrect_count": 8,
+    "matcher": "lfm2vl_bench.eval_gqa.is_correct_gqa_answer",
+    "minimum_accuracy": 0.55,
+    "status": "pass"
+  },
+  "quality_suite": {
+    "case_count": 9,
+    "cases": [
+      {
+        "backend": "npu",
+        "case_id": "vlm_one_shot.caption_mentions_man",
+        "expected_output": "yes",
+        "latency_ms": 50.417,
+        "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/vlm-one-shot-cpu-small/vlm-one-shot-cpu-small_semantic_caption_mentions_man.log",
+        "metadata": {
+          "check_id": "caption_mentions_man",
+          "source": "workload_semantic_check"
+        },
+        "observed_output": "yes",
+        "status": "pass",
+        "workload_id": "vlm_one_shot"
+      },
+      {
+        "backend": "npu",
+        "case_id": "vlm_one_shot.caption_mentions_dog",
+        "expected_output": "no",
+        "latency_ms": 56.708,
+        "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/vlm-one-shot-cpu-small/vlm-one-shot-cpu-small_semantic_caption_mentions_dog.log",
+        "metadata": {
+          "check_id": "caption_mentions_dog",
+          "source": "workload_semantic_check"
+        },
+        "observed_output": "no",
+        "status": "pass",
+        "workload_id": "vlm_one_shot"
+      },
+      {
+        "backend": "npu",
+        "case_id": "voice_assistant.statement_ends_with_fella",
+        "expected_output": "yes",
+        "latency_ms": 52.656,
+        "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/voice-assistant-hybrid-small/voice-assistant-hybrid-small_gemma_primary.log",
+        "metadata": {
+          "check_id": "statement_ends_with_fella",
+          "source": "workload_semantic_check"
+        },
+        "observed_output": "yes",
+        "status": "pass",
+        "workload_id": "voice_assistant"
+      },
+      {
+        "backend": "npu",
+        "case_id": "voice_assistant.contains_begin",
+        "expected_output": "no",
+        "latency_ms": 50.484,
+        "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/voice-assistant-hybrid-small/voice-assistant-hybrid-small_gemma_negative.log",
+        "metadata": {
+          "check_id": "contains_begin",
+          "source": "workload_semantic_check"
+        },
+        "observed_output": "no",
+        "status": "pass",
+        "workload_id": "voice_assistant"
+      },
+      {
+        "backend": "npu",
+        "case_id": "multimodal_rag.caption_mentions_man",
+        "expected_output": "yes",
+        "latency_ms": 51.737,
+        "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/multimodal-rag-mixed-cpu/multimodal-rag-mixed-cpu_gemma_positive.log",
+        "metadata": {
+          "check_id": "caption_mentions_man",
+          "source": "workload_semantic_check"
+        },
+        "observed_output": "yes",
+        "status": "pass",
+        "workload_id": "multimodal_rag"
+      },
+      {
+        "backend": "npu",
+        "case_id": "multimodal_rag.caption_mentions_dog",
+        "expected_output": "no",
+        "latency_ms": 53.305,
+        "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/multimodal-rag-mixed-cpu/multimodal-rag-mixed-cpu_gemma_negative.log",
+        "metadata": {
+          "check_id": "caption_mentions_dog",
+          "source": "workload_semantic_check"
+        },
+        "observed_output": "no",
+        "status": "pass",
+        "workload_id": "multimodal_rag"
+      },
+      {
+        "backend": "npu",
+        "case_id": "multimodal_rag.vision_encoder_hardware",
+        "expected_output": "npu",
+        "latency_ms": 68.57,
+        "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/multimodal-rag-mixed-cpu/multimodal-rag-mixed-cpu_gemma_primary.log",
+        "metadata": {
+          "check_id": "vision_encoder_hardware",
+          "source": "workload_semantic_check"
+        },
+        "observed_output": "npu",
+        "status": "pass",
+        "workload_id": "multimodal_rag"
+      },
+      {
+        "backend": "npu",
+        "case_id": "vlm_one_shot.caption_mentions_suit",
+        "expected_output": "yes",
+        "latency_ms": 51.176,
+        "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/vlm_quality_gemma270_npu_suit.log",
+        "metadata": {
+          "check_id": "caption_mentions_suit",
+          "source": "quality_suite_extra_probe"
+        },
+        "observed_output": "yes",
+        "status": "pass",
+        "workload_id": "vlm_one_shot"
+      },
+      {
+        "backend": "npu",
+        "case_id": "vlm_one_shot.caption_shirt_color",
+        "expected_output": "blue",
+        "latency_ms": 52.466,
+        "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/vlm_quality_gemma270_npu_shirt_color.log",
+        "metadata": {
+          "check_id": "caption_shirt_color",
+          "source": "quality_suite_extra_probe"
+        },
+        "observed_output": "blue",
+        "status": "pass",
+        "workload_id": "vlm_one_shot"
+      }
+    ],
+    "fail_count": 0,
+    "pass_count": 9,
+    "status": "pass",
+    "workloads": [
+      {
+        "all_pass": true,
+        "case_count": 3,
+        "pass_count": 3,
+        "workload_id": "multimodal_rag"
+      },
+      {
+        "all_pass": true,
+        "case_count": 4,
+        "pass_count": 4,
+        "workload_id": "vlm_one_shot"
+      },
+      {
+        "all_pass": true,
+        "case_count": 2,
+        "pass_count": 2,
+        "workload_id": "voice_assistant"
+      }
+    ]
+  },
+  "run_id": "run_001",
+  "stage_probes": [
+    {
+      "backend": "cpu",
+      "latency_ms": 595.0,
+      "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/whisper_instrumentation.log",
+      "metadata": {
+        "backend_name": "CPU_OPENAI_TINY_EN",
+        "init_ms": 249.0,
+        "load_ms": 6.0,
+        "transcribe_ms": 340.0,
+        "transcript": "And so my fella"
+      },
+      "response_text": "And so my fella",
+      "stage_id": "whisper.cpu",
+      "status": "pass"
+    },
+    {
+      "backend": "npu",
+      "latency_ms": 4695.0,
+      "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/whisper_instrumentation.log",
+      "metadata": {
+        "backend_name": "NPU_QUALCOMM_TINY_EN",
+        "init_ms": 4370.0,
+        "load_ms": 0.0,
+        "transcribe_ms": 325.0,
+        "transcript": "And so my fella"
+      },
+      "response_text": "And so my fella",
+      "stage_id": "whisper.npu",
+      "status": "pass"
+    },
+    {
+      "backend": "npu",
+      "latency_ms": 5687.114269996528,
+      "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/fastvlm_npu.log",
+      "metadata": {
+        "benchmark": {
+          "ttft_sec": 0.10174519174999999,
+          "turns": [
+            {
+              "decode_duration_ms": 166.100573,
+              "decode_tokens": 16,
+              "decode_tokens_per_sec": 96.32718124337838,
+              "prefill_duration_ms": 91.363906,
+              "prefill_tokens": 115,
+              "prefill_tokens_per_sec": 1258.7027529230197
+            }
+          ],
+          "type": "BENCHMARK"
+        },
+        "benchmark_latency_ms": 257.464479,
+        "error_messages": [],
+        "latency_ms": 257.464479,
+        "pruning": {
+          "kept": 96,
+          "original": 256
+        },
+        "response_text": "A man with short brown hair, dressed in a blue shirt and a dark suit",
+        "token_count": 16,
+        "ttft_sec": 0.10174519174999999,
+        "wall_latency_ms": 5687.114269996528
+      },
+      "response_text": "A man with short brown hair, dressed in a blue shirt and a dark suit",
+      "stage_id": "fastvlm.npu",
+      "status": "pass"
+    },
+    {
+      "backend": "cpu",
+      "latency_ms": 756.3156079995679,
+      "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/gemma270_cpu.log",
+      "metadata": {
+        "benchmark": null,
+        "cache": {
+          "cache_build_detected": false,
+          "cache_dir": "",
+          "cache_load_detected": true,
+          "cache_messages": [],
+          "cache_paths": [
+            "/data/local/tmp/litert_matrix_20260314/models/gemma3-270m-it-q8.litertlm.xnnpack_cache"
+          ]
+        },
+        "error_messages": [],
+        "num_cpu_threads": null,
+        "response_text": "OK.",
+        "token_count": 3,
+        "wall_latency_ms": 756.3156079995679
+      },
+      "response_text": "OK.",
+      "stage_id": "gemma270.cpu",
+      "status": "pass"
+    },
+    {
+      "backend": "npu",
+      "latency_ms": 54.378,
+      "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/gemma270_npu.log",
+      "metadata": {
+        "benchmark": null,
+        "cache": {
+          "cache_build_detected": false,
+          "cache_dir": "",
+          "cache_load_detected": true,
+          "cache_messages": [],
+          "cache_paths": [
+            "/data/local/tmp/litert_matrix_20260314/models/gemma3-270m-it-q8.qualcomm.sm8750.litertlm.tf_lite_aux.xnnpack_cache",
+            "/data/local/tmp/litert_matrix_20260314/models/gemma3-270m-it-q8.qualcomm.sm8750.litertlm.tf_lite_embedder.xnnpack_cache"
+          ]
+        },
+        "decode_us": 33623.0,
+        "env_exports": {},
+        "error_messages": [],
+        "prefill_us": 20755.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 54.378
+      },
+      "response_text": "OK",
+      "stage_id": "gemma270.npu",
+      "status": "pass"
+    },
+    {
+      "backend": "cpu",
+      "latency_ms": 639.082969,
+      "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/embedding_retrieval_cpu.log",
+      "metadata": {
+        "accelerator": "cpu",
+        "hit_count": 2,
+        "hits": [
+          {
+            "doc_id": "vision_debug",
+            "score": 0.44718103111392793,
+            "text": "FastVLM on Snapdragon SM8750 uses the LiteRT NPU path for the vision encoder while the small projection adapter can remain on the CPU path.",
+            "title": "Vision pipeline note"
+          },
+          {
+            "doc_id": "thermal_policy",
+            "score": 0.3040292831244642,
+            "text": "GraphPilot-Edge keeps a small plan bank with cool, warm, hot, and low-memory states so the runtime can switch plans without unstable continuous replanning.",
+            "title": "Thermal management note"
+          }
+        ],
+        "latency_ms": 639.082969,
+        "query": "What are the GPU and NPU roles in this system?\n",
+        "timings_ms": {
+          "embed": 404.284948,
+          "search": 3.691302,
+          "total": 639.082969
+        },
+        "top_hit_text": "FastVLM on Snapdragon SM8750 uses the LiteRT NPU path for the vision encoder while the small projection adapter can remain on the CPU path.",
+        "top_hit_title": "Vision pipeline note"
+      },
+      "response_text": "FastVLM on Snapdragon SM8750 uses the LiteRT NPU path for the vision encoder while the small projection adapter can remain on the CPU path.",
+      "stage_id": "embeddinggemma.cpu",
+      "status": "pass"
+    },
+    {
+      "backend": "gpu",
+      "latency_ms": 2411.817968,
+      "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/embedding_retrieval_gpu.log",
+      "metadata": {
+        "accelerator": "gpu",
+        "hit_count": 2,
+        "hits": [
+          {
+            "doc_id": "thermal_policy",
+            "score": 0.10115170194946188,
+            "text": "GraphPilot-Edge keeps a small plan bank with cool, warm, hot, and low-memory states so the runtime can switch plans without unstable continuous replanning.",
+            "title": "Thermal management note"
+          },
+          {
+            "doc_id": "jfk_inaugural",
+            "score": 0.07928822591429707,
+            "text": "John F. Kennedy's 1961 inaugural address included the line: ask not what your country can do for you; ask what you can do for your country.",
+            "title": "Kennedy inaugural address"
+          }
+        ],
+        "latency_ms": 2411.817968,
+        "query": "What are the GPU and NPU roles in this system?\n",
+        "timings_ms": {
+          "embed": 140.547135,
+          "search": 3.738229,
+          "total": 2411.817968
+        },
+        "top_hit_text": "GraphPilot-Edge keeps a small plan bank with cool, warm, hot, and low-memory states so the runtime can switch plans without unstable continuous replanning.",
+        "top_hit_title": "Thermal management note"
+      },
+      "response_text": "GraphPilot-Edge keeps a small plan bank with cool, warm, hot, and low-memory states so the runtime can switch plans without unstable continuous replanning.",
+      "stage_id": "embeddinggemma.gpu",
+      "status": "pass"
+    }
+  ],
+  "status": "pass",
+  "workloads": [
+    {
+      "manifest_id": "vlm-one-shot-cpu-small",
+      "metadata": {
+        "caption": "A man with short brown hair, dressed in a blue shirt and a dark suit",
+        "primary_latency_ms": 5211.749463007436,
+        "primary_stage_ids": [
+          "fastvlm.cpu"
+        ],
+        "semantic_checks": [
+          {
+            "check_id": "caption_mentions_man",
+            "expected_output": "yes",
+            "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/vlm-one-shot-cpu-small/vlm-one-shot-cpu-small_semantic_caption_mentions_man.log",
+            "observed_output": "yes",
+            "pass": true
+          },
+          {
+            "check_id": "caption_mentions_dog",
+            "expected_output": "no",
+            "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/vlm-one-shot-cpu-small/vlm-one-shot-cpu-small_semantic_caption_mentions_dog.log",
+            "observed_output": "no",
+            "pass": true
+          }
+        ],
+        "semantic_expectation": "grounded_yes_no_pair",
+        "semantic_pass": true,
+        "validation_latency_ms": 107.125,
+        "validation_stage_ids": [
+          "gemma270.npu",
+          "gemma270.npu"
+        ]
+      },
+      "output_text": "A man with short brown hair, dressed in a blue shirt and a dark suit",
+      "stages": [
+        {
+          "backend": "cpu",
+          "latency_ms": 5211.749463007436,
+          "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/vlm-one-shot-cpu-small/vlm-one-shot-cpu-small_fastvlm_cpu.log",
+          "metadata": {
+            "benchmark": {
+              "ttft_sec": 0.16763349,
+              "turns": [
+                {
+                  "decode_duration_ms": 173.351667,
+                  "decode_tokens": 16,
+                  "decode_tokens_per_sec": 92.29792984915456,
+                  "prefill_duration_ms": 156.799011,
+                  "prefill_tokens": 115,
+                  "prefill_tokens_per_sec": 733.4229933376303
+                }
+              ],
+              "type": "BENCHMARK"
+            },
+            "benchmark_latency_ms": 330.15067799999997,
+            "error_messages": [],
+            "latency_ms": 330.15067799999997,
+            "pruning": {
+              "kept": 96,
+              "original": 256
+            },
+            "response_text": "A man with short brown hair, dressed in a blue shirt and a dark suit",
+            "token_count": 16,
+            "ttft_sec": 0.16763349,
+            "wall_latency_ms": 5211.749463007436
+          },
+          "response_text": "A man with short brown hair, dressed in a blue shirt and a dark suit",
+          "stage_id": "fastvlm.cpu",
+          "status": "pass"
+        },
+        {
+          "backend": "npu",
+          "latency_ms": 50.417,
+          "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/vlm-one-shot-cpu-small/vlm-one-shot-cpu-small_semantic_caption_mentions_man.log",
+          "metadata": {
+            "benchmark": null,
+            "cache": {
+              "cache_build_detected": false,
+              "cache_dir": "",
+              "cache_load_detected": true,
+              "cache_messages": [],
+              "cache_paths": [
+                "/data/local/tmp/litert_matrix_20260314/models/gemma3-270m-it-q8.qualcomm.sm8750.litertlm.tf_lite_aux.xnnpack_cache",
+                "/data/local/tmp/litert_matrix_20260314/models/gemma3-270m-it-q8.qualcomm.sm8750.litertlm.tf_lite_embedder.xnnpack_cache"
+              ]
+            },
+            "decode_us": 31770.0,
+            "env_exports": {},
+            "error_messages": [],
+            "prefill_us": 18647.0,
+            "response_text": "Yes",
+            "token_count": 2,
+            "total_latency_ms": 50.417
+          },
+          "response_text": "Yes",
+          "stage_id": "gemma270.npu",
+          "status": "pass"
+        },
+        {
+          "backend": "npu",
+          "latency_ms": 56.708,
+          "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/vlm-one-shot-cpu-small/vlm-one-shot-cpu-small_semantic_caption_mentions_dog.log",
+          "metadata": {
+            "benchmark": null,
+            "cache": {
+              "cache_build_detected": false,
+              "cache_dir": "",
+              "cache_load_detected": true,
+              "cache_messages": [],
+              "cache_paths": [
+                "/data/local/tmp/litert_matrix_20260314/models/gemma3-270m-it-q8.qualcomm.sm8750.litertlm.tf_lite_aux.xnnpack_cache",
+                "/data/local/tmp/litert_matrix_20260314/models/gemma3-270m-it-q8.qualcomm.sm8750.litertlm.tf_lite_embedder.xnnpack_cache"
+              ]
+            },
+            "decode_us": 35210.0,
+            "env_exports": {},
+            "error_messages": [],
+            "prefill_us": 21498.0,
+            "response_text": "No",
+            "token_count": 2,
+            "total_latency_ms": 56.708
+          },
+          "response_text": "No",
+          "stage_id": "gemma270.npu",
+          "status": "pass"
+        }
+      ],
+      "status": "pass",
+      "total_latency_ms": 5211.749463007436,
+      "workload_id": "vlm_one_shot"
+    },
+    {
+      "manifest_id": "voice-assistant-hybrid-small",
+      "metadata": {
+        "primary_latency_ms": 661.656,
+        "primary_stage_ids": [
+          "whisper.cpu",
+          "gemma270.npu"
+        ],
+        "semantic_checks": [
+          {
+            "check_id": "statement_ends_with_fella",
+            "expected_output": "yes",
+            "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/voice-assistant-hybrid-small/voice-assistant-hybrid-small_gemma_primary.log",
+            "observed_output": "yes",
+            "pass": true
+          },
+          {
+            "check_id": "contains_begin",
+            "expected_output": "no",
+            "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/voice-assistant-hybrid-small/voice-assistant-hybrid-small_gemma_negative.log",
+            "observed_output": "no",
+            "pass": true
+          }
+        ],
+        "semantic_expectation": "stable_yes_no_pair",
+        "semantic_pass": true,
+        "transcript": "And so my fella",
+        "validation_latency_ms": 50.484,
+        "validation_stage_ids": [
+          "gemma270.npu"
+        ]
+      },
+      "output_text": "Yes",
+      "stages": [
+        {
+          "backend": "cpu",
+          "latency_ms": 609.0,
+          "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/voice-assistant-hybrid-small/voice-assistant-hybrid-small_whisper_bundle.log",
+          "metadata": {
+            "backend_name": "CPU_OPENAI_TINY_EN",
+            "init_ms": 254.0,
+            "load_ms": 6.0,
+            "transcribe_ms": 349.0,
+            "transcript": "And so my fella"
+          },
+          "response_text": "And so my fella",
+          "stage_id": "whisper.cpu",
+          "status": "pass"
+        },
+        {
+          "backend": "npu",
+          "latency_ms": 52.656,
+          "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/voice-assistant-hybrid-small/voice-assistant-hybrid-small_gemma_primary.log",
+          "metadata": {
+            "benchmark": null,
+            "cache": {
+              "cache_build_detected": false,
+              "cache_dir": "",
+              "cache_load_detected": true,
+              "cache_messages": [],
+              "cache_paths": [
+                "/data/local/tmp/litert_matrix_20260314/models/gemma3-270m-it-q8.qualcomm.sm8750.litertlm.tf_lite_aux.xnnpack_cache",
+                "/data/local/tmp/litert_matrix_20260314/models/gemma3-270m-it-q8.qualcomm.sm8750.litertlm.tf_lite_embedder.xnnpack_cache"
+              ]
+            },
+            "decode_us": 31698.0,
+            "env_exports": {},
+            "error_messages": [],
+            "prefill_us": 20958.0,
+            "response_text": "Yes",
+            "token_count": 2,
+            "total_latency_ms": 52.656
+          },
+          "response_text": "Yes",
+          "stage_id": "gemma270.npu",
+          "status": "pass"
+        },
+        {
+          "backend": "npu",
+          "latency_ms": 50.484,
+          "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/voice-assistant-hybrid-small/voice-assistant-hybrid-small_gemma_negative.log",
+          "metadata": {
+            "benchmark": null,
+            "cache": {
+              "cache_build_detected": false,
+              "cache_dir": "",
+              "cache_load_detected": true,
+              "cache_messages": [],
+              "cache_paths": [
+                "/data/local/tmp/litert_matrix_20260314/models/gemma3-270m-it-q8.qualcomm.sm8750.litertlm.tf_lite_aux.xnnpack_cache",
+                "/data/local/tmp/litert_matrix_20260314/models/gemma3-270m-it-q8.qualcomm.sm8750.litertlm.tf_lite_embedder.xnnpack_cache"
+              ]
+            },
+            "decode_us": 31976.0,
+            "env_exports": {},
+            "error_messages": [],
+            "prefill_us": 18508.0,
+            "response_text": "No",
+            "token_count": 2,
+            "total_latency_ms": 50.484
+          },
+          "response_text": "No",
+          "stage_id": "gemma270.npu",
+          "status": "pass"
+        }
+      ],
+      "status": "pass",
+      "total_latency_ms": 661.656,
+      "workload_id": "voice_assistant"
+    },
+    {
+      "manifest_id": "multimodal-rag-mixed-cpu",
+      "metadata": {
+        "caption": "A man with short brown hair, dressed in a blue shirt and a dark suit",
+        "primary_latency_ms": 6332.7488879987595,
+        "primary_stage_ids": [
+          "fastvlm.npu",
+          "embeddinggemma.cpu",
+          "gemma270.npu"
+        ],
+        "retrieval_top_hit_title": "Vision pipeline note",
+        "semantic_checks": [
+          {
+            "check_id": "caption_mentions_man",
+            "expected_output": "yes",
+            "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/multimodal-rag-mixed-cpu/multimodal-rag-mixed-cpu_gemma_positive.log",
+            "observed_output": "yes",
+            "pass": true
+          },
+          {
+            "check_id": "caption_mentions_dog",
+            "expected_output": "no",
+            "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/multimodal-rag-mixed-cpu/multimodal-rag-mixed-cpu_gemma_negative.log",
+            "observed_output": "no",
+            "pass": true
+          },
+          {
+            "check_id": "vision_encoder_hardware",
+            "expected_output": "npu",
+            "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/multimodal-rag-mixed-cpu/multimodal-rag-mixed-cpu_gemma_primary.log",
+            "observed_output": "npu",
+            "pass": true
+          }
+        ],
+        "semantic_expectation": "caption_yes_no_plus_retrieval_classification",
+        "semantic_pass": true,
+        "validation_latency_ms": 105.042,
+        "validation_stage_ids": [
+          "gemma270.npu",
+          "gemma270.npu"
+        ]
+      },
+      "output_text": "NPU",
+      "stages": [
+        {
+          "backend": "npu",
+          "latency_ms": 5624.705606998759,
+          "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/multimodal-rag-mixed-cpu/multimodal-rag-mixed-cpu_fastvlm_npu.log",
+          "metadata": {
+            "benchmark": {
+              "ttft_sec": 0.1030299385,
+              "turns": [
+                {
+                  "decode_duration_ms": 166.64401,
+                  "decode_tokens": 16,
+                  "decode_tokens_per_sec": 96.01305201429082,
+                  "prefill_duration_ms": 92.614688,
+                  "prefill_tokens": 115,
+                  "prefill_tokens_per_sec": 1241.7036917513558
+                }
+              ],
+              "type": "BENCHMARK"
+            },
+            "benchmark_latency_ms": 259.258698,
+            "error_messages": [],
+            "latency_ms": 259.258698,
+            "pruning": {
+              "kept": 96,
+              "original": 256
+            },
+            "response_text": "A man with short brown hair, dressed in a blue shirt and a dark suit",
+            "token_count": 16,
+            "ttft_sec": 0.1030299385,
+            "wall_latency_ms": 5624.705606998759
+          },
+          "response_text": "A man with short brown hair, dressed in a blue shirt and a dark suit",
+          "stage_id": "fastvlm.npu",
+          "status": "pass"
+        },
+        {
+          "backend": "cpu",
+          "latency_ms": 639.473281,
+          "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/multimodal-rag-mixed-cpu/multimodal-rag-mixed-cpu_embeddinggemma_cpu.log",
+          "metadata": {
+            "accelerator": "cpu",
+            "hit_count": 2,
+            "hits": [
+              {
+                "doc_id": "vision_debug",
+                "score": 0.5050874808577959,
+                "text": "FastVLM on Snapdragon SM8750 uses the LiteRT NPU path for the vision encoder while the small projection adapter can remain on the CPU path.",
+                "title": "Vision pipeline note"
+              },
+              {
+                "doc_id": "thermal_policy",
+                "score": 0.24826052657540743,
+                "text": "GraphPilot-Edge keeps a small plan bank with cool, warm, hot, and low-memory states so the runtime can switch plans without unstable continuous replanning.",
+                "title": "Thermal management note"
+              }
+            ],
+            "latency_ms": 639.473281,
+            "query": "What hardware does the retrieved note say the vision encoder uses?\n",
+            "timings_ms": {
+              "embed": 404.500156,
+              "search": 3.688073,
+              "total": 639.473281
+            },
+            "top_hit_text": "FastVLM on Snapdragon SM8750 uses the LiteRT NPU path for the vision encoder while the small projection adapter can remain on the CPU path.",
+            "top_hit_title": "Vision pipeline note"
+          },
+          "response_text": "FastVLM on Snapdragon SM8750 uses the LiteRT NPU path for the vision encoder while the small projection adapter can remain on the CPU path.",
+          "stage_id": "embeddinggemma.cpu",
+          "status": "pass"
+        },
+        {
+          "backend": "npu",
+          "latency_ms": 68.57,
+          "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/multimodal-rag-mixed-cpu/multimodal-rag-mixed-cpu_gemma_primary.log",
+          "metadata": {
+            "benchmark": null,
+            "cache": {
+              "cache_build_detected": false,
+              "cache_dir": "",
+              "cache_load_detected": true,
+              "cache_messages": [],
+              "cache_paths": [
+                "/data/local/tmp/litert_matrix_20260314/models/gemma3-270m-it-q8.qualcomm.sm8750.litertlm.tf_lite_aux.xnnpack_cache",
+                "/data/local/tmp/litert_matrix_20260314/models/gemma3-270m-it-q8.qualcomm.sm8750.litertlm.tf_lite_embedder.xnnpack_cache"
+              ]
+            },
+            "decode_us": 46836.0,
+            "env_exports": {},
+            "error_messages": [],
+            "prefill_us": 21734.0,
+            "response_text": "NPU",
+            "token_count": 3,
+            "total_latency_ms": 68.57
+          },
+          "response_text": "NPU",
+          "stage_id": "gemma270.npu",
+          "status": "pass"
+        },
+        {
+          "backend": "npu",
+          "latency_ms": 51.737,
+          "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/multimodal-rag-mixed-cpu/multimodal-rag-mixed-cpu_gemma_positive.log",
+          "metadata": {
+            "benchmark": null,
+            "cache": {
+              "cache_build_detected": false,
+              "cache_dir": "",
+              "cache_load_detected": true,
+              "cache_messages": [],
+              "cache_paths": [
+                "/data/local/tmp/litert_matrix_20260314/models/gemma3-270m-it-q8.qualcomm.sm8750.litertlm.tf_lite_aux.xnnpack_cache",
+                "/data/local/tmp/litert_matrix_20260314/models/gemma3-270m-it-q8.qualcomm.sm8750.litertlm.tf_lite_embedder.xnnpack_cache"
+              ]
+            },
+            "decode_us": 31580.0,
+            "env_exports": {},
+            "error_messages": [],
+            "prefill_us": 20157.0,
+            "response_text": "Yes",
+            "token_count": 2,
+            "total_latency_ms": 51.737
+          },
+          "response_text": "Yes",
+          "stage_id": "gemma270.npu",
+          "status": "pass"
+        },
+        {
+          "backend": "npu",
+          "latency_ms": 53.305,
+          "log_path": "docs/reports/knobpilot_end_to_end_live_holdout_20260316/live_device_holdout/runs/run_001/logs/multimodal-rag-mixed-cpu/multimodal-rag-mixed-cpu_gemma_negative.log",
+          "metadata": {
+            "benchmark": null,
+            "cache": {
+              "cache_build_detected": false,
+              "cache_dir": "",
+              "cache_load_detected": true,
+              "cache_messages": [],
+              "cache_paths": [
+                "/data/local/tmp/litert_matrix_20260314/models/gemma3-270m-it-q8.qualcomm.sm8750.litertlm.tf_lite_aux.xnnpack_cache",
+                "/data/local/tmp/litert_matrix_20260314/models/gemma3-270m-it-q8.qualcomm.sm8750.litertlm.tf_lite_embedder.xnnpack_cache"
+              ]
+            },
+            "decode_us": 32363.0,
+            "env_exports": {},
+            "error_messages": [],
+            "prefill_us": 20942.0,
+            "response_text": "No",
+            "token_count": 2,
+            "total_latency_ms": 53.305
+          },
+          "response_text": "No",
+          "stage_id": "gemma270.npu",
+          "status": "pass"
+        }
+      ],
+      "status": "pass",
+      "total_latency_ms": 6332.7488879987595,
+      "workload_id": "multimodal_rag"
+    }
+  ]
+}

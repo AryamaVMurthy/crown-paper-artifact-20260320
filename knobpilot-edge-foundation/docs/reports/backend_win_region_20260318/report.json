@@ -1,0 +1,60 @@
+{
+  "row_count": 6,
+  "rows": [
+    {
+      "evidence_note": "retained live baseline suite",
+      "headline_speedup": 1.0,
+      "ownership_class": "homogeneous",
+      "state_regime": "cold_cache",
+      "winner_backend_family": "cpu",
+      "winner_manifest_id": "vlm-one-shot-cpu-small",
+      "workload_id": "vlm_one_shot"
+    },
+    {
+      "evidence_note": "retained live baseline suite",
+      "headline_speedup": 2.28613335409497,
+      "ownership_class": "heterogeneous",
+      "state_regime": "cold_cache",
+      "winner_backend_family": "heterogeneous_cpu_npu",
+      "winner_manifest_id": "voice-assistant-hybrid-small",
+      "workload_id": "voice_assistant"
+    },
+    {
+      "evidence_note": "retained live baseline suite",
+      "headline_speedup": 1.267771160437528,
+      "ownership_class": "heterogeneous",
+      "state_regime": "cold_cache",
+      "winner_backend_family": "heterogeneous_npu_cpu_npu",
+      "winner_manifest_id": "multimodal-rag-mixed-cpu",
+      "workload_id": "multimodal_rag"
+    },
+    {
+      "evidence_note": "FastVLM warm-state study",
+      "headline_speedup": 1.001867443390081,
+      "ownership_class": "homogeneous",
+      "state_regime": "warm_cache",
+      "winner_backend_family": "npu_only",
+      "winner_manifest_id": "vlm-one-shot-npu-small",
+      "workload_id": "vlm_one_shot"
+    },
+    {
+      "evidence_note": "FastVLM true-reset study",
+      "headline_speedup": 1.0,
+      "ownership_class": "homogeneous",
+      "state_regime": "true_reset",
+      "winner_backend_family": "npu_only",
+      "winner_manifest_id": "vlm-one-shot-npu-small",
+      "workload_id": "vlm_one_shot"
+    },
+    {
+      "evidence_note": "Resident-window optimization surface; best at 64 requests with 8 CPU threads",
+      "headline_speedup": 16.050009211767804,
+      "ownership_class": "homogeneous",
+      "state_regime": "warm_resident",
+      "winner_backend_family": "cpu",
+      "winner_manifest_id": "gemma1b.cpu.resident_window",
+      "workload_id": "gemma1b_cpu_resident_window"
+    }
+  ],
+  "status": "pass"
+}

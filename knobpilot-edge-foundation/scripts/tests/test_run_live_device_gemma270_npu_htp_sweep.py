@@ -1,0 +1,57 @@
+import importlib.util
+import json
+import pathlib
+import sys
+import tempfile
+import unittest
+from unittest import mock
+
+
+def load_module():
+    module_path = (
+        pathlib.Path(__file__).resolve().parents[1]
+        / "run_live_device_gemma270_npu_htp_sweep.py"
+    )
+    spec = importlib.util.spec_from_file_location(
+        "run_live_device_gemma270_npu_htp_sweep",
+        module_path,
+    )
+    module = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+class RunLiveDeviceGemma270NpuHtpSweepScriptTest(unittest.TestCase):
+    def test_cli_emits_expected_artifacts(self):
+        module = load_module()
+        fake_rows = [
+            {
+                "mode": "burst",
+                "status": "pass",
+                "latency_ms": 52.0,
+                "response_text": "OK",
+                "log_path": "/tmp/burst.log",
+            },
+            {
+                "mode": "balanced",
+                "status": "pass",
+                "latency_ms": 57.0,
+                "response_text": "OK",
+                "log_path": "/tmp/balanced.log",
+            },
+        ]
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            output_dir = pathlib.Path(tmpdir) / "npu_htp_sweep"
+            with mock.patch.object(module, "run_htp_mode_sweep", return_value=fake_rows):
+                rc = module.main(["--output-dir", str(output_dir), "--modes", "burst,balanced"])
+
+            self.assertEqual(rc, 0)
+            payload = json.loads((output_dir / "report.json").read_text(encoding="utf-8"))
+            self.assertEqual(payload["summary"]["best_mode"], "burst")
+
+
+if __name__ == "__main__":
+    unittest.main()

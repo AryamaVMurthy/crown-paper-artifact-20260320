@@ -1,0 +1,584 @@
+{
+  "fail_count": 0,
+  "pass_count": 3,
+  "policies": [
+    {
+      "all_pass": true,
+      "cache_aware": true,
+      "description": "Support-aware scheduler using bounded-quality candidates and warm-state tracking.",
+      "fail_count": 0,
+      "failed_step_ids": [],
+      "failure_reasons": [],
+      "oracle_flip_count": 0,
+      "oracle_flip_rate": null,
+      "oracle_observation_count": 0,
+      "pass_count": 3,
+      "pass_rate": 1.0,
+      "policy_id": "scheduler_support_cache_aware",
+      "repeat_count": 3,
+      "selection_mode": "scheduler",
+      "steps": [
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 7434.460729019356,
+            "mean": 6878.644399009936,
+            "min": 6599.720640982534
+          },
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 3,
+          "prediction_error_ms": {
+            "max": 640.0992290193562,
+            "mean": 342.44992033630086,
+            "min": 192.60967297208026
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "multimodal-rag-mixed-cpu"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-001-rag-cold",
+          "unique_errors": [],
+          "workload_id": "multimodal_rag"
+        },
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 6420.92991899699,
+            "mean": 6010.037657688372,
+            "min": 5786.767678044271
+          },
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 3,
+          "prediction_error_ms": {
+            "max": 1565.4403189969898,
+            "mean": 1154.548057688372,
+            "min": 931.2780780442708
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "vlm-one-shot-cpu-small"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-002-vlm-after-rag",
+          "unique_errors": [],
+          "workload_id": "vlm_one_shot"
+        },
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 1642.017,
+            "mean": 1013.2490000000001,
+            "min": 695.009
+          },
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 3,
+          "prediction_error_ms": {
+            "max": 965.153,
+            "mean": 336.385,
+            "min": 18.144999999999982
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "voice-assistant-hybrid-small"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-003-voice-after-vlm",
+          "unique_errors": [],
+          "workload_id": "voice_assistant"
+        },
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 7415.196220041253,
+            "mean": 6349.789429320178,
+            "min": 5794.744071958121
+          },
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 3,
+          "prediction_error_ms": {
+            "max": 2402.5539200412522,
+            "mean": 1337.1471293201773,
+            "min": 782.1017719581205
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "vlm-one-shot-cpu-small"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-004-vlm-repeat",
+          "unique_errors": [],
+          "workload_id": "vlm_one_shot"
+        }
+      ],
+      "total_latency_ms": {
+        "max": 22912.6039,
+        "mean": 20251.7205,
+        "min": 18883.9534
+      },
+      "total_regret_ms": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0
+      }
+    },
+    {
+      "all_pass": false,
+      "cache_aware": false,
+      "description": "Same bounded candidate set, but hot-stage state is ignored between requests.",
+      "fail_count": 1,
+      "failed_step_ids": [
+        "step-003-voice-after-vlm"
+      ],
+      "failure_reasons": [
+        "Policy scheduler_support_cache_oblivious selected manifest voice-assistant-hybrid-small for step step-003-voice-after-vlm, and the device run failed with status error: Whisper instrumentation completed but did not emit both CPU and NPU transcript lines after explicit app-state reset. See log: docs/reports/mixed_default_large_static_search_20260318/runs/run_001/scheduler_support_cache_oblivious/logs/scheduler_support_cache_oblivious/step-003-voice-after-vlm/voice-assistant-hybrid-small/voice-assistant-hybrid-small_whisper_bundle.log. Remediation: inspect the captured logcat for partial execution, native crashes, or missing model seeds."
+      ],
+      "oracle_flip_count": 0,
+      "oracle_flip_rate": null,
+      "oracle_observation_count": 0,
+      "pass_count": 2,
+      "pass_rate": 0.6666666666666666,
+      "policy_id": "scheduler_support_cache_oblivious",
+      "repeat_count": 3,
+      "selection_mode": "scheduler",
+      "steps": [
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 8618.05853701005,
+            "mean": 7811.630524989004,
+            "min": 6515.5406649697015
+          },
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 3,
+          "prediction_error_ms": {
+            "max": 1823.6970370100507,
+            "mean": 1203.1495816758697,
+            "min": 278.82083503029844
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "multimodal-rag-mixed-cpu"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-001-rag-cold",
+          "unique_errors": [],
+          "workload_id": "multimodal_rag"
+        },
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 8584.835485962685,
+            "mean": 7353.736815644273,
+            "min": 5725.010357971769
+          },
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 3,
+          "prediction_error_ms": {
+            "max": 3729.3458859626853,
+            "mean": 2498.247215644273,
+            "min": 869.520757971769
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "vlm-one-shot-cpu-small"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-002-vlm-after-rag",
+          "unique_errors": [],
+          "workload_id": "vlm_one_shot"
+        },
+        {
+          "all_pass": false,
+          "fail_count": 1,
+          "measured_latency_ms": {
+            "max": 775.279,
+            "mean": 736.492,
+            "min": 697.705
+          },
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 2,
+          "prediction_error_ms": {
+            "max": 696.864,
+            "mean": 258.70666666666665,
+            "min": 0.8410000000000082
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "voice-assistant-hybrid-small"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-003-voice-after-vlm",
+          "unique_errors": [
+            "Whisper instrumentation completed but did not emit both CPU and NPU transcript lines after explicit app-state reset. See log: docs/reports/mixed_default_large_static_search_20260318/runs/run_001/scheduler_support_cache_oblivious/logs/scheduler_support_cache_oblivious/step-003-voice-after-vlm/voice-assistant-hybrid-small/voice-assistant-hybrid-small_whisper_bundle.log. Remediation: inspect the captured logcat for partial execution, native crashes, or missing model seeds."
+          ],
+          "workload_id": "voice_assistant"
+        },
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 6062.067790015135,
+            "mean": 5928.10143250972,
+            "min": 5794.135075004306
+          },
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 2,
+          "prediction_error_ms": {
+            "max": 1206.578190015135,
+            "mean": 1072.6118325097204,
+            "min": 938.6454750043058
+          },
+          "regret_ms": null,
+          "repeat_count": 2,
+          "selected_manifest_ids": [
+            "vlm-one-shot-cpu-small"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-004-vlm-repeat",
+          "unique_errors": [],
+          "workload_id": "vlm_one_shot"
+        }
+      ],
+      "total_latency_ms": {
+        "max": 23206.7699,
+        "mean": 20969.5805,
+        "min": 18732.3911
+      },
+      "total_regret_ms": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0
+      }
+    },
+    {
+      "all_pass": true,
+      "cache_aware": true,
+      "description": "Fixed baseline using the current isolated-workload winners.",
+      "fail_count": 0,
+      "failed_step_ids": [],
+      "failure_reasons": [],
+      "oracle_flip_count": 0,
+      "oracle_flip_rate": null,
+      "oracle_observation_count": 0,
+      "pass_count": 3,
+      "pass_rate": 1.0,
+      "policy_id": "static_isolated_best",
+      "repeat_count": 3,
+      "selection_mode": "static",
+      "steps": [
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 8078.5663729595535,
+            "mean": 7157.168558968486,
+            "min": 6589.736797965375
+          },
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 3,
+          "prediction_error_ms": {
+            "max": 1284.2048729595535,
+            "mean": 499.2235269915688,
+            "min": 8.84100598052828
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "multimodal-rag-mixed-cpu"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-001-rag-cold",
+          "unique_errors": [],
+          "workload_id": "multimodal_rag"
+        },
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 8101.08441504417,
+            "mean": 6594.78530602064,
+            "min": 5786.32498398656
+          },
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 3,
+          "prediction_error_ms": {
+            "max": 3245.59481504417,
+            "mean": 1739.29570602064,
+            "min": 930.8353839865604
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "vlm-one-shot-cpu-small"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-002-vlm-after-rag",
+          "unique_errors": [],
+          "workload_id": "vlm_one_shot"
+        },
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 1064.122,
+            "mean": 816.527,
+            "min": 689.684
+          },
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 3,
+          "prediction_error_ms": {
+            "max": 387.25800000000004,
+            "mean": 139.66299999999998,
+            "min": 12.819999999999936
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "voice-assistant-hybrid-small"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-003-voice-after-vlm",
+          "unique_errors": [],
+          "workload_id": "voice_assistant"
+        },
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 8728.28052699333,
+            "mean": 6805.237412666126,
+            "min": 5803.207824006677
+          },
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 3,
+          "prediction_error_ms": {
+            "max": 3715.63822699333,
+            "mean": 1792.5951126661255,
+            "min": 790.5655240066762
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "vlm-one-shot-cpu-small"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-004-vlm-repeat",
+          "unique_errors": [],
+          "workload_id": "vlm_one_shot"
+        }
+      ],
+      "total_latency_ms": {
+        "max": 25972.0533,
+        "mean": 21373.718266666667,
+        "min": 18868.9536
+      },
+      "total_regret_ms": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0
+      }
+    },
+    {
+      "all_pass": false,
+      "cache_aware": true,
+      "description": "Fixed large-model NPU-heavy mix using Gemma1B-backed voice and RAG paths.",
+      "fail_count": 3,
+      "failed_step_ids": [
+        "step-001-rag-cold"
+      ],
+      "failure_reasons": [
+        "Policy static_large_npu_mix selected manifest multimodal-rag-large for step step-001-rag-cold, and the device run failed with status error: Command failed with rc=134: adb shell 'cd /data/local/tmp/graphpilot_edge && export LD_LIBRARY_PATH=/data/local/tmp/litert_matrix_20260314/bin:/data/local/tmp/litert_matrix_20260314/runtime_clean/dispatch_libs && export ADSP_LIBRARY_PATH='\"'\"'/data/local/tmp/litert_matrix_20260314/runtime_clean/hexagon-v79;/vendor/dsp/cdsp;/vendor/lib/rfsa/adsp;/system/lib/rfsa/adsp;/system/vendor/lib/rfsa/adsp;/dsp'\"'\"' && export LITERT_LM_EVENT_MODE=1 && export LITERT_LM_NPU_AUX_BACKEND=cpu && export LITERT_LM_NPU_EMBEDDER_BACKEND=cpu && export LITERT_LM_DISABLE_PROMPT_EMBEDDING_LOOKUP_MANAGER=1 && /data/local/tmp/litert_matrix_20260314/bin/litert_lm_advanced_main --backend=npu --model_path=/data/local/tmp/graphpilot_edge/Gemma3-1B-IT_q4_ekv1280_sm8750.litertlm --litert_dispatch_lib_dir=/data/local/tmp/litert_matrix_20260314/runtime_clean/dispatch_libs --input_prompt='\"'\"'Caption: A man with short brown hair, dressed in a blue shirt and a dark suit\nDoes the caption describe a man? Reply exactly with yes or no.'\"'\"' --max_num_tokens=128 --max_output_tokens=4 --expected_output=yes'\nSee log: docs/reports/mixed_default_large_static_search_20260318/runs/run_001/static_large_npu_mix/logs/static_large_npu_mix/step-001-rag-cold/multimodal-rag-large/multimodal-rag-large_gemma_positive.log",
+        "Policy static_large_npu_mix selected manifest multimodal-rag-large for step step-001-rag-cold, and the device run failed with status error: Command failed with rc=134: adb shell 'cd /data/local/tmp/graphpilot_edge && export LD_LIBRARY_PATH=/data/local/tmp/litert_matrix_20260314/bin:/data/local/tmp/litert_matrix_20260314/runtime_clean/dispatch_libs && export ADSP_LIBRARY_PATH='\"'\"'/data/local/tmp/litert_matrix_20260314/runtime_clean/hexagon-v79;/vendor/dsp/cdsp;/vendor/lib/rfsa/adsp;/system/lib/rfsa/adsp;/system/vendor/lib/rfsa/adsp;/dsp'\"'\"' && export LITERT_LM_EVENT_MODE=1 && export LITERT_LM_NPU_AUX_BACKEND=cpu && export LITERT_LM_NPU_EMBEDDER_BACKEND=cpu && export LITERT_LM_DISABLE_PROMPT_EMBEDDING_LOOKUP_MANAGER=1 && /data/local/tmp/litert_matrix_20260314/bin/litert_lm_advanced_main --backend=npu --model_path=/data/local/tmp/graphpilot_edge/Gemma3-1B-IT_q4_ekv1280_sm8750.litertlm --litert_dispatch_lib_dir=/data/local/tmp/litert_matrix_20260314/runtime_clean/dispatch_libs --input_prompt='\"'\"'Caption: A man with short brown hair, dressed in a blue shirt and a dark suit\nDoes the caption describe a man? Reply exactly with yes or no.'\"'\"' --max_num_tokens=128 --max_output_tokens=4 --expected_output=yes'\nSee log: docs/reports/mixed_default_large_static_search_20260318/runs/run_002/static_large_npu_mix/logs/static_large_npu_mix/step-001-rag-cold/multimodal-rag-large/multimodal-rag-large_gemma_positive.log",
+        "Policy static_large_npu_mix selected manifest multimodal-rag-large for step step-001-rag-cold, and the device run failed with status error: Command failed with rc=134: adb shell 'cd /data/local/tmp/graphpilot_edge && export LD_LIBRARY_PATH=/data/local/tmp/litert_matrix_20260314/bin:/data/local/tmp/litert_matrix_20260314/runtime_clean/dispatch_libs && export ADSP_LIBRARY_PATH='\"'\"'/data/local/tmp/litert_matrix_20260314/runtime_clean/hexagon-v79;/vendor/dsp/cdsp;/vendor/lib/rfsa/adsp;/system/lib/rfsa/adsp;/system/vendor/lib/rfsa/adsp;/dsp'\"'\"' && export LITERT_LM_EVENT_MODE=1 && export LITERT_LM_NPU_AUX_BACKEND=cpu && export LITERT_LM_NPU_EMBEDDER_BACKEND=cpu && export LITERT_LM_DISABLE_PROMPT_EMBEDDING_LOOKUP_MANAGER=1 && /data/local/tmp/litert_matrix_20260314/bin/litert_lm_advanced_main --backend=npu --model_path=/data/local/tmp/graphpilot_edge/Gemma3-1B-IT_q4_ekv1280_sm8750.litertlm --litert_dispatch_lib_dir=/data/local/tmp/litert_matrix_20260314/runtime_clean/dispatch_libs --input_prompt='\"'\"'Caption: A man with short brown hair, dressed in a blue shirt and a dark suit\nDoes the caption describe a man? Reply exactly with yes or no.'\"'\"' --max_num_tokens=128 --max_output_tokens=4 --expected_output=yes'\nSee log: docs/reports/mixed_default_large_static_search_20260318/runs/run_003/static_large_npu_mix/logs/static_large_npu_mix/step-001-rag-cold/multimodal-rag-large/multimodal-rag-large_gemma_positive.log"
+      ],
+      "oracle_flip_count": 0,
+      "oracle_flip_rate": null,
+      "oracle_observation_count": 0,
+      "pass_count": 0,
+      "pass_rate": 0.0,
+      "policy_id": "static_large_npu_mix",
+      "repeat_count": 3,
+      "selection_mode": "static",
+      "steps": [
+        {
+          "all_pass": false,
+          "fail_count": 3,
+          "measured_latency_ms": null,
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 0,
+          "prediction_error_ms": {
+            "max": 8475.541,
+            "mean": 8475.541,
+            "min": 8475.541
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "multimodal-rag-large"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-001-rag-cold",
+          "unique_errors": [
+            "Command failed with rc=134: adb shell 'cd /data/local/tmp/graphpilot_edge && export LD_LIBRARY_PATH=/data/local/tmp/litert_matrix_20260314/bin:/data/local/tmp/litert_matrix_20260314/runtime_clean/dispatch_libs && export ADSP_LIBRARY_PATH='\"'\"'/data/local/tmp/litert_matrix_20260314/runtime_clean/hexagon-v79;/vendor/dsp/cdsp;/vendor/lib/rfsa/adsp;/system/lib/rfsa/adsp;/system/vendor/lib/rfsa/adsp;/dsp'\"'\"' && export LITERT_LM_EVENT_MODE=1 && export LITERT_LM_NPU_AUX_BACKEND=cpu && export LITERT_LM_NPU_EMBEDDER_BACKEND=cpu && export LITERT_LM_DISABLE_PROMPT_EMBEDDING_LOOKUP_MANAGER=1 && /data/local/tmp/litert_matrix_20260314/bin/litert_lm_advanced_main --backend=npu --model_path=/data/local/tmp/graphpilot_edge/Gemma3-1B-IT_q4_ekv1280_sm8750.litertlm --litert_dispatch_lib_dir=/data/local/tmp/litert_matrix_20260314/runtime_clean/dispatch_libs --input_prompt='\"'\"'Caption: A man with short brown hair, dressed in a blue shirt and a dark suit\nDoes the caption describe a man? Reply exactly with yes or no.'\"'\"' --max_num_tokens=128 --max_output_tokens=4 --expected_output=yes'\nSee log: docs/reports/mixed_default_large_static_search_20260318/runs/run_001/static_large_npu_mix/logs/static_large_npu_mix/step-001-rag-cold/multimodal-rag-large/multimodal-rag-large_gemma_positive.log",
+            "Command failed with rc=134: adb shell 'cd /data/local/tmp/graphpilot_edge && export LD_LIBRARY_PATH=/data/local/tmp/litert_matrix_20260314/bin:/data/local/tmp/litert_matrix_20260314/runtime_clean/dispatch_libs && export ADSP_LIBRARY_PATH='\"'\"'/data/local/tmp/litert_matrix_20260314/runtime_clean/hexagon-v79;/vendor/dsp/cdsp;/vendor/lib/rfsa/adsp;/system/lib/rfsa/adsp;/system/vendor/lib/rfsa/adsp;/dsp'\"'\"' && export LITERT_LM_EVENT_MODE=1 && export LITERT_LM_NPU_AUX_BACKEND=cpu && export LITERT_LM_NPU_EMBEDDER_BACKEND=cpu && export LITERT_LM_DISABLE_PROMPT_EMBEDDING_LOOKUP_MANAGER=1 && /data/local/tmp/litert_matrix_20260314/bin/litert_lm_advanced_main --backend=npu --model_path=/data/local/tmp/graphpilot_edge/Gemma3-1B-IT_q4_ekv1280_sm8750.litertlm --litert_dispatch_lib_dir=/data/local/tmp/litert_matrix_20260314/runtime_clean/dispatch_libs --input_prompt='\"'\"'Caption: A man with short brown hair, dressed in a blue shirt and a dark suit\nDoes the caption describe a man? Reply exactly with yes or no.'\"'\"' --max_num_tokens=128 --max_output_tokens=4 --expected_output=yes'\nSee log: docs/reports/mixed_default_large_static_search_20260318/runs/run_002/static_large_npu_mix/logs/static_large_npu_mix/step-001-rag-cold/multimodal-rag-large/multimodal-rag-large_gemma_positive.log",
+            "Command failed with rc=134: adb shell 'cd /data/local/tmp/graphpilot_edge && export LD_LIBRARY_PATH=/data/local/tmp/litert_matrix_20260314/bin:/data/local/tmp/litert_matrix_20260314/runtime_clean/dispatch_libs && export ADSP_LIBRARY_PATH='\"'\"'/data/local/tmp/litert_matrix_20260314/runtime_clean/hexagon-v79;/vendor/dsp/cdsp;/vendor/lib/rfsa/adsp;/system/lib/rfsa/adsp;/system/vendor/lib/rfsa/adsp;/dsp'\"'\"' && export LITERT_LM_EVENT_MODE=1 && export LITERT_LM_NPU_AUX_BACKEND=cpu && export LITERT_LM_NPU_EMBEDDER_BACKEND=cpu && export LITERT_LM_DISABLE_PROMPT_EMBEDDING_LOOKUP_MANAGER=1 && /data/local/tmp/litert_matrix_20260314/bin/litert_lm_advanced_main --backend=npu --model_path=/data/local/tmp/graphpilot_edge/Gemma3-1B-IT_q4_ekv1280_sm8750.litertlm --litert_dispatch_lib_dir=/data/local/tmp/litert_matrix_20260314/runtime_clean/dispatch_libs --input_prompt='\"'\"'Caption: A man with short brown hair, dressed in a blue shirt and a dark suit\nDoes the caption describe a man? Reply exactly with yes or no.'\"'\"' --max_num_tokens=128 --max_output_tokens=4 --expected_output=yes'\nSee log: docs/reports/mixed_default_large_static_search_20260318/runs/run_003/static_large_npu_mix/logs/static_large_npu_mix/step-001-rag-cold/multimodal-rag-large/multimodal-rag-large_gemma_positive.log"
+          ],
+          "workload_id": "multimodal_rag"
+        }
+      ],
+      "total_latency_ms": null,
+      "total_regret_ms": null
+    },
+    {
+      "all_pass": false,
+      "cache_aware": true,
+      "description": "Fixed CPU-heavy large-model mix using Gemma1B CPU for repeated assistant turns.",
+      "fail_count": 3,
+      "failed_step_ids": [
+        "step-001-rag-cold"
+      ],
+      "failure_reasons": [
+        "Policy static_large_cpu_mix selected manifest multimodal-rag-cpu for step step-001-rag-cold, and the device run failed with status error: Command failed with rc=134: adb shell 'cd /data/local/tmp/litert_matrix_20260314 && export LD_LIBRARY_PATH=/data/local/tmp/litert_matrix_20260314/bin:/data/local/tmp/litert_matrix_20260314/runtime_clean/dispatch_libs && export LITERT_LM_EVENT_MODE=1 && ./bin/litert_lm_advanced_main --backend=cpu --model_path=/data/local/tmp/litert_matrix_20260314/models/gemma3-270m-it-q8.litertlm --input_prompt='\"'\"'Caption: A man with short brown hair, dressed in a blue shirt and a dark suit\nDoes the caption describe a dog? Reply exactly with yes or no.'\"'\"' --max_num_tokens=128 --max_output_tokens=4 --expected_output=no'\nSee log: docs/reports/mixed_default_large_static_search_20260318/runs/run_001/static_large_cpu_mix/logs/static_large_cpu_mix/step-001-rag-cold/multimodal-rag-cpu/multimodal-rag-cpu_gemma_negative.log",
+        "Policy static_large_cpu_mix selected manifest multimodal-rag-cpu for step step-001-rag-cold, and the device run failed with status error: Command failed with rc=134: adb shell 'cd /data/local/tmp/litert_matrix_20260314 && export LD_LIBRARY_PATH=/data/local/tmp/litert_matrix_20260314/bin:/data/local/tmp/litert_matrix_20260314/runtime_clean/dispatch_libs && export LITERT_LM_EVENT_MODE=1 && ./bin/litert_lm_advanced_main --backend=cpu --model_path=/data/local/tmp/litert_matrix_20260314/models/gemma3-270m-it-q8.litertlm --input_prompt='\"'\"'Caption: A man with short brown hair, dressed in a blue shirt and a dark suit\nDoes the caption describe a dog? Reply exactly with yes or no.'\"'\"' --max_num_tokens=128 --max_output_tokens=4 --expected_output=no'\nSee log: docs/reports/mixed_default_large_static_search_20260318/runs/run_002/static_large_cpu_mix/logs/static_large_cpu_mix/step-001-rag-cold/multimodal-rag-cpu/multimodal-rag-cpu_gemma_negative.log",
+        "Policy static_large_cpu_mix selected manifest multimodal-rag-cpu for step step-001-rag-cold, and the device run failed with status error: Command failed with rc=134: adb shell 'cd /data/local/tmp/litert_matrix_20260314 && export LD_LIBRARY_PATH=/data/local/tmp/litert_matrix_20260314/bin:/data/local/tmp/litert_matrix_20260314/runtime_clean/dispatch_libs && export LITERT_LM_EVENT_MODE=1 && ./bin/litert_lm_advanced_main --backend=cpu --model_path=/data/local/tmp/litert_matrix_20260314/models/gemma3-270m-it-q8.litertlm --input_prompt='\"'\"'Caption: A man with short brown hair, dressed in a blue shirt and a dark suit\nDoes the caption describe a dog? Reply exactly with yes or no.'\"'\"' --max_num_tokens=128 --max_output_tokens=4 --expected_output=no'\nSee log: docs/reports/mixed_default_large_static_search_20260318/runs/run_003/static_large_cpu_mix/logs/static_large_cpu_mix/step-001-rag-cold/multimodal-rag-cpu/multimodal-rag-cpu_gemma_negative.log"
+      ],
+      "oracle_flip_count": 0,
+      "oracle_flip_rate": null,
+      "oracle_observation_count": 0,
+      "pass_count": 0,
+      "pass_rate": 0.0,
+      "policy_id": "static_large_cpu_mix",
+      "repeat_count": 3,
+      "selection_mode": "static",
+      "steps": [
+        {
+          "all_pass": false,
+          "fail_count": 3,
+          "measured_latency_ms": null,
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 0,
+          "prediction_error_ms": {
+            "max": 6284.2431,
+            "mean": 6284.2431,
+            "min": 6284.2431
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "multimodal-rag-cpu"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-001-rag-cold",
+          "unique_errors": [
+            "Command failed with rc=134: adb shell 'cd /data/local/tmp/litert_matrix_20260314 && export LD_LIBRARY_PATH=/data/local/tmp/litert_matrix_20260314/bin:/data/local/tmp/litert_matrix_20260314/runtime_clean/dispatch_libs && export LITERT_LM_EVENT_MODE=1 && ./bin/litert_lm_advanced_main --backend=cpu --model_path=/data/local/tmp/litert_matrix_20260314/models/gemma3-270m-it-q8.litertlm --input_prompt='\"'\"'Caption: A man with short brown hair, dressed in a blue shirt and a dark suit\nDoes the caption describe a dog? Reply exactly with yes or no.'\"'\"' --max_num_tokens=128 --max_output_tokens=4 --expected_output=no'\nSee log: docs/reports/mixed_default_large_static_search_20260318/runs/run_001/static_large_cpu_mix/logs/static_large_cpu_mix/step-001-rag-cold/multimodal-rag-cpu/multimodal-rag-cpu_gemma_negative.log",
+            "Command failed with rc=134: adb shell 'cd /data/local/tmp/litert_matrix_20260314 && export LD_LIBRARY_PATH=/data/local/tmp/litert_matrix_20260314/bin:/data/local/tmp/litert_matrix_20260314/runtime_clean/dispatch_libs && export LITERT_LM_EVENT_MODE=1 && ./bin/litert_lm_advanced_main --backend=cpu --model_path=/data/local/tmp/litert_matrix_20260314/models/gemma3-270m-it-q8.litertlm --input_prompt='\"'\"'Caption: A man with short brown hair, dressed in a blue shirt and a dark suit\nDoes the caption describe a dog? Reply exactly with yes or no.'\"'\"' --max_num_tokens=128 --max_output_tokens=4 --expected_output=no'\nSee log: docs/reports/mixed_default_large_static_search_20260318/runs/run_002/static_large_cpu_mix/logs/static_large_cpu_mix/step-001-rag-cold/multimodal-rag-cpu/multimodal-rag-cpu_gemma_negative.log",
+            "Command failed with rc=134: adb shell 'cd /data/local/tmp/litert_matrix_20260314 && export LD_LIBRARY_PATH=/data/local/tmp/litert_matrix_20260314/bin:/data/local/tmp/litert_matrix_20260314/runtime_clean/dispatch_libs && export LITERT_LM_EVENT_MODE=1 && ./bin/litert_lm_advanced_main --backend=cpu --model_path=/data/local/tmp/litert_matrix_20260314/models/gemma3-270m-it-q8.litertlm --input_prompt='\"'\"'Caption: A man with short brown hair, dressed in a blue shirt and a dark suit\nDoes the caption describe a dog? Reply exactly with yes or no.'\"'\"' --max_num_tokens=128 --max_output_tokens=4 --expected_output=no'\nSee log: docs/reports/mixed_default_large_static_search_20260318/runs/run_003/static_large_cpu_mix/logs/static_large_cpu_mix/step-001-rag-cold/multimodal-rag-cpu/multimodal-rag-cpu_gemma_negative.log"
+          ],
+          "workload_id": "multimodal_rag"
+        }
+      ],
+      "total_latency_ms": null,
+      "total_regret_ms": null
+    }
+  ],
+  "policy_count": 5,
+  "repeat_count": 3,
+  "runs": [
+    {
+      "failing_policy_count": 3,
+      "order": [
+        "scheduler_support_cache_aware",
+        "scheduler_support_cache_oblivious",
+        "static_isolated_best",
+        "static_large_npu_mix",
+        "static_large_cpu_mix"
+      ],
+      "policy_count": 5,
+      "run_id": "run_001",
+      "status": "pass"
+    },
+    {
+      "failing_policy_count": 2,
+      "order": [
+        "scheduler_support_cache_oblivious",
+        "static_isolated_best",
+        "static_large_npu_mix",
+        "static_large_cpu_mix",
+        "scheduler_support_cache_aware"
+      ],
+      "policy_count": 5,
+      "run_id": "run_002",
+      "status": "pass"
+    },
+    {
+      "failing_policy_count": 2,
+      "order": [
+        "static_isolated_best",
+        "static_large_npu_mix",
+        "static_large_cpu_mix",
+        "scheduler_support_cache_aware",
+        "scheduler_support_cache_oblivious"
+      ],
+      "policy_count": 5,
+      "run_id": "run_003",
+      "status": "pass"
+    }
+  ],
+  "status": "pass"
+}

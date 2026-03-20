@@ -1,0 +1,89 @@
+{
+  "rows": [
+    {
+      "latency_ms": 51.39,
+      "log_path": "docs/reports/gemma270_npu_hvx_sweep_20260316/logs/gemma270_npu_hvx_0.log",
+      "metadata": {
+        "benchmark": null,
+        "decode_us": 31315.0,
+        "env_exports": {
+          "LITERT_LM_QNN_NUM_HVX_THREADS": "0"
+        },
+        "error_messages": [],
+        "prefill_us": 20075.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 51.39
+      },
+      "num_hvx_threads": 0,
+      "response_text": "OK",
+      "status": "pass"
+    },
+    {
+      "latency_ms": 54.066,
+      "log_path": "docs/reports/gemma270_npu_hvx_sweep_20260316/logs/gemma270_npu_hvx_1.log",
+      "metadata": {
+        "benchmark": null,
+        "decode_us": 33305.0,
+        "env_exports": {
+          "LITERT_LM_QNN_NUM_HVX_THREADS": "1"
+        },
+        "error_messages": [],
+        "prefill_us": 20761.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 54.066
+      },
+      "num_hvx_threads": 1,
+      "response_text": "OK",
+      "status": "pass"
+    },
+    {
+      "latency_ms": 51.324,
+      "log_path": "docs/reports/gemma270_npu_hvx_sweep_20260316/logs/gemma270_npu_hvx_2.log",
+      "metadata": {
+        "benchmark": null,
+        "decode_us": 31229.0,
+        "env_exports": {
+          "LITERT_LM_QNN_NUM_HVX_THREADS": "2"
+        },
+        "error_messages": [],
+        "prefill_us": 20095.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 51.324
+      },
+      "num_hvx_threads": 2,
+      "response_text": "OK",
+      "status": "pass"
+    },
+    {
+      "latency_ms": 53.508,
+      "log_path": "docs/reports/gemma270_npu_hvx_sweep_20260316/logs/gemma270_npu_hvx_4.log",
+      "metadata": {
+        "benchmark": null,
+        "decode_us": 32965.0,
+        "env_exports": {
+          "LITERT_LM_QNN_NUM_HVX_THREADS": "4"
+        },
+        "error_messages": [],
+        "prefill_us": 20543.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 53.508
+      },
+      "num_hvx_threads": 4,
+      "response_text": "OK",
+      "status": "pass"
+    }
+  ],
+  "summary": {
+    "baseline_latency_ms": 51.39,
+    "baseline_num_hvx_threads": 0,
+    "best_latency_ms": 51.324,
+    "best_num_hvx_threads": 2,
+    "best_speedup_vs_baseline": 1.0012859480944587,
+    "row_count": 4,
+    "status": "pass"
+  }
+}

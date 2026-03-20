@@ -1,0 +1,89 @@
+{
+  "rows": [
+    {
+      "latency_ms": 54.309,
+      "log_path": "docs/reports/gemma270_npu_vtcm_sweep_20260316/logs/gemma270_npu_vtcm_0mb.log",
+      "metadata": {
+        "benchmark": null,
+        "decode_us": 33788.0,
+        "env_exports": {
+          "LITERT_LM_QNN_VTCM_SIZE_MB": "0"
+        },
+        "error_messages": [],
+        "prefill_us": 20521.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 54.309
+      },
+      "response_text": "OK",
+      "status": "pass",
+      "vtcm_size_mb": 0
+    },
+    {
+      "latency_ms": 50.23,
+      "log_path": "docs/reports/gemma270_npu_vtcm_sweep_20260316/logs/gemma270_npu_vtcm_2mb.log",
+      "metadata": {
+        "benchmark": null,
+        "decode_us": 32001.0,
+        "env_exports": {
+          "LITERT_LM_QNN_VTCM_SIZE_MB": "2"
+        },
+        "error_messages": [],
+        "prefill_us": 18229.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 50.23
+      },
+      "response_text": "OK",
+      "status": "pass",
+      "vtcm_size_mb": 2
+    },
+    {
+      "latency_ms": 51.908,
+      "log_path": "docs/reports/gemma270_npu_vtcm_sweep_20260316/logs/gemma270_npu_vtcm_4mb.log",
+      "metadata": {
+        "benchmark": null,
+        "decode_us": 31421.0,
+        "env_exports": {
+          "LITERT_LM_QNN_VTCM_SIZE_MB": "4"
+        },
+        "error_messages": [],
+        "prefill_us": 20487.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 51.908
+      },
+      "response_text": "OK",
+      "status": "pass",
+      "vtcm_size_mb": 4
+    },
+    {
+      "latency_ms": 49.656,
+      "log_path": "docs/reports/gemma270_npu_vtcm_sweep_20260316/logs/gemma270_npu_vtcm_8mb.log",
+      "metadata": {
+        "benchmark": null,
+        "decode_us": 31236.0,
+        "env_exports": {
+          "LITERT_LM_QNN_VTCM_SIZE_MB": "8"
+        },
+        "error_messages": [],
+        "prefill_us": 18420.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 49.656
+      },
+      "response_text": "OK",
+      "status": "pass",
+      "vtcm_size_mb": 8
+    }
+  ],
+  "summary": {
+    "baseline_latency_ms": 54.309,
+    "baseline_vtcm_size_mb": 0,
+    "best_latency_ms": 49.656,
+    "best_speedup_vs_baseline": 1.0937046882551957,
+    "best_vtcm_size_mb": 8,
+    "row_count": 4,
+    "status": "pass"
+  }
+}

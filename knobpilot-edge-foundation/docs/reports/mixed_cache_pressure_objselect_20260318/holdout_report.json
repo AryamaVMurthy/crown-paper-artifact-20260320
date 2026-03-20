@@ -1,0 +1,560 @@
+{
+  "fail_count": 0,
+  "pass_count": 3,
+  "policies": [
+    {
+      "all_pass": false,
+      "cache_aware": true,
+      "description": "Support-aware scheduler using bounded-quality candidates and warm-state tracking.",
+      "fail_count": 1,
+      "failed_step_ids": [
+        "step-002-voice-after-vlm"
+      ],
+      "failure_reasons": [
+        "Policy scheduler_support_cache_aware selected manifest voice-assistant-hybrid-small for step step-002-voice-after-vlm, and the device run failed with status error: Whisper instrumentation completed but did not emit both CPU and NPU transcript lines after explicit app-state reset. See log: docs/reports/mixed_cache_pressure_objselect_20260318/runs/run_001/scheduler_support_cache_aware/logs/scheduler_support_cache_aware/step-002-voice-after-vlm/voice-assistant-hybrid-small/voice-assistant-hybrid-small_whisper_bundle.log. Remediation: inspect the captured logcat for partial execution, native crashes, or missing model seeds."
+      ],
+      "oracle_flip_count": 0,
+      "oracle_flip_rate": null,
+      "oracle_observation_count": 0,
+      "pass_count": 2,
+      "pass_rate": 0.6666666666666666,
+      "policy_id": "scheduler_support_cache_aware",
+      "repeat_count": 3,
+      "selection_mode": "scheduler",
+      "steps": [
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 5881.925488996785,
+            "mean": 5798.802947994166,
+            "min": 5714.322539977729
+          },
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 3,
+          "prediction_error_ms": {
+            "max": 1026.4358889967853,
+            "mean": 943.3133479941665,
+            "min": 858.8329399777294
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "vlm-one-shot-cpu-small"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-001-vlm-cold",
+          "unique_errors": [],
+          "workload_id": "vlm_one_shot"
+        },
+        {
+          "all_pass": false,
+          "fail_count": 1,
+          "measured_latency_ms": {
+            "max": 711.256,
+            "mean": 706.06,
+            "min": 700.864
+          },
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 2,
+          "prediction_error_ms": {
+            "max": 696.864,
+            "mean": 238.41866666666667,
+            "min": 4.0
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "voice-assistant-hybrid-small"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-002-voice-after-vlm",
+          "unique_errors": [
+            "Whisper instrumentation completed but did not emit both CPU and NPU transcript lines after explicit app-state reset. See log: docs/reports/mixed_cache_pressure_objselect_20260318/runs/run_001/scheduler_support_cache_aware/logs/scheduler_support_cache_aware/step-002-voice-after-vlm/voice-assistant-hybrid-small/voice-assistant-hybrid-small_whisper_bundle.log. Remediation: inspect the captured logcat for partial execution, native crashes, or missing model seeds."
+          ],
+          "workload_id": "voice_assistant"
+        },
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 6496.931928034708,
+            "mean": 6459.892002006392,
+            "min": 6422.852075978077
+          },
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 2,
+          "prediction_error_ms": {
+            "max": 351.5094240219232,
+            "mean": 314.46949799360755,
+            "min": 277.42957196529187
+          },
+          "regret_ms": null,
+          "repeat_count": 2,
+          "selected_manifest_ids": [
+            "multimodal-rag-mixed-cpu"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-003-rag-after-voice",
+          "unique_errors": [],
+          "workload_id": "multimodal_rag"
+        },
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 5672.52105200896,
+            "mean": 5668.1306610116735,
+            "min": 5663.740270014387
+          },
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 2,
+          "prediction_error_ms": {
+            "max": 659.87875200896,
+            "mean": 655.4883610116731,
+            "min": 651.0979700143862
+          },
+          "regret_ms": null,
+          "repeat_count": 2,
+          "selected_manifest_ids": [
+            "vlm-one-shot-cpu-small"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-004-vlm-repeat",
+          "unique_errors": [],
+          "workload_id": "vlm_one_shot"
+        },
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 682.261,
+            "mean": 681.3955,
+            "min": 680.53
+          },
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 2,
+          "prediction_error_ms": {
+            "max": 5.3969999999999345,
+            "mean": 4.531499999999937,
+            "min": 3.66599999999994
+          },
+          "regret_ms": null,
+          "repeat_count": 2,
+          "selected_manifest_ids": [
+            "voice-assistant-hybrid-small"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-005-voice-repeat",
+          "unique_errors": [],
+          "workload_id": "voice_assistant"
+        }
+      ],
+      "total_latency_ms": {
+        "max": 19352.7388,
+        "mean": 19272.71985,
+        "min": 19192.7009
+      },
+      "total_regret_ms": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0
+      }
+    },
+    {
+      "all_pass": false,
+      "cache_aware": false,
+      "description": "Same bounded candidate set, but hot-stage state is ignored between requests.",
+      "fail_count": 1,
+      "failed_step_ids": [
+        "step-002-voice-after-vlm"
+      ],
+      "failure_reasons": [
+        "Policy scheduler_support_cache_oblivious selected manifest voice-assistant-hybrid-small for step step-002-voice-after-vlm, and the device run failed with status error: Whisper instrumentation completed but did not emit both CPU and NPU transcript lines after explicit app-state reset. See log: docs/reports/mixed_cache_pressure_objselect_20260318/runs/run_002/scheduler_support_cache_oblivious/logs/scheduler_support_cache_oblivious/step-002-voice-after-vlm/voice-assistant-hybrid-small/voice-assistant-hybrid-small_whisper_bundle.log. Remediation: inspect the captured logcat for partial execution, native crashes, or missing model seeds."
+      ],
+      "oracle_flip_count": 0,
+      "oracle_flip_rate": null,
+      "oracle_observation_count": 0,
+      "pass_count": 2,
+      "pass_rate": 0.6666666666666666,
+      "policy_id": "scheduler_support_cache_oblivious",
+      "repeat_count": 3,
+      "selection_mode": "scheduler",
+      "steps": [
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 8206.762148998678,
+            "mean": 6770.986812674285,
+            "min": 5645.945649011992
+          },
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 3,
+          "prediction_error_ms": {
+            "max": 3351.272548998678,
+            "mean": 1915.4972126742853,
+            "min": 790.456049011992
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "vlm-one-shot-cpu-small"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-001-vlm-cold",
+          "unique_errors": [],
+          "workload_id": "vlm_one_shot"
+        },
+        {
+          "all_pass": false,
+          "fail_count": 1,
+          "measured_latency_ms": {
+            "max": 821.258,
+            "mean": 755.1285,
+            "min": 688.999
+          },
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 2,
+          "prediction_error_ms": {
+            "max": 696.864,
+            "mean": 276.37433333333337,
+            "min": 7.865000000000009
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "voice-assistant-hybrid-small"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-002-voice-after-vlm",
+          "unique_errors": [
+            "Whisper instrumentation completed but did not emit both CPU and NPU transcript lines after explicit app-state reset. See log: docs/reports/mixed_cache_pressure_objselect_20260318/runs/run_002/scheduler_support_cache_oblivious/logs/scheduler_support_cache_oblivious/step-002-voice-after-vlm/voice-assistant-hybrid-small/voice-assistant-hybrid-small_whisper_bundle.log. Remediation: inspect the captured logcat for partial execution, native crashes, or missing model seeds."
+          ],
+          "workload_id": "voice_assistant"
+        },
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 8293.155608012437,
+            "mean": 7375.046045506897,
+            "min": 6456.936483001356
+          },
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 2,
+          "prediction_error_ms": {
+            "max": 1498.7941080124374,
+            "mean": 918.1095625055409,
+            "min": 337.4250169986444
+          },
+          "regret_ms": null,
+          "repeat_count": 2,
+          "selected_manifest_ids": [
+            "multimodal-rag-mixed-cpu"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-003-rag-after-voice",
+          "unique_errors": [],
+          "workload_id": "multimodal_rag"
+        },
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 7770.59356297832,
+            "mean": 6683.954313979484,
+            "min": 5597.3150649806485
+          },
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 2,
+          "prediction_error_ms": {
+            "max": 2915.10396297832,
+            "mean": 1828.4647139794843,
+            "min": 741.8254649806486
+          },
+          "regret_ms": null,
+          "repeat_count": 2,
+          "selected_manifest_ids": [
+            "vlm-one-shot-cpu-small"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-004-vlm-repeat",
+          "unique_errors": [],
+          "workload_id": "vlm_one_shot"
+        },
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 1037.738,
+            "mean": 847.6165000000001,
+            "min": 657.495
+          },
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 2,
+          "prediction_error_ms": {
+            "max": 340.874,
+            "mean": 190.12150000000003,
+            "min": 39.36900000000003
+          },
+          "regret_ms": null,
+          "repeat_count": 2,
+          "selected_manifest_ids": [
+            "voice-assistant-hybrid-small"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-005-voice-repeat",
+          "unique_errors": [],
+          "workload_id": "voice_assistant"
+        }
+      ],
+      "total_latency_ms": {
+        "max": 24382.9978,
+        "mean": 21714.8445,
+        "min": 19046.6912
+      },
+      "total_regret_ms": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0
+      }
+    },
+    {
+      "all_pass": true,
+      "cache_aware": true,
+      "description": "Fixed baseline using the current isolated-workload winners.",
+      "fail_count": 0,
+      "failed_step_ids": [],
+      "failure_reasons": [],
+      "oracle_flip_count": 0,
+      "oracle_flip_rate": null,
+      "oracle_observation_count": 0,
+      "pass_count": 3,
+      "pass_rate": 1.0,
+      "policy_id": "static_isolated_best",
+      "repeat_count": 3,
+      "selection_mode": "static",
+      "steps": [
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 6997.196594951674,
+            "mean": 6433.245147985872,
+            "min": 5676.6302330070175
+          },
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 3,
+          "prediction_error_ms": {
+            "max": 2141.7069949516745,
+            "mean": 1577.755547985872,
+            "min": 821.1406330070176
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "vlm-one-shot-cpu-small"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-001-vlm-cold",
+          "unique_errors": [],
+          "workload_id": "vlm_one_shot"
+        },
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 826.255,
+            "mean": 768.916,
+            "min": 684.814
+          },
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 3,
+          "prediction_error_ms": {
+            "max": 129.39099999999996,
+            "mean": 80.08533333333332,
+            "min": 12.050000000000068
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "voice-assistant-hybrid-small"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-002-voice-after-vlm",
+          "unique_errors": [],
+          "workload_id": "voice_assistant"
+        },
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 7831.871401978482,
+            "mean": 7039.203558665488,
+            "min": 6480.486837021741
+          },
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 3,
+          "prediction_error_ms": {
+            "max": 1057.509901978482,
+            "mean": 460.7585006509941,
+            "min": 30.89093699624118
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "multimodal-rag-mixed-cpu"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-003-rag-after-voice",
+          "unique_errors": [],
+          "workload_id": "multimodal_rag"
+        },
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 7476.512199034914,
+            "mean": 6318.222263692102,
+            "min": 5626.261299010366
+          },
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 3,
+          "prediction_error_ms": {
+            "max": 2463.869899034914,
+            "mean": 1305.5799636921017,
+            "min": 613.6189990103658
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "vlm-one-shot-cpu-small"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-004-vlm-repeat",
+          "unique_errors": [],
+          "workload_id": "vlm_one_shot"
+        },
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 1040.052,
+            "mean": 805.7746666666667,
+            "min": 677.143
+          },
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 3,
+          "prediction_error_ms": {
+            "max": 363.1879999999999,
+            "mean": 128.91066666666663,
+            "min": 0.27899999999999636
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "voice-assistant-hybrid-small"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-005-voice-repeat",
+          "unique_errors": [],
+          "workload_id": "voice_assistant"
+        }
+      ],
+      "total_latency_ms": {
+        "max": 23770.0232,
+        "mean": 21365.361633333334,
+        "min": 19145.3354
+      },
+      "total_regret_ms": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0
+      }
+    }
+  ],
+  "policy_count": 3,
+  "repeat_count": 3,
+  "runs": [
+    {
+      "failing_policy_count": 1,
+      "order": [
+        "scheduler_support_cache_aware",
+        "scheduler_support_cache_oblivious",
+        "static_isolated_best"
+      ],
+      "policy_count": 3,
+      "run_id": "run_001",
+      "status": "pass"
+    },
+    {
+      "failing_policy_count": 1,
+      "order": [
+        "scheduler_support_cache_oblivious",
+        "static_isolated_best",
+        "scheduler_support_cache_aware"
+      ],
+      "policy_count": 3,
+      "run_id": "run_002",
+      "status": "pass"
+    },
+    {
+      "failing_policy_count": 0,
+      "order": [
+        "static_isolated_best",
+        "scheduler_support_cache_aware",
+        "scheduler_support_cache_oblivious"
+      ],
+      "policy_count": 3,
+      "run_id": "run_003",
+      "status": "pass"
+    }
+  ],
+  "status": "pass"
+}

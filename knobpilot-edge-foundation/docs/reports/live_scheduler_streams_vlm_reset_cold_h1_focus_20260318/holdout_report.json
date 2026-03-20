@@ -1,0 +1,427 @@
+{
+  "fail_count": 1,
+  "pass_count": 2,
+  "policies": [
+    {
+      "all_pass": true,
+      "cache_aware": true,
+      "description": "Support-aware scheduler using bounded-quality candidates and warm-state tracking.",
+      "fail_count": 0,
+      "failed_step_ids": [],
+      "failure_reasons": [],
+      "oracle_flip_count": 4,
+      "oracle_flip_rate": 0.4444444444444444,
+      "oracle_observation_count": 9,
+      "pass_count": 3,
+      "pass_rate": 1.0,
+      "policy_id": "scheduler_support_cache_aware",
+      "repeat_count": 3,
+      "selection_mode": "scheduler",
+      "steps": [
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 7443.494484003168,
+            "mean": 6682.105990330456,
+            "min": 6106.748344987864
+          },
+          "oracle_best_manifest_counts": {
+            "vlm-one-shot-npu-small": 3
+          },
+          "oracle_flip_count": 3,
+          "oracle_flip_rate": 1.0,
+          "oracle_observation_count": 3,
+          "pass_count": 3,
+          "prediction_error_ms": {
+            "max": 2588.0048840031677,
+            "mean": 1826.616390330456,
+            "min": 1251.2587449878638
+          },
+          "regret_ms": {
+            "max": 740.8410389907658,
+            "mean": 424.6317103194694,
+            "min": 5.1298909820616245
+          },
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "vlm-one-shot-cpu-small"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-001-vlm-cold",
+          "unique_errors": [],
+          "workload_id": "vlm_one_shot"
+        },
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 7583.465689996956,
+            "mean": 6327.330663994265,
+            "min": 5646.107173990458
+          },
+          "oracle_best_manifest_counts": {
+            "vlm-one-shot-cpu-small": 1,
+            "vlm-one-shot-npu-small": 2
+          },
+          "oracle_flip_count": 1,
+          "oracle_flip_rate": 0.3333333333333333,
+          "oracle_observation_count": 3,
+          "pass_count": 3,
+          "prediction_error_ms": {
+            "max": 1772.2954899969563,
+            "mean": 665.3698626703721,
+            "min": 58.751072004618436
+          },
+          "regret_ms": {
+            "max": 51.17178097134456,
+            "mean": 17.05726032378152,
+            "min": 0.0
+          },
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "vlm-one-shot-npu-small"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-002-vlm-reset",
+          "unique_errors": [],
+          "workload_id": "vlm_one_shot"
+        },
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 7349.031115998514,
+            "mean": 6220.063620324557,
+            "min": 5610.470227984479
+          },
+          "oracle_best_manifest_counts": {
+            "vlm-one-shot-npu-small": 3
+          },
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": 0.0,
+          "oracle_observation_count": 3,
+          "pass_count": 3,
+          "prediction_error_ms": {
+            "max": 1537.8609159985144,
+            "mean": 616.3471903411188,
+            "min": 110.48068300932118
+          },
+          "regret_ms": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0
+          },
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "vlm-one-shot-npu-small"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-003-vlm-reset",
+          "unique_errors": [],
+          "workload_id": "vlm_one_shot"
+        }
+      ],
+      "total_latency_ms": {
+        "max": 22375.9913,
+        "mean": 19229.500266666666,
+        "min": 17363.3257
+      },
+      "total_regret_ms": {
+        "max": 740.841,
+        "mean": 441.68896666666666,
+        "min": 56.3017
+      }
+    },
+    {
+      "all_pass": false,
+      "cache_aware": false,
+      "description": "Same bounded candidate set, but hot-stage state is ignored between requests.",
+      "fail_count": 1,
+      "failed_step_ids": [
+        "step-001-vlm-cold"
+      ],
+      "failure_reasons": [
+        "Policy scheduler_support_cache_oblivious selected manifest vlm-one-shot-cpu-small for step step-001-vlm-cold, and the device run failed with status error: Command failed with rc=139: adb shell 'cd /data/local/tmp/vlm_phase1 && export LD_LIBRARY_PATH=/data/local/tmp/vlm_phase1:/data/local/tmp/vlm_phase1/dispatch_libs && export LITERT_LM_EVENT_MODE=1 && ./litert_lm_advanced_main --backend=cpu --vision_backend=cpu --model_path=/data/local/tmp/vlm_phase1/FastVLM-0.5B.litertlm --input_prompt='\"'\"'Describe the person in one sentence. [image:/data/local/tmp/vlm_phase1/image.jpg]'\"'\"' --max_num_tokens=384 --max_output_tokens=16 --max_visual_tokens=96 --visual_token_pruning_strategy=prompt_conditioned_v1 --benchmark=1 '\nSee log: docs/reports/live_scheduler_streams_vlm_reset_cold_h1_focus_20260318/runs/run_003/logs/scheduler_support_cache_oblivious/step-001-vlm-cold/oracle/vlm-one-shot-cpu-small/vlm-one-shot-cpu-small_fastvlm_cpu.log"
+      ],
+      "oracle_flip_count": 3,
+      "oracle_flip_rate": 0.42857142857142855,
+      "oracle_observation_count": 7,
+      "pass_count": 2,
+      "pass_rate": 0.6666666666666666,
+      "policy_id": "scheduler_support_cache_oblivious",
+      "repeat_count": 3,
+      "selection_mode": "scheduler",
+      "steps": [
+        {
+          "all_pass": false,
+          "fail_count": 1,
+          "measured_latency_ms": {
+            "max": 8151.231652009301,
+            "mean": 7166.11697350163,
+            "min": 6181.002294993959
+          },
+          "oracle_best_manifest_counts": {
+            "vlm-one-shot-npu-small": 3
+          },
+          "oracle_flip_count": 3,
+          "oracle_flip_rate": 1.0,
+          "oracle_observation_count": 3,
+          "pass_count": 2,
+          "prediction_error_ms": {
+            "max": 4855.4896,
+            "mean": 3158.9147823344197,
+            "min": 1325.5126949939595
+          },
+          "regret_ms": {
+            "max": 562.9037090111524,
+            "mean": 430.1089785003569,
+            "min": 297.3142479895614
+          },
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "vlm-one-shot-cpu-small"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-001-vlm-cold",
+          "unique_errors": [
+            "Command failed with rc=139: adb shell 'cd /data/local/tmp/vlm_phase1 && export LD_LIBRARY_PATH=/data/local/tmp/vlm_phase1:/data/local/tmp/vlm_phase1/dispatch_libs && export LITERT_LM_EVENT_MODE=1 && ./litert_lm_advanced_main --backend=cpu --vision_backend=cpu --model_path=/data/local/tmp/vlm_phase1/FastVLM-0.5B.litertlm --input_prompt='\"'\"'Describe the person in one sentence. [image:/data/local/tmp/vlm_phase1/image.jpg]'\"'\"' --max_num_tokens=384 --max_output_tokens=16 --max_visual_tokens=96 --visual_token_pruning_strategy=prompt_conditioned_v1 --benchmark=1 '\nSee log: docs/reports/live_scheduler_streams_vlm_reset_cold_h1_focus_20260318/runs/run_003/logs/scheduler_support_cache_oblivious/step-001-vlm-cold/oracle/vlm-one-shot-cpu-small/vlm-one-shot-cpu-small_fastvlm_cpu.log"
+          ],
+          "workload_id": "vlm_one_shot"
+        },
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 7508.435273979558,
+            "mean": 6567.232873989269,
+            "min": 5626.030473998981
+          },
+          "oracle_best_manifest_counts": {
+            "vlm-one-shot-npu-small": 2
+          },
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": 0.0,
+          "oracle_observation_count": 2,
+          "pass_count": 2,
+          "prediction_error_ms": {
+            "max": 1697.265073979558,
+            "mean": 941.2023999902885,
+            "min": 185.13972600101897
+          },
+          "regret_ms": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0
+          },
+          "repeat_count": 2,
+          "selected_manifest_ids": [
+            "vlm-one-shot-npu-small"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-002-vlm-reset",
+          "unique_errors": [],
+          "workload_id": "vlm_one_shot"
+        },
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 6148.68806998129,
+            "mean": 5869.181496993406,
+            "min": 5589.6749240055215
+          },
+          "oracle_best_manifest_counts": {
+            "vlm-one-shot-npu-small": 2
+          },
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": 0.0,
+          "oracle_observation_count": 2,
+          "pass_count": 2,
+          "prediction_error_ms": {
+            "max": 337.51786998129046,
+            "mean": 279.5065729878843,
+            "min": 221.4952759944781
+          },
+          "regret_ms": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0
+          },
+          "repeat_count": 2,
+          "selected_manifest_ids": [
+            "vlm-one-shot-npu-small"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-003-vlm-reset",
+          "unique_errors": [],
+          "workload_id": "vlm_one_shot"
+        }
+      ],
+      "total_latency_ms": {
+        "max": 21808.355,
+        "mean": 19602.531349999997,
+        "min": 17396.7077
+      },
+      "total_regret_ms": {
+        "max": 562.9037,
+        "mean": 430.10895,
+        "min": 297.3142
+      }
+    },
+    {
+      "all_pass": true,
+      "cache_aware": true,
+      "description": "Fixed baseline using the current isolated-workload winners.",
+      "fail_count": 0,
+      "failed_step_ids": [],
+      "failure_reasons": [],
+      "oracle_flip_count": 8,
+      "oracle_flip_rate": 0.8888888888888888,
+      "oracle_observation_count": 9,
+      "pass_count": 3,
+      "pass_rate": 1.0,
+      "policy_id": "static_isolated_best",
+      "repeat_count": 3,
+      "selection_mode": "static",
+      "steps": [
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 6696.042073017452,
+            "mean": 6441.278328003439,
+            "min": 6178.465542994672
+          },
+          "oracle_best_manifest_counts": {
+            "vlm-one-shot-npu-small": 3
+          },
+          "oracle_flip_count": 3,
+          "oracle_flip_rate": 1.0,
+          "oracle_observation_count": 3,
+          "pass_count": 3,
+          "prediction_error_ms": {
+            "max": 1840.552473017452,
+            "mean": 1585.7887280034395,
+            "min": 1322.9759429946726
+          },
+          "regret_ms": {
+            "max": 830.1780040201265,
+            "mean": 712.0512090041302,
+            "min": 571.6512249782681
+          },
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "vlm-one-shot-cpu-small"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-001-vlm-cold",
+          "unique_errors": [],
+          "workload_id": "vlm_one_shot"
+        },
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 6595.159808988683,
+            "mean": 6414.368121322089,
+            "min": 6196.614516986301
+          },
+          "oracle_best_manifest_counts": {
+            "vlm-one-shot-npu-small": 3
+          },
+          "oracle_flip_count": 3,
+          "oracle_flip_rate": 1.0,
+          "oracle_observation_count": 3,
+          "pass_count": 3,
+          "prediction_error_ms": {
+            "max": 539.670208988683,
+            "mean": 358.8785213220893,
+            "min": 141.1249169863013
+          },
+          "regret_ms": {
+            "max": 825.5514639895409,
+            "mean": 694.1420276610492,
+            "min": 565.9514110011514
+          },
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "vlm-one-shot-cpu-small"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-002-vlm-reset",
+          "unique_errors": [],
+          "workload_id": "vlm_one_shot"
+        },
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 6917.619357991498,
+            "mean": 6681.599549987975,
+            "min": 6443.595225980971
+          },
+          "oracle_best_manifest_counts": {
+            "vlm-one-shot-cpu-small": 1,
+            "vlm-one-shot-npu-small": 2
+          },
+          "oracle_flip_count": 2,
+          "oracle_flip_rate": 0.6666666666666666,
+          "oracle_observation_count": 3,
+          "pass_count": 3,
+          "prediction_error_ms": {
+            "max": 862.1297579914981,
+            "mean": 626.1099499879743,
+            "min": 388.1056259809711
+          },
+          "regret_ms": {
+            "max": 934.6820540085901,
+            "mean": 546.6382469943104,
+            "min": 0.0
+          },
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "vlm-one-shot-cpu-small"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-003-vlm-reset",
+          "unique_errors": [],
+          "workload_id": "vlm_one_shot"
+        }
+      ],
+      "total_latency_ms": {
+        "max": 19974.7859,
+        "mean": 19537.245966666665,
+        "min": 19292.6994
+      },
+      "total_regret_ms": {
+        "max": 2590.4115,
+        "mean": 1952.8314666666668,
+        "min": 1137.6026
+      }
+    }
+  ],
+  "policy_count": 3,
+  "repeat_count": 3,
+  "runs": [
+    {
+      "failing_policy_count": 0,
+      "policy_count": 3,
+      "run_id": "run_001",
+      "status": "pass"
+    },
+    {
+      "failing_policy_count": 0,
+      "policy_count": 3,
+      "run_id": "run_002",
+      "status": "pass"
+    },
+    {
+      "failing_policy_count": 1,
+      "policy_count": 3,
+      "run_id": "run_003",
+      "status": "fail"
+    }
+  ],
+  "status": "fail"
+}

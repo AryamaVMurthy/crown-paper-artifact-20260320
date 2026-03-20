@@ -1,0 +1,88 @@
+{
+  "coverage_note": "The checked-in artifact exposes battery-backed energy/power only on a subset of workload, stream-step, and stage-probe runs. No comparable thermal-zone traces are emitted by the retained reports.",
+  "measurement_mode": "battery_current_voltage_only",
+  "rows": [
+    {
+      "backend": "cpu",
+      "coverage": "single_stage_probe",
+      "energy_mj": 2.888,
+      "latency_ms": 785.483731,
+      "manifest_id": null,
+      "mean_power_mw": 3.677,
+      "policy_id": null,
+      "scope": "stage_probe",
+      "source_report": "docs/reports/knobpilot_end_to_end_live_20260316_refresh/live_device/report.json",
+      "stage_id": "gemma270.cpu",
+      "step_id": null,
+      "workload_id": null
+    },
+    {
+      "backend": "npu",
+      "coverage": "single_stage_probe",
+      "energy_mj": 9.969,
+      "latency_ms": 49.679,
+      "manifest_id": null,
+      "mean_power_mw": 9.194,
+      "policy_id": null,
+      "scope": "stage_probe",
+      "source_report": "docs/reports/knobpilot_end_to_end_live_20260316_refresh/live_device/report.json",
+      "stage_id": "gemma270.npu",
+      "step_id": null,
+      "workload_id": null
+    },
+    {
+      "coverage": "selected_stream_step",
+      "energy_mj": 72.217,
+      "latency_ms": 5250.271877,
+      "manifest_id": "vlm-one-shot-cpu-small",
+      "mean_power_mw": 13.755,
+      "policy_id": "scheduler_support_cache_aware",
+      "scope": "stream_step",
+      "source_report": "docs/reports/live_scheduler_streams_20260316_refresh/report.json",
+      "step_id": "step-002-vlm-after-rag",
+      "workload_id": "vlm_one_shot"
+    },
+    {
+      "coverage": "selected_stream_step",
+      "energy_mj": 29.213,
+      "latency_ms": 5326.991185,
+      "manifest_id": "vlm-one-shot-cpu-small",
+      "mean_power_mw": 5.484,
+      "policy_id": "scheduler_support_cache_aware",
+      "scope": "stream_step",
+      "source_report": "docs/reports/live_scheduler_streams_20260316_refresh/report.json",
+      "step_id": "step-004-vlm-repeat",
+      "workload_id": "vlm_one_shot"
+    },
+    {
+      "coverage": "selected_stream_step",
+      "energy_mj": 73.749,
+      "latency_ms": 5369.153878,
+      "manifest_id": "vlm-one-shot-cpu-small",
+      "mean_power_mw": 13.736,
+      "policy_id": "scheduler_support_cache_oblivious",
+      "scope": "stream_step",
+      "source_report": "docs/reports/live_scheduler_streams_20260316_refresh/report.json",
+      "step_id": "step-004-vlm-repeat",
+      "workload_id": "vlm_one_shot"
+    },
+    {
+      "coverage": "full_workload",
+      "energy_mj": 203.431,
+      "latency_ms": 5549.830354,
+      "manifest_id": "vlm-one-shot-cpu-small",
+      "mean_power_mw": 36.655,
+      "policy_id": null,
+      "scope": "workload",
+      "source_report": "docs/reports/knobpilot_end_to_end_live_20260316_refresh/live_device/report.json",
+      "step_id": null,
+      "workload_id": "vlm_one_shot"
+    }
+  ],
+  "stage_probe_row_count": 2,
+  "status": "pass",
+  "stream_row_count": 3,
+  "thermal_available": false,
+  "total_row_count": 6,
+  "workload_row_count": 1
+}

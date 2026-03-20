@@ -1,0 +1,83 @@
+{
+  "row_count": 6,
+  "rows": [
+    {
+      "all_step_manifests_stable": true,
+      "latency_spread_ms": 24.922899999997753,
+      "mean_total_latency_ms": 28521.1026,
+      "pass_rate": 1.0,
+      "policy_id": "scheduler_support_cache_aware",
+      "repeat_count": 3,
+      "scenario_id": "mixed_default",
+      "speedup_vs_cache_aware": 1.0
+    },
+    {
+      "all_step_manifests_stable": true,
+      "latency_spread_ms": 88.51870000000054,
+      "mean_total_latency_ms": 28555.189499999997,
+      "pass_rate": 1.0,
+      "policy_id": "scheduler_support_warmset_budgeted",
+      "repeat_count": 3,
+      "scenario_id": "mixed_default",
+      "speedup_vs_cache_aware": 0.998806280028364
+    },
+    {
+      "all_step_manifests_stable": true,
+      "latency_spread_ms": 112.63739999999962,
+      "mean_total_latency_ms": 37729.627466666665,
+      "pass_rate": 1.0,
+      "policy_id": "scheduler_support_warmset_preload",
+      "repeat_count": 3,
+      "scenario_id": "mixed_default",
+      "speedup_vs_cache_aware": 0.7559338513267271
+    },
+    {
+      "all_step_manifests_stable": true,
+      "latency_spread_ms": 52.164999999999964,
+      "mean_total_latency_ms": 3894.493,
+      "pass_rate": 1.0,
+      "policy_id": "scheduler_support_cache_aware",
+      "repeat_count": 3,
+      "scenario_id": "voice_repeat_hot",
+      "speedup_vs_cache_aware": 1.0
+    },
+    {
+      "all_step_manifests_stable": true,
+      "latency_spread_ms": 27.557999999999993,
+      "mean_total_latency_ms": 3873.2146666666667,
+      "pass_rate": 1.0,
+      "policy_id": "scheduler_support_warmset_budgeted",
+      "repeat_count": 3,
+      "scenario_id": "voice_repeat_hot",
+      "speedup_vs_cache_aware": 1.0054937139210116
+    },
+    {
+      "all_step_manifests_stable": true,
+      "latency_spread_ms": 41.597999999999956,
+      "mean_total_latency_ms": 12746.459,
+      "pass_rate": 1.0,
+      "policy_id": "scheduler_support_warmset_preload",
+      "repeat_count": 3,
+      "scenario_id": "voice_repeat_hot",
+      "speedup_vs_cache_aware": 0.30553528630971155
+    }
+  ],
+  "status": "pass",
+  "summary": {
+    "scenario_count": 2,
+    "summary_by_scenario": [
+      {
+        "policy_count": 3,
+        "scenario_id": "mixed_default",
+        "winning_mean_latency_ms": 28521.1026,
+        "winning_policy_id": "scheduler_support_cache_aware"
+      },
+      {
+        "policy_count": 3,
+        "scenario_id": "voice_repeat_hot",
+        "winning_mean_latency_ms": 3873.2146666666667,
+        "winning_policy_id": "scheduler_support_warmset_budgeted"
+      }
+    ]
+  }
+}

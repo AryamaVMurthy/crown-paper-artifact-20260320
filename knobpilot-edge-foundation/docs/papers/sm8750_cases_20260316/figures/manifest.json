@@ -1,0 +1,29 @@
+{
+  "files": [
+    "cache_state_speedups.csv",
+    "backend_win_regions.csv",
+    "fastvlm_budget_tradeoff.csv",
+    "fastvlm_state_comparison.csv",
+    "heterogeneous_decomposition.csv",
+    "heterogeneous_ownership_summary.csv",
+    "knob_speedups.csv",
+    "knobpilot_workload_comparisons.csv",
+    "live_scheduler_policies.csv",
+    "measured_vs_live_speedups.csv",
+    "mixed_stream_pressure.csv",
+    "preload_first_request_latencies.csv",
+    "repeated_backend_state.csv",
+    "resident_window_drift.csv",
+    "resident_window_speedups.csv",
+    "scheduler_ablation.csv",
+    "selected_prediction_errors.csv",
+    "simulator_error_stage_groups.csv",
+    "state_robustness_summary.csv",
+    "stream_drift.csv",
+    "stream_policies_pass_only.csv",
+    "stream_policy_failures.csv",
+    "npu_pressure.csv",
+    "workload_scheduler_results.csv",
+    "manifest.json"
+  ]
+}

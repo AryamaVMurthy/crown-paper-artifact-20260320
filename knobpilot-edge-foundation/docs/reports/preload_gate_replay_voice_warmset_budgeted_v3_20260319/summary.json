@@ -1,0 +1,10 @@
+{
+  "baseline_total_latency_ms": 12485.763,
+  "counterfactual_total_latency_ms": 3860.64,
+  "output_dir": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/preload_gate_replay_voice_warmset_budgeted_v3_20260319",
+  "policy_id": "scheduler_support_warmset_budgeted",
+  "source_report": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/live_scheduler_streams_voice_repeat_hot_warmset_budgeted_v3_20260317/report.json",
+  "speedup_vs_baseline": 3.234117,
+  "status": "pass",
+  "suppressed_preload_count": 1
+}

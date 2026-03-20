@@ -1,0 +1,189 @@
+{
+  "failing_policy_count": 1,
+  "policies": [
+    {
+      "cache_aware": false,
+      "description": "Same bounded candidate set, but hot-stage state is ignored between requests.",
+      "failed_step_id": "step-002-voice-after-vlm",
+      "failure_reason": "Policy scheduler_support_cache_oblivious selected manifest voice-assistant-hybrid-small for step step-002-voice-after-vlm, and the device run failed with status error: Whisper instrumentation completed but did not emit both CPU and NPU transcript lines after explicit app-state reset. See log: docs/reports/mixed_cache_pressure_objselect_20260318/runs/run_002/scheduler_support_cache_oblivious/logs/scheduler_support_cache_oblivious/step-002-voice-after-vlm/voice-assistant-hybrid-small/voice-assistant-hybrid-small_whisper_bundle.log. Remediation: inspect the captured logcat for partial execution, native crashes, or missing model seeds.",
+      "policy_id": "scheduler_support_cache_oblivious",
+      "selection_mode": "scheduler",
+      "status": "fail",
+      "step_count": 2,
+      "steps": [
+        {
+          "effective_hot_stage_ids_before": [],
+          "effective_warm_stage_states_before": [],
+          "energy_available": false,
+          "energy_mj": null,
+          "error": null,
+          "executed_preloads": [],
+          "fallback_reason": null,
+          "hot_stage_ids_after": [
+            "fastvlm.cpu"
+          ],
+          "mean_power_mw": null,
+          "measured_latency_ms": 8206.762148998678,
+          "oracle_best_latency_ms": null,
+          "oracle_best_manifest_id": null,
+          "planned_evictions": [
+            "fastvlm.cpu"
+          ],
+          "planned_preloads": [],
+          "predicted_latency_ms": 4855.4896,
+          "predicted_warm_stage_ids_after": [],
+          "prediction_error_ms": 3351.272548998678,
+          "preload_results": [],
+          "preload_skip_reason": null,
+          "preload_total_latency_ms": 0.0,
+          "queue_depth": 1,
+          "regret_ms": null,
+          "selected_bundle_kind": "resident_set",
+          "selected_estimate": {
+            "evidence_sources": [
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/live_scheduler_baselines_vlm_20260316/report.json|/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/live_scheduler_baselines_vlm_20260316/logs/vlm_one_shot/vlm-one-shot-cpu-small/vlm-one-shot-cpu-small_fastvlm_cpu.log"
+            ],
+            "fully_calibrated": true,
+            "peak_memory_mb": 1143.2,
+            "quality_score": 0.9567,
+            "total_latency_ms": 4855.4896,
+            "total_transfer_mb": 26.0
+          },
+          "selected_manifest_id": "vlm-one-shot-cpu-small",
+          "selected_manifest_metadata": {
+            "cache_scheduler_terms": {
+              "base_total_latency_ms": 4855.4896,
+              "future_cache_benefit_ms": 0.0,
+              "memory_pressure_cost_ms": 0.0,
+              "objective_ms": 4855.4896,
+              "profile_benefit_ms": 0.0
+            },
+            "policy": "static_cpu",
+            "resident_decisions": {
+              "fastvlm.cpu": {
+                "future_cache_benefit_ms": 0.0,
+                "keep_resident": false,
+                "memory_pressure_cost_ms": 0.0,
+                "reuse_density": 0.0,
+                "warm_value_ms": 4518.601153
+              }
+            },
+            "stage_tuning": {}
+          },
+          "selected_policy_mode": "scheduler",
+          "skipped_preloads": [],
+          "status": "pass",
+          "step_id": "step-001-vlm-cold",
+          "thermal_headroom": 0.8,
+          "tracked_hot_stage_ids_before": [],
+          "upcoming_stage_ids": [],
+          "warm_stage_states_after": [
+            {
+              "stage_id": "fastvlm.cpu",
+              "warm_state": "warm_resident"
+            }
+          ],
+          "workload_id": "vlm_one_shot"
+        },
+        {
+          "effective_hot_stage_ids_before": [],
+          "effective_warm_stage_states_before": [],
+          "energy_available": false,
+          "energy_mj": null,
+          "error": "Whisper instrumentation completed but did not emit both CPU and NPU transcript lines after explicit app-state reset. See log: docs/reports/mixed_cache_pressure_objselect_20260318/runs/run_002/scheduler_support_cache_oblivious/logs/scheduler_support_cache_oblivious/step-002-voice-after-vlm/voice-assistant-hybrid-small/voice-assistant-hybrid-small_whisper_bundle.log. Remediation: inspect the captured logcat for partial execution, native crashes, or missing model seeds.",
+          "executed_preloads": [],
+          "fallback_reason": null,
+          "hot_stage_ids_after": [
+            "fastvlm.cpu"
+          ],
+          "mean_power_mw": null,
+          "measured_latency_ms": 0.0,
+          "oracle_best_latency_ms": null,
+          "oracle_best_manifest_id": null,
+          "planned_evictions": [
+            "whisper.cpu",
+            "gemma270.npu"
+          ],
+          "planned_preloads": [],
+          "predicted_latency_ms": 696.864,
+          "predicted_warm_stage_ids_after": [],
+          "prediction_error_ms": 696.864,
+          "preload_results": [],
+          "preload_skip_reason": null,
+          "preload_total_latency_ms": 0.0,
+          "queue_depth": 1,
+          "regret_ms": null,
+          "selected_bundle_kind": "resident_set",
+          "selected_estimate": {
+            "evidence_sources": [
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/benchmarks/stt_matrix_20260315/logs/whisperkit_cpu_connected_strict_20260315.log",
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/litert_matrix_20260315_status_workspace.md"
+            ],
+            "fully_calibrated": true,
+            "peak_memory_mb": 833.0,
+            "quality_score": 0.8556,
+            "total_latency_ms": 696.864,
+            "total_transfer_mb": 4.0
+          },
+          "selected_manifest_id": "voice-assistant-hybrid-small",
+          "selected_manifest_metadata": {
+            "cache_scheduler_terms": {
+              "base_total_latency_ms": 696.864,
+              "future_cache_benefit_ms": 0.0,
+              "memory_pressure_cost_ms": 0.0,
+              "objective_ms": 690.021539,
+              "profile_benefit_ms": 6.842461
+            },
+            "policy": "support_aware",
+            "resident_decisions": {
+              "gemma270.npu": {
+                "future_cache_benefit_ms": 0.0,
+                "keep_resident": false,
+                "memory_pressure_cost_ms": 0.0,
+                "reuse_density": 0.0,
+                "warm_value_ms": 0.0
+              },
+              "whisper.cpu": {
+                "future_cache_benefit_ms": 0.0,
+                "keep_resident": false,
+                "memory_pressure_cost_ms": 0.0,
+                "reuse_density": 0.0,
+                "warm_value_ms": 247.0
+              }
+            },
+            "stage_tuning": {
+              "gemma270.npu": {
+                "env_exports": {
+                  "LITERT_LM_QNN_VTCM_SIZE_MB": "8"
+                },
+                "selected_vtcm_size_mb": 8,
+                "selected_vtcm_speedup": 1.093705
+              }
+            }
+          },
+          "selected_policy_mode": "scheduler",
+          "skipped_preloads": [],
+          "status": "error",
+          "step_id": "step-002-voice-after-vlm",
+          "thermal_headroom": 0.8,
+          "tracked_hot_stage_ids_before": [
+            "fastvlm.cpu"
+          ],
+          "upcoming_stage_ids": [],
+          "warm_stage_states_after": [
+            {
+              "stage_id": "fastvlm.cpu",
+              "warm_state": "warm_resident"
+            }
+          ],
+          "workload_id": "voice_assistant"
+        }
+      ],
+      "total_latency_ms": 8206.7621,
+      "total_regret_ms": 0.0
+    }
+  ],
+  "policy_count": 1,
+  "status": "pass",
+  "stream_length": 5
+}

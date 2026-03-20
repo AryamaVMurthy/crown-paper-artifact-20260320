@@ -1,0 +1,103 @@
+{
+  "runtime_state": {
+    "hot_stage_ids": [],
+    "queue_depth": 1,
+    "thermal_headroom": 0.8
+  },
+  "status": "pass",
+  "workload_count": 1,
+  "workloads": [
+    {
+      "candidates": [
+        {
+          "manifest_id": "voice-assistant-cpu-small",
+          "measured_best": false,
+          "measured_latency_ms": 1474.343402989325,
+          "policy": "static_cpu",
+          "predicted_evidence_sources": [
+            "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/benchmarks/litert_matrix_20260314/logs/gemma270_cpu_probe_20260315.log",
+            "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/benchmarks/stt_matrix_20260315/logs/whisperkit_cpu_connected_strict_20260315.log"
+          ],
+          "predicted_fully_calibrated": true,
+          "predicted_latency_ms": 1154.4262,
+          "predicted_peak_memory_mb": 833.0,
+          "predicted_quality_score": 0.8556,
+          "predicted_transfer_mb": 4.0,
+          "ranking_score": 21.90869,
+          "selected_by_scheduler": false,
+          "stage_ids": [
+            "whisper.cpu",
+            "gemma270.cpu"
+          ]
+        },
+        {
+          "manifest_id": "voice-assistant-hybrid-small",
+          "measured_best": true,
+          "measured_latency_ms": 644.907,
+          "policy": "support_aware",
+          "predicted_evidence_sources": [
+            "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/benchmarks/stt_matrix_20260315/logs/whisperkit_cpu_connected_strict_20260315.log",
+            "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/litert_matrix_20260315_status_workspace.md"
+          ],
+          "predicted_fully_calibrated": true,
+          "predicted_latency_ms": 696.864,
+          "predicted_peak_memory_mb": 833.0,
+          "predicted_quality_score": 0.8556,
+          "predicted_transfer_mb": 4.0,
+          "ranking_score": 44.7868,
+          "selected_by_scheduler": true,
+          "stage_ids": [
+            "whisper.cpu",
+            "gemma270.npu"
+          ]
+        },
+        {
+          "manifest_id": "voice-assistant-npu-small",
+          "measured_best": false,
+          "measured_latency_ms": 4765.487,
+          "policy": "latency_first",
+          "predicted_evidence_sources": [
+            "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/benchmarks/stt_matrix_20260315/logs/whisperkit_npu_connected_strict_20260315.log",
+            "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/litert_matrix_20260315_status_workspace.md"
+          ],
+          "predicted_fully_calibrated": true,
+          "predicted_latency_ms": 4763.864,
+          "predicted_peak_memory_mb": 833.0,
+          "predicted_quality_score": 0.8556,
+          "predicted_transfer_mb": 4.0,
+          "ranking_score": -158.5632,
+          "selected_by_scheduler": false,
+          "stage_ids": [
+            "whisper.npu",
+            "gemma270.npu"
+          ]
+        }
+      ],
+      "measured_best_manifest_id": "voice-assistant-hybrid-small",
+      "scheduler_fallback_reason": null,
+      "scheduler_prediction_error_ms": 51.956999999999994,
+      "scheduler_regret_ms": 0.0,
+      "scheduler_score": 44.7868,
+      "scheduler_selected_manifest_id": "voice-assistant-hybrid-small",
+      "selected_estimate": {
+        "evidence_sources": [
+          "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/benchmarks/stt_matrix_20260315/logs/whisperkit_cpu_connected_strict_20260315.log",
+          "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/litert_matrix_20260315_status_workspace.md"
+        ],
+        "fully_calibrated": true,
+        "peak_memory_mb": 833.0,
+        "quality_score": 0.8556,
+        "total_latency_ms": 696.864,
+        "total_transfer_mb": 4.0
+      },
+      "static_baselines": {
+        "static_cpu": {
+          "latency_ms": 1474.343402989325,
+          "manifest_id": "voice-assistant-cpu-small",
+          "speedup_vs_scheduler": 2.28613335409497
+        }
+      },
+      "workload_id": "voice_assistant"
+    }
+  ]
+}

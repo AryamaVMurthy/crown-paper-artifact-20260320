@@ -1,0 +1,71 @@
+[
+  {
+    "baseline_failure_count": 0,
+    "baseline_label": "vlm-one-shot-cpu-small",
+    "baseline_latency_ms": 4847.4896,
+    "baseline_peak_memory_mb": 1143.2,
+    "baseline_quality_score": 0.9567,
+    "candidate_failure_count": 0,
+    "candidate_label": "vlm-one-shot-cpu-small",
+    "candidate_latency_ms": 4847.4896,
+    "candidate_peak_memory_mb": 1143.2,
+    "candidate_quality_score": 0.9567,
+    "comparison_type": "calibrated_stage_composed_from_measured_lanes",
+    "evidence_sources": [
+      "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/live_scheduler_baselines_vlm_20260316/report.json|/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/live_scheduler_baselines_vlm_20260316/logs/vlm_one_shot/vlm-one-shot-cpu-small/vlm-one-shot-cpu-small_fastvlm_cpu.log"
+    ],
+    "latency_delta_ms": 0.0,
+    "latency_speedup": 1.0,
+    "memory_delta_mb": 0.0,
+    "quality_delta": 0.0,
+    "uncalibrated_stage_ids": [],
+    "workload_id": "vlm_one_shot"
+  },
+  {
+    "baseline_failure_count": 0,
+    "baseline_label": "voice-assistant-cpu-small",
+    "baseline_latency_ms": 1138.4262,
+    "baseline_peak_memory_mb": 833.0,
+    "baseline_quality_score": 0.8556,
+    "candidate_failure_count": 0,
+    "candidate_label": "voice-assistant-hybrid-small",
+    "candidate_latency_ms": 680.864,
+    "candidate_peak_memory_mb": 833.0,
+    "candidate_quality_score": 0.8556,
+    "comparison_type": "calibrated_stage_composed_from_measured_lanes",
+    "evidence_sources": [
+      "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/benchmarks/litert_matrix_20260314/logs/gemma270_cpu_probe_20260315.log",
+      "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/benchmarks/stt_matrix_20260315/logs/whisperkit_cpu_connected_strict_20260315.log",
+      "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/litert_matrix_20260315_status_workspace.md"
+    ],
+    "latency_delta_ms": 457.5622000000001,
+    "latency_speedup": 1.6720317126474598,
+    "memory_delta_mb": 0.0,
+    "quality_delta": 0.0,
+    "uncalibrated_stage_ids": [],
+    "workload_id": "voice_assistant"
+  },
+  {
+    "baseline_failure_count": 0,
+    "baseline_label": "multimodal-rag-mixed-gpu",
+    "baseline_latency_ms": 8456.618,
+    "baseline_peak_memory_mb": 1143.2,
+    "baseline_quality_score": 0.8556,
+    "candidate_failure_count": 0,
+    "candidate_label": "multimodal-rag-mixed-cpu",
+    "candidate_latency_ms": 6770.3615,
+    "candidate_peak_memory_mb": 1143.2,
+    "candidate_quality_score": 0.8556,
+    "comparison_type": "calibrated_stage_composed_from_measured_lanes",
+    "evidence_sources": [
+      "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/litert_matrix_20260315_status_workspace.md",
+      "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/live_scheduler_baselines_vlm_20260316/report.json|/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/live_scheduler_baselines_vlm_20260316/logs/vlm_one_shot/vlm-one-shot-npu-small/vlm-one-shot-npu-small_fastvlm_npu.log|proxy:/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/2026-03-09-fastvlm-gqa-short-answer-results.md"
+    ],
+    "latency_delta_ms": 1686.2565000000004,
+    "latency_speedup": 1.2490644701911413,
+    "memory_delta_mb": 0.0,
+    "quality_delta": 0.0,
+    "uncalibrated_stage_ids": [],
+    "workload_id": "multimodal_rag"
+  }
+]

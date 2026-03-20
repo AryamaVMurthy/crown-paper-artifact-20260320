@@ -1,0 +1,452 @@
+[
+  {
+    "family": "fastvlm",
+    "knobs": {
+      "frames": 1,
+      "image_size": 384,
+      "visual_tokens": 96
+    },
+    "quality_prior": 0.94,
+    "variant_id": "fastvlm.img384.tokens96.frames1"
+  },
+  {
+    "family": "fastvlm",
+    "knobs": {
+      "frames": 1,
+      "image_size": 384,
+      "visual_tokens": 128
+    },
+    "quality_prior": 0.95,
+    "variant_id": "fastvlm.img384.tokens128.frames1"
+  },
+  {
+    "family": "fastvlm",
+    "knobs": {
+      "frames": 1,
+      "image_size": 384,
+      "visual_tokens": 160
+    },
+    "quality_prior": 0.96,
+    "variant_id": "fastvlm.img384.tokens160.frames1"
+  },
+  {
+    "family": "fastvlm",
+    "knobs": {
+      "frames": 1,
+      "image_size": 384,
+      "visual_tokens": 192
+    },
+    "quality_prior": 0.97,
+    "variant_id": "fastvlm.img384.tokens192.frames1"
+  },
+  {
+    "family": "fastvlm",
+    "knobs": {
+      "frames": 1,
+      "image_size": 384,
+      "visual_tokens": 224
+    },
+    "quality_prior": 0.98,
+    "variant_id": "fastvlm.img384.tokens224.frames1"
+  },
+  {
+    "family": "fastvlm",
+    "knobs": {
+      "frames": 1,
+      "image_size": 384,
+      "visual_tokens": 256
+    },
+    "quality_prior": 0.99,
+    "variant_id": "fastvlm.img384.tokens256.frames1"
+  },
+  {
+    "family": "fastvlm",
+    "knobs": {
+      "frames": 1,
+      "image_size": 512,
+      "visual_tokens": 96
+    },
+    "quality_prior": 0.9567,
+    "variant_id": "fastvlm.img512.tokens96.frames1"
+  },
+  {
+    "family": "fastvlm",
+    "knobs": {
+      "frames": 1,
+      "image_size": 512,
+      "visual_tokens": 128
+    },
+    "quality_prior": 0.9667,
+    "variant_id": "fastvlm.img512.tokens128.frames1"
+  },
+  {
+    "family": "fastvlm",
+    "knobs": {
+      "frames": 1,
+      "image_size": 512,
+      "visual_tokens": 160
+    },
+    "quality_prior": 0.9767,
+    "variant_id": "fastvlm.img512.tokens160.frames1"
+  },
+  {
+    "family": "fastvlm",
+    "knobs": {
+      "frames": 1,
+      "image_size": 512,
+      "visual_tokens": 192
+    },
+    "quality_prior": 0.9867,
+    "variant_id": "fastvlm.img512.tokens192.frames1"
+  },
+  {
+    "family": "fastvlm",
+    "knobs": {
+      "frames": 1,
+      "image_size": 512,
+      "visual_tokens": 224
+    },
+    "quality_prior": 0.99,
+    "variant_id": "fastvlm.img512.tokens224.frames1"
+  },
+  {
+    "family": "fastvlm",
+    "knobs": {
+      "frames": 1,
+      "image_size": 512,
+      "visual_tokens": 256
+    },
+    "quality_prior": 0.99,
+    "variant_id": "fastvlm.img512.tokens256.frames1"
+  },
+  {
+    "family": "fastvlm",
+    "knobs": {
+      "frames": 1,
+      "image_size": 768,
+      "visual_tokens": 96
+    },
+    "quality_prior": 0.99,
+    "variant_id": "fastvlm.img768.tokens96.frames1"
+  },
+  {
+    "family": "fastvlm",
+    "knobs": {
+      "frames": 1,
+      "image_size": 768,
+      "visual_tokens": 128
+    },
+    "quality_prior": 0.99,
+    "variant_id": "fastvlm.img768.tokens128.frames1"
+  },
+  {
+    "family": "fastvlm",
+    "knobs": {
+      "frames": 1,
+      "image_size": 768,
+      "visual_tokens": 160
+    },
+    "quality_prior": 0.99,
+    "variant_id": "fastvlm.img768.tokens160.frames1"
+  },
+  {
+    "family": "fastvlm",
+    "knobs": {
+      "frames": 1,
+      "image_size": 768,
+      "visual_tokens": 192
+    },
+    "quality_prior": 0.99,
+    "variant_id": "fastvlm.img768.tokens192.frames1"
+  },
+  {
+    "family": "fastvlm",
+    "knobs": {
+      "frames": 1,
+      "image_size": 768,
+      "visual_tokens": 224
+    },
+    "quality_prior": 0.99,
+    "variant_id": "fastvlm.img768.tokens224.frames1"
+  },
+  {
+    "family": "fastvlm",
+    "knobs": {
+      "frames": 1,
+      "image_size": 768,
+      "visual_tokens": 256
+    },
+    "quality_prior": 0.99,
+    "variant_id": "fastvlm.img768.tokens256.frames1"
+  },
+  {
+    "family": "gemma",
+    "knobs": {
+      "beam_width": 1,
+      "context_tokens": 1024,
+      "decode_mode": "greedy",
+      "max_output_tokens": 32
+    },
+    "quality_prior": 0.8556,
+    "variant_id": "gemma.greedy.ctx1024.out32"
+  },
+  {
+    "family": "gemma",
+    "knobs": {
+      "beam_width": 1,
+      "context_tokens": 1024,
+      "decode_mode": "greedy",
+      "max_output_tokens": 64
+    },
+    "quality_prior": 0.8712,
+    "variant_id": "gemma.greedy.ctx1024.out64"
+  },
+  {
+    "family": "gemma",
+    "knobs": {
+      "beam_width": 1,
+      "context_tokens": 1024,
+      "decode_mode": "greedy",
+      "max_output_tokens": 128
+    },
+    "quality_prior": 0.9025,
+    "variant_id": "gemma.greedy.ctx1024.out128"
+  },
+  {
+    "family": "gemma",
+    "knobs": {
+      "beam_width": 2,
+      "context_tokens": 1024,
+      "decode_mode": "beam2",
+      "max_output_tokens": 32
+    },
+    "quality_prior": 0.8756,
+    "variant_id": "gemma.beam2.ctx1024.out32"
+  },
+  {
+    "family": "gemma",
+    "knobs": {
+      "beam_width": 2,
+      "context_tokens": 1024,
+      "decode_mode": "beam2",
+      "max_output_tokens": 64
+    },
+    "quality_prior": 0.8912,
+    "variant_id": "gemma.beam2.ctx1024.out64"
+  },
+  {
+    "family": "gemma",
+    "knobs": {
+      "beam_width": 2,
+      "context_tokens": 1024,
+      "decode_mode": "beam2",
+      "max_output_tokens": 128
+    },
+    "quality_prior": 0.9225,
+    "variant_id": "gemma.beam2.ctx1024.out128"
+  },
+  {
+    "family": "gemma",
+    "knobs": {
+      "beam_width": 4,
+      "context_tokens": 1024,
+      "decode_mode": "beam4",
+      "max_output_tokens": 32
+    },
+    "quality_prior": 0.9156,
+    "variant_id": "gemma.beam4.ctx1024.out32"
+  },
+  {
+    "family": "gemma",
+    "knobs": {
+      "beam_width": 4,
+      "context_tokens": 1024,
+      "decode_mode": "beam4",
+      "max_output_tokens": 64
+    },
+    "quality_prior": 0.9312,
+    "variant_id": "gemma.beam4.ctx1024.out64"
+  },
+  {
+    "family": "gemma",
+    "knobs": {
+      "beam_width": 4,
+      "context_tokens": 1024,
+      "decode_mode": "beam4",
+      "max_output_tokens": 128
+    },
+    "quality_prior": 0.9625,
+    "variant_id": "gemma.beam4.ctx1024.out128"
+  },
+  {
+    "family": "whisper",
+    "knobs": {
+      "chunk_seconds": 0.5,
+      "overlap_fraction": 0.0
+    },
+    "quality_prior": 0.855,
+    "variant_id": "whisper.chunk0p5.overlap_none"
+  },
+  {
+    "family": "whisper",
+    "knobs": {
+      "chunk_seconds": 0.5,
+      "overlap_fraction": 0.1
+    },
+    "quality_prior": 0.865,
+    "variant_id": "whisper.chunk0p5.overlap_small"
+  },
+  {
+    "family": "whisper",
+    "knobs": {
+      "chunk_seconds": 0.5,
+      "overlap_fraction": 0.2
+    },
+    "quality_prior": 0.875,
+    "variant_id": "whisper.chunk0p5.overlap_medium"
+  },
+  {
+    "family": "whisper",
+    "knobs": {
+      "chunk_seconds": 1.0,
+      "overlap_fraction": 0.0
+    },
+    "quality_prior": 0.87,
+    "variant_id": "whisper.chunk1.overlap_none"
+  },
+  {
+    "family": "whisper",
+    "knobs": {
+      "chunk_seconds": 1.0,
+      "overlap_fraction": 0.1
+    },
+    "quality_prior": 0.88,
+    "variant_id": "whisper.chunk1.overlap_small"
+  },
+  {
+    "family": "whisper",
+    "knobs": {
+      "chunk_seconds": 1.0,
+      "overlap_fraction": 0.2
+    },
+    "quality_prior": 0.89,
+    "variant_id": "whisper.chunk1.overlap_medium"
+  },
+  {
+    "family": "whisper",
+    "knobs": {
+      "chunk_seconds": 2.0,
+      "overlap_fraction": 0.0
+    },
+    "quality_prior": 0.9,
+    "variant_id": "whisper.chunk2.overlap_none"
+  },
+  {
+    "family": "whisper",
+    "knobs": {
+      "chunk_seconds": 2.0,
+      "overlap_fraction": 0.1
+    },
+    "quality_prior": 0.91,
+    "variant_id": "whisper.chunk2.overlap_small"
+  },
+  {
+    "family": "whisper",
+    "knobs": {
+      "chunk_seconds": 2.0,
+      "overlap_fraction": 0.2
+    },
+    "quality_prior": 0.92,
+    "variant_id": "whisper.chunk2.overlap_medium"
+  },
+  {
+    "family": "embedding_retrieval",
+    "knobs": {
+      "chunk_tokens": 256,
+      "rerank_depth": 0,
+      "top_k": 4
+    },
+    "quality_prior": 0.8113,
+    "variant_id": "embedding.topk4.rerank0.chunk256"
+  },
+  {
+    "family": "embedding_retrieval",
+    "knobs": {
+      "chunk_tokens": 256,
+      "rerank_depth": 4,
+      "top_k": 4
+    },
+    "quality_prior": 0.8269,
+    "variant_id": "embedding.topk4.rerank4.chunk256"
+  },
+  {
+    "family": "embedding_retrieval",
+    "knobs": {
+      "chunk_tokens": 256,
+      "rerank_depth": 8,
+      "top_k": 4
+    },
+    "quality_prior": 0.8425,
+    "variant_id": "embedding.topk4.rerank8.chunk256"
+  },
+  {
+    "family": "embedding_retrieval",
+    "knobs": {
+      "chunk_tokens": 256,
+      "rerank_depth": 0,
+      "top_k": 8
+    },
+    "quality_prior": 0.8425,
+    "variant_id": "embedding.topk8.rerank0.chunk256"
+  },
+  {
+    "family": "embedding_retrieval",
+    "knobs": {
+      "chunk_tokens": 256,
+      "rerank_depth": 4,
+      "top_k": 8
+    },
+    "quality_prior": 0.8581,
+    "variant_id": "embedding.topk8.rerank4.chunk256"
+  },
+  {
+    "family": "embedding_retrieval",
+    "knobs": {
+      "chunk_tokens": 256,
+      "rerank_depth": 8,
+      "top_k": 8
+    },
+    "quality_prior": 0.8738,
+    "variant_id": "embedding.topk8.rerank8.chunk256"
+  },
+  {
+    "family": "embedding_retrieval",
+    "knobs": {
+      "chunk_tokens": 256,
+      "rerank_depth": 0,
+      "top_k": 16
+    },
+    "quality_prior": 0.905,
+    "variant_id": "embedding.topk16.rerank0.chunk256"
+  },
+  {
+    "family": "embedding_retrieval",
+    "knobs": {
+      "chunk_tokens": 256,
+      "rerank_depth": 4,
+      "top_k": 16
+    },
+    "quality_prior": 0.9206,
+    "variant_id": "embedding.topk16.rerank4.chunk256"
+  },
+  {
+    "family": "embedding_retrieval",
+    "knobs": {
+      "chunk_tokens": 256,
+      "rerank_depth": 8,
+      "top_k": 16
+    },
+    "quality_prior": 0.9363,
+    "variant_id": "embedding.topk16.rerank8.chunk256"
+  }
+]

@@ -1,0 +1,59 @@
+{
+  "rows": [
+    {
+      "accuracy": 0.64,
+      "accuracy_delta_vs_96": 0.0,
+      "budget": 96,
+      "dominates_96": true,
+      "fixed_vs_96": 0,
+      "mean_latency_ms": 157.641844,
+      "regressed_vs_96": 0,
+      "same_correct_vs_96": 32,
+      "same_wrong_vs_96": 18,
+      "sample_count": 50,
+      "source": "docs/reports/fastvlm_live_device_gqa_benchmark_20260316/report.json",
+      "speedup_vs_96": 1.0
+    },
+    {
+      "accuracy": 0.5,
+      "accuracy_delta_vs_96": -0.14,
+      "budget": 160,
+      "dominates_96": false,
+      "fixed_vs_96": 1,
+      "mean_latency_ms": 193.612,
+      "regressed_vs_96": 21,
+      "same_correct_vs_96": 11,
+      "same_wrong_vs_96": 17,
+      "sample_count": 50,
+      "source": "docs/reports/fastvlm_gqa_budget160_20260318/gqa_quick500_20260318_050502",
+      "speedup_vs_96": 0.814215
+    },
+    {
+      "accuracy": 0.28,
+      "accuracy_delta_vs_96": -0.36,
+      "budget": 256,
+      "dominates_96": false,
+      "fixed_vs_96": 0,
+      "mean_latency_ms": 288.006,
+      "regressed_vs_96": 29,
+      "same_correct_vs_96": 3,
+      "same_wrong_vs_96": 18,
+      "sample_count": 50,
+      "source": "docs/reports/fastvlm_gqa_budget256_20260318/gqa_quick500_20260318_051117",
+      "speedup_vs_96": 0.547356
+    }
+  ],
+  "summary": {
+    "adaptive_escalation_supported": false,
+    "baseline_budget": 96,
+    "budgets_evaluated": [
+      96,
+      160,
+      256
+    ],
+    "dominant_budget": 96,
+    "dominated_budget_count": 2,
+    "rejection_reason": "Higher budgets were slower and less accurate on the same live 50-case subset, so bounded adaptive escalation is not supported by retained device evidence.",
+    "sample_count": 50
+  }
+}

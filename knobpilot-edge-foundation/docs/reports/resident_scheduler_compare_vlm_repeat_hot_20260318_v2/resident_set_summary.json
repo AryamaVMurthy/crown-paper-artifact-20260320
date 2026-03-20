@@ -1,0 +1,287 @@
+{
+  "status": "pass",
+  "policy_count": 1,
+  "failing_policy_count": 0,
+  "stream_length": 3,
+  "policies": [
+    {
+      "policy_id": "scheduler_support_cache_aware",
+      "selection_mode": "scheduler",
+      "cache_aware": true,
+      "description": "resident-set bounded cache-aware scheduler",
+      "status": "pass",
+      "failed_step_id": null,
+      "failure_reason": null,
+      "step_count": 3,
+      "total_latency_ms": 17827.5266,
+      "total_regret_ms": 0.0,
+      "steps": [
+        {
+          "step_id": "step-001-vlm-cold",
+          "workload_id": "vlm_one_shot",
+          "queue_depth": 1,
+          "thermal_headroom": 0.8,
+          "selected_manifest_id": "vlm-one-shot-cpu-small",
+          "selected_policy_mode": "scheduler",
+          "effective_hot_stage_ids_before": [],
+          "effective_warm_stage_states_before": [],
+          "tracked_hot_stage_ids_before": [],
+          "upcoming_stage_ids": [
+            "fastvlm.cpu"
+          ],
+          "predicted_latency_ms": 4855.4896,
+          "measured_latency_ms": 6390.375852002762,
+          "prediction_error_ms": 1534.8862520027624,
+          "status": "pass",
+          "error": null,
+          "energy_mj": null,
+          "mean_power_mw": null,
+          "energy_available": false,
+          "oracle_best_manifest_id": null,
+          "oracle_best_latency_ms": null,
+          "regret_ms": null,
+          "fallback_reason": null,
+          "selected_estimate": {
+            "total_latency_ms": 4855.4896,
+            "peak_memory_mb": 1143.2,
+            "total_transfer_mb": 26.0,
+            "quality_score": 0.9567,
+            "fully_calibrated": true,
+            "evidence_sources": [
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/live_scheduler_baselines_vlm_20260316/report.json|/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/live_scheduler_baselines_vlm_20260316/logs/vlm_one_shot/vlm-one-shot-cpu-small/vlm-one-shot-cpu-small_fastvlm_cpu.log"
+            ]
+          },
+          "planned_preloads": [],
+          "planned_evictions": [],
+          "predicted_warm_stage_ids_after": [
+            "fastvlm.cpu"
+          ],
+          "selected_bundle_kind": "resident_set",
+          "selected_manifest_metadata": {
+            "policy": "static_cpu",
+            "stage_tuning": {
+              "fastvlm.cpu": {
+                "selected_cache_state": "warm_cache",
+                "cache_dir": "/data/local/tmp/knobpilot_cache/fastvlm_cpu",
+                "disable_cache": false,
+                "selected_cache_speedup": 1.332956
+              }
+            },
+            "resident_decisions": {
+              "fastvlm.cpu": {
+                "warm_value_ms": 4518.601153,
+                "reuse_density": 1.0,
+                "future_cache_benefit_ms": 4518.601153,
+                "memory_pressure_cost_ms": 0.0,
+                "keep_resident": true
+              }
+            },
+            "cache_scheduler_terms": {
+              "base_total_latency_ms": 4855.4896,
+              "profile_benefit_ms": 1212.840724,
+              "future_cache_benefit_ms": 4518.601153,
+              "memory_pressure_cost_ms": 0.0,
+              "objective_ms": -875.952277
+            }
+          },
+          "preload_results": [],
+          "executed_preloads": [],
+          "skipped_preloads": [],
+          "preload_skip_reason": null,
+          "preload_total_latency_ms": 0.0,
+          "hot_stage_ids_after": [
+            "fastvlm.cpu"
+          ],
+          "warm_stage_states_after": [
+            {
+              "stage_id": "fastvlm.cpu",
+              "warm_state": "warm_resident"
+            }
+          ]
+        },
+        {
+          "step_id": "step-002-vlm-repeat",
+          "workload_id": "vlm_one_shot",
+          "queue_depth": 1,
+          "thermal_headroom": 0.8,
+          "selected_manifest_id": "vlm-one-shot-cpu-small",
+          "selected_policy_mode": "scheduler",
+          "effective_hot_stage_ids_before": [
+            "fastvlm.cpu"
+          ],
+          "effective_warm_stage_states_before": [
+            {
+              "stage_id": "fastvlm.cpu",
+              "warm_state": "warm_resident"
+            }
+          ],
+          "tracked_hot_stage_ids_before": [
+            "fastvlm.cpu"
+          ],
+          "upcoming_stage_ids": [
+            "fastvlm.cpu"
+          ],
+          "predicted_latency_ms": 5012.6423,
+          "measured_latency_ms": 5760.539079958107,
+          "prediction_error_ms": 747.8967799581069,
+          "status": "pass",
+          "error": null,
+          "energy_mj": null,
+          "mean_power_mw": null,
+          "energy_available": false,
+          "oracle_best_manifest_id": null,
+          "oracle_best_latency_ms": null,
+          "regret_ms": null,
+          "fallback_reason": null,
+          "selected_estimate": {
+            "total_latency_ms": 5012.6423,
+            "peak_memory_mb": 1143.2,
+            "total_transfer_mb": 26.0,
+            "quality_score": 0.9567,
+            "fully_calibrated": true,
+            "evidence_sources": [
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/fastvlm_warm_state_study_20260316/report.json"
+            ]
+          },
+          "planned_preloads": [],
+          "planned_evictions": [],
+          "predicted_warm_stage_ids_after": [
+            "fastvlm.cpu"
+          ],
+          "selected_bundle_kind": "resident_set",
+          "selected_manifest_metadata": {
+            "policy": "static_cpu",
+            "stage_tuning": {
+              "fastvlm.cpu": {
+                "selected_cache_state": "warm_cache",
+                "cache_dir": "/data/local/tmp/knobpilot_cache/fastvlm_cpu",
+                "disable_cache": false,
+                "selected_cache_speedup": 1.332956
+              }
+            },
+            "resident_decisions": {
+              "fastvlm.cpu": {
+                "warm_value_ms": 4518.601153,
+                "reuse_density": 1.0,
+                "future_cache_benefit_ms": 4518.601153,
+                "memory_pressure_cost_ms": 0.0,
+                "keep_resident": true
+              }
+            },
+            "cache_scheduler_terms": {
+              "base_total_latency_ms": 5012.6423,
+              "profile_benefit_ms": 1252.095484,
+              "future_cache_benefit_ms": 4518.601153,
+              "memory_pressure_cost_ms": 0.0,
+              "objective_ms": -758.054337
+            }
+          },
+          "preload_results": [],
+          "executed_preloads": [],
+          "skipped_preloads": [],
+          "preload_skip_reason": null,
+          "preload_total_latency_ms": 0.0,
+          "hot_stage_ids_after": [
+            "fastvlm.cpu"
+          ],
+          "warm_stage_states_after": [
+            {
+              "stage_id": "fastvlm.cpu",
+              "warm_state": "warm_resident"
+            }
+          ]
+        },
+        {
+          "step_id": "step-003-vlm-repeat",
+          "workload_id": "vlm_one_shot",
+          "queue_depth": 1,
+          "thermal_headroom": 0.8,
+          "selected_manifest_id": "vlm-one-shot-cpu-small",
+          "selected_policy_mode": "scheduler",
+          "effective_hot_stage_ids_before": [
+            "fastvlm.cpu"
+          ],
+          "effective_warm_stage_states_before": [
+            {
+              "stage_id": "fastvlm.cpu",
+              "warm_state": "warm_resident"
+            }
+          ],
+          "tracked_hot_stage_ids_before": [
+            "fastvlm.cpu"
+          ],
+          "upcoming_stage_ids": [],
+          "predicted_latency_ms": 5012.6423,
+          "measured_latency_ms": 5676.611682982184,
+          "prediction_error_ms": 663.9693829821836,
+          "status": "pass",
+          "error": null,
+          "energy_mj": null,
+          "mean_power_mw": null,
+          "energy_available": false,
+          "oracle_best_manifest_id": null,
+          "oracle_best_latency_ms": null,
+          "regret_ms": null,
+          "fallback_reason": null,
+          "selected_estimate": {
+            "total_latency_ms": 5012.6423,
+            "peak_memory_mb": 1143.2,
+            "total_transfer_mb": 26.0,
+            "quality_score": 0.9567,
+            "fully_calibrated": true,
+            "evidence_sources": [
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/fastvlm_warm_state_study_20260316/report.json"
+            ]
+          },
+          "planned_preloads": [],
+          "planned_evictions": [
+            "fastvlm.cpu"
+          ],
+          "predicted_warm_stage_ids_after": [],
+          "selected_bundle_kind": "resident_set",
+          "selected_manifest_metadata": {
+            "policy": "static_cpu",
+            "stage_tuning": {
+              "fastvlm.cpu": {
+                "selected_cache_state": "warm_cache",
+                "cache_dir": "/data/local/tmp/knobpilot_cache/fastvlm_cpu",
+                "disable_cache": false,
+                "selected_cache_speedup": 1.332956
+              }
+            },
+            "resident_decisions": {
+              "fastvlm.cpu": {
+                "warm_value_ms": 4518.601153,
+                "reuse_density": 0.0,
+                "future_cache_benefit_ms": 0.0,
+                "memory_pressure_cost_ms": 0.0,
+                "keep_resident": false
+              }
+            },
+            "cache_scheduler_terms": {
+              "base_total_latency_ms": 5012.6423,
+              "profile_benefit_ms": 1252.095484,
+              "future_cache_benefit_ms": 0.0,
+              "memory_pressure_cost_ms": 0.0,
+              "objective_ms": 3760.546816
+            }
+          },
+          "preload_results": [],
+          "executed_preloads": [],
+          "skipped_preloads": [],
+          "preload_skip_reason": null,
+          "preload_total_latency_ms": 0.0,
+          "hot_stage_ids_after": [
+            "fastvlm.cpu"
+          ],
+          "warm_stage_states_after": [
+            {
+              "stage_id": "fastvlm.cpu",
+              "warm_state": "warm_resident"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

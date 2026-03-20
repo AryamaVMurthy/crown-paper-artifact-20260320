@@ -1,0 +1,4 @@
+workload_id,best_manifest_id,best_measured_latency_ms,best_backend_pattern,ownership_class
+multimodal_rag,multimodal-rag-mixed-cpu,6506.124271004319,npu->cpu->npu,heterogeneous
+vlm_one_shot,vlm-one-shot-cpu-small,4847.489641993889,cpu,homogeneous
+voice_assistant,voice-assistant-hybrid-small,644.907,cpu->npu,heterogeneous

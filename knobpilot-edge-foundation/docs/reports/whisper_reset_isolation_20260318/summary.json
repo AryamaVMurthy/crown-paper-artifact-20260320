@@ -1,0 +1,73 @@
+{
+  "runs": [
+    {
+      "mode": "with_reset",
+      "run": 1,
+      "force_stop_rc": 0,
+      "pm_clear_rc": 0,
+      "pm_clear_stdout": "Success",
+      "instrument_rc": 0,
+      "duration_sec": 6.092920303344727,
+      "has_cpu_line": false,
+      "has_npu_line": false,
+      "has_shortmsg_process_crashed": false,
+      "log_path": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/whisper_reset_isolation_20260318/with_reset_run_001.log"
+    },
+    {
+      "mode": "with_reset",
+      "run": 2,
+      "force_stop_rc": 0,
+      "pm_clear_rc": 0,
+      "pm_clear_stdout": "Success",
+      "instrument_rc": 0,
+      "duration_sec": 6.034119129180908,
+      "has_cpu_line": false,
+      "has_npu_line": false,
+      "has_shortmsg_process_crashed": false,
+      "log_path": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/whisper_reset_isolation_20260318/with_reset_run_002.log"
+    },
+    {
+      "mode": "with_reset",
+      "run": 3,
+      "force_stop_rc": 0,
+      "pm_clear_rc": 0,
+      "pm_clear_stdout": "Success",
+      "instrument_rc": 0,
+      "duration_sec": 6.0436718463897705,
+      "has_cpu_line": false,
+      "has_npu_line": false,
+      "has_shortmsg_process_crashed": false,
+      "log_path": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/whisper_reset_isolation_20260318/with_reset_run_003.log"
+    },
+    {
+      "mode": "without_reset",
+      "run": 1,
+      "instrument_rc": 0,
+      "duration_sec": 1.0818300247192383,
+      "has_cpu_line": false,
+      "has_npu_line": false,
+      "has_shortmsg_process_crashed": true,
+      "log_path": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/whisper_reset_isolation_20260318/without_reset_run_001.log"
+    },
+    {
+      "mode": "without_reset",
+      "run": 2,
+      "instrument_rc": 0,
+      "duration_sec": 0.9460904598236084,
+      "has_cpu_line": false,
+      "has_npu_line": false,
+      "has_shortmsg_process_crashed": true,
+      "log_path": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/whisper_reset_isolation_20260318/without_reset_run_002.log"
+    },
+    {
+      "mode": "without_reset",
+      "run": 3,
+      "instrument_rc": 0,
+      "duration_sec": 0.9152657985687256,
+      "has_cpu_line": false,
+      "has_npu_line": false,
+      "has_shortmsg_process_crashed": true,
+      "log_path": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/whisper_reset_isolation_20260318/without_reset_run_003.log"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+scenario_id,aware,support_only,static
+mixed_default,1.0,1.0192,1.0279
+vlm_repeat_hot,1.0,1.047,1.0613
+voice_repeat_hot,1.0,1.01,1.011
+voice_reset_cold,1.0138,1.0,1.0057
+vlm_true_reset_holdout,1.0,1.0167,1.0388

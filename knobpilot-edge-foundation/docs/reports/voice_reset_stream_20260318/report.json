@@ -1,0 +1,68 @@
+{
+  "row_count": 8,
+  "rows": [
+    {
+      "measured_latency_ms": 689.295,
+      "policy_id": "scheduler_support_cache_aware",
+      "regret_ms": 0.0,
+      "selected_manifest_id": "voice-assistant-hybrid-small",
+      "step_id": "step-002-voice-reset"
+    },
+    {
+      "measured_latency_ms": 677.298,
+      "policy_id": "scheduler_support_cache_aware",
+      "regret_ms": 0.0,
+      "selected_manifest_id": "voice-assistant-hybrid-small",
+      "step_id": "step-003-voice-reset"
+    },
+    {
+      "measured_latency_ms": 666.302,
+      "policy_id": "scheduler_support_cache_oblivious",
+      "regret_ms": 0.0,
+      "selected_manifest_id": "voice-assistant-hybrid-small",
+      "step_id": "step-002-voice-reset"
+    },
+    {
+      "measured_latency_ms": 671.072,
+      "policy_id": "scheduler_support_cache_oblivious",
+      "regret_ms": 0.0,
+      "selected_manifest_id": "voice-assistant-hybrid-small",
+      "step_id": "step-003-voice-reset"
+    },
+    {
+      "measured_latency_ms": 663.618,
+      "policy_id": "scheduler_support_oblivious",
+      "regret_ms": 0.0,
+      "selected_manifest_id": "voice-assistant-hybrid-small",
+      "step_id": "step-002-voice-reset"
+    },
+    {
+      "measured_latency_ms": 675.795,
+      "policy_id": "scheduler_support_oblivious",
+      "regret_ms": 0.0,
+      "selected_manifest_id": "voice-assistant-hybrid-small",
+      "step_id": "step-003-voice-reset"
+    },
+    {
+      "measured_latency_ms": 677.624,
+      "policy_id": "static_isolated_best",
+      "regret_ms": 0.0,
+      "selected_manifest_id": "voice-assistant-hybrid-small",
+      "step_id": "step-002-voice-reset"
+    },
+    {
+      "measured_latency_ms": 674.367,
+      "policy_id": "static_isolated_best",
+      "regret_ms": 0.0,
+      "selected_manifest_id": "voice-assistant-hybrid-small",
+      "step_id": "step-003-voice-reset"
+    }
+  ],
+  "status": "pass",
+  "summary": {
+    "all_reset_regret_zero": true,
+    "mean_reset_latency_ms": 674.421375,
+    "reset_step_count": 8,
+    "stable_manifest_id": "voice-assistant-hybrid-small"
+  }
+}

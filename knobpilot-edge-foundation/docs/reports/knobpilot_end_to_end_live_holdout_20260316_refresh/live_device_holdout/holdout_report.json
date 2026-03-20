@@ -1,0 +1,911 @@
+{
+  "device_serials": [
+    "b360f38e"
+  ],
+  "fail_count": 0,
+  "gqa_slice": {
+    "case_count": 5,
+    "cases": [
+      {
+        "all_pass": true,
+        "all_semantic_pass": false,
+        "case_id": "gqa.001017606",
+        "latency_ms": {
+          "max": 5600.645543003338,
+          "mean": 5591.063790001499,
+          "min": 5581.48203699966
+        },
+        "pass_count": 2,
+        "repeat_count": 2,
+        "semantic_pass_count": 0,
+        "stable_output": true,
+        "statuses": [
+          "pass",
+          "pass"
+        ],
+        "unique_outputs": [
+          "bottom"
+        ]
+      },
+      {
+        "all_pass": true,
+        "all_semantic_pass": false,
+        "case_id": "gqa.07429187",
+        "latency_ms": {
+          "max": 5531.904525007121,
+          "mean": 5521.886414004257,
+          "min": 5511.868303001393
+        },
+        "pass_count": 2,
+        "repeat_count": 2,
+        "semantic_pass_count": 0,
+        "stable_output": true,
+        "statuses": [
+          "pass",
+          "pass"
+        ],
+        "unique_outputs": [
+          "no"
+        ]
+      },
+      {
+        "all_pass": true,
+        "all_semantic_pass": false,
+        "case_id": "gqa.10579961",
+        "latency_ms": {
+          "max": 5635.934215009911,
+          "mean": 5610.148197505623,
+          "min": 5584.362180001335
+        },
+        "pass_count": 2,
+        "repeat_count": 2,
+        "semantic_pass_count": 0,
+        "stable_output": true,
+        "statuses": [
+          "pass",
+          "pass"
+        ],
+        "unique_outputs": [
+          "yes"
+        ]
+      },
+      {
+        "all_pass": true,
+        "all_semantic_pass": false,
+        "case_id": "gqa.11734253",
+        "latency_ms": {
+          "max": 5675.289360995521,
+          "mean": 5647.055470995838,
+          "min": 5618.821580996155
+        },
+        "pass_count": 2,
+        "repeat_count": 2,
+        "semantic_pass_count": 0,
+        "stable_output": true,
+        "statuses": [
+          "pass",
+          "pass"
+        ],
+        "unique_outputs": [
+          "suit"
+        ]
+      },
+      {
+        "all_pass": true,
+        "all_semantic_pass": false,
+        "case_id": "gqa.16648936",
+        "latency_ms": {
+          "max": 5557.384864994674,
+          "mean": 5534.885788496467,
+          "min": 5512.386711998261
+        },
+        "pass_count": 2,
+        "repeat_count": 2,
+        "semantic_pass_count": 0,
+        "stable_output": true,
+        "statuses": [
+          "pass",
+          "pass"
+        ],
+        "unique_outputs": [
+          "surfer"
+        ]
+      }
+    ],
+    "fail_count": 0,
+    "pass_count": 10,
+    "status": "pass"
+  },
+  "gqa_study": {
+    "accuracy_max": 0.6,
+    "accuracy_mean": 0.6,
+    "accuracy_min": 0.6,
+    "case_count": 20,
+    "cases": [
+      {
+        "all_correct": true,
+        "case_id": "gqa_study.001017606",
+        "correct_count": 2,
+        "incorrect_count": 0,
+        "latency_ms": {
+          "max": 5649.342536009499,
+          "mean": 5643.083764000039,
+          "min": 5636.824991990579
+        },
+        "repeat_count": 2,
+        "stable_correctness": true,
+        "stable_output": true,
+        "unique_outputs": [
+          "bottom"
+        ]
+      },
+      {
+        "all_correct": false,
+        "case_id": "gqa_study.00581491",
+        "correct_count": 0,
+        "incorrect_count": 2,
+        "latency_ms": {
+          "max": 5646.754233006504,
+          "mean": 5639.551925502019,
+          "min": 5632.349617997534
+        },
+        "repeat_count": 2,
+        "stable_correctness": true,
+        "stable_output": true,
+        "unique_outputs": [
+          "Left"
+        ]
+      },
+      {
+        "all_correct": false,
+        "case_id": "gqa_study.00803712",
+        "correct_count": 0,
+        "incorrect_count": 2,
+        "latency_ms": {
+          "max": 5532.45968799456,
+          "mean": 5519.409688997257,
+          "min": 5506.359689999954
+        },
+        "repeat_count": 2,
+        "stable_correctness": true,
+        "stable_output": true,
+        "unique_outputs": [
+          "Ford Ranger"
+        ]
+      },
+      {
+        "all_correct": true,
+        "case_id": "gqa_study.01109414",
+        "correct_count": 2,
+        "incorrect_count": 0,
+        "latency_ms": {
+          "max": 5663.097286000266,
+          "mean": 5645.568689498759,
+          "min": 5628.040092997253
+        },
+        "repeat_count": 2,
+        "stable_correctness": true,
+        "stable_output": true,
+        "unique_outputs": [
+          "no"
+        ]
+      },
+      {
+        "all_correct": false,
+        "case_id": "gqa_study.02112498",
+        "correct_count": 0,
+        "incorrect_count": 2,
+        "latency_ms": {
+          "max": 5512.617302010767,
+          "mean": 5503.442552508204,
+          "min": 5494.267803005641
+        },
+        "repeat_count": 2,
+        "stable_correctness": true,
+        "stable_output": true,
+        "unique_outputs": [
+          "yes"
+        ]
+      },
+      {
+        "all_correct": false,
+        "case_id": "gqa_study.02497729",
+        "correct_count": 0,
+        "incorrect_count": 2,
+        "latency_ms": {
+          "max": 5566.611186994123,
+          "mean": 5563.3156889962265,
+          "min": 5560.02019099833
+        },
+        "repeat_count": 2,
+        "stable_correctness": true,
+        "stable_output": true,
+        "unique_outputs": [
+          "Surfer"
+        ]
+      },
+      {
+        "all_correct": true,
+        "case_id": "gqa_study.02813110",
+        "correct_count": 2,
+        "incorrect_count": 0,
+        "latency_ms": {
+          "max": 5654.85860100307,
+          "mean": 5653.45804100798,
+          "min": 5652.057481012889
+        },
+        "repeat_count": 2,
+        "stable_correctness": true,
+        "stable_output": true,
+        "unique_outputs": [
+          "Horse and carriage"
+        ]
+      },
+      {
+        "all_correct": false,
+        "case_id": "gqa_study.03993870",
+        "correct_count": 0,
+        "incorrect_count": 2,
+        "latency_ms": {
+          "max": 5711.195129988482,
+          "mean": 5676.518132488127,
+          "min": 5641.8411349877715
+        },
+        "repeat_count": 2,
+        "stable_correctness": true,
+        "stable_output": true,
+        "unique_outputs": [
+          "right"
+        ]
+      },
+      {
+        "all_correct": true,
+        "case_id": "gqa_study.06460482",
+        "correct_count": 2,
+        "incorrect_count": 0,
+        "latency_ms": {
+          "max": 5613.100793998456,
+          "mean": 5584.809772502922,
+          "min": 5556.518751007388
+        },
+        "repeat_count": 2,
+        "stable_correctness": true,
+        "stable_output": true,
+        "unique_outputs": [
+          "yes"
+        ]
+      },
+      {
+        "all_correct": true,
+        "case_id": "gqa_study.07429187",
+        "correct_count": 2,
+        "incorrect_count": 0,
+        "latency_ms": {
+          "max": 5526.33172700007,
+          "mean": 5522.296426497633,
+          "min": 5518.2611259951955
+        },
+        "repeat_count": 2,
+        "stable_correctness": true,
+        "stable_output": true,
+        "unique_outputs": [
+          "no"
+        ]
+      },
+      {
+        "all_correct": true,
+        "case_id": "gqa_study.07877676",
+        "correct_count": 2,
+        "incorrect_count": 0,
+        "latency_ms": {
+          "max": 5621.31385000248,
+          "mean": 5610.1886149990605,
+          "min": 5599.063379995641
+        },
+        "repeat_count": 2,
+        "stable_correctness": true,
+        "stable_output": true,
+        "unique_outputs": [
+          "no"
+        ]
+      },
+      {
+        "all_correct": true,
+        "case_id": "gqa_study.10579961",
+        "correct_count": 2,
+        "incorrect_count": 0,
+        "latency_ms": {
+          "max": 5644.474625005387,
+          "mean": 5613.145042501856,
+          "min": 5581.8154599983245
+        },
+        "repeat_count": 2,
+        "stable_correctness": true,
+        "stable_output": true,
+        "unique_outputs": [
+          "yes"
+        ]
+      },
+      {
+        "all_correct": true,
+        "case_id": "gqa_study.11734253",
+        "correct_count": 2,
+        "incorrect_count": 0,
+        "latency_ms": {
+          "max": 5629.978848999599,
+          "mean": 5625.291228498099,
+          "min": 5620.6036079966
+        },
+        "repeat_count": 2,
+        "stable_correctness": true,
+        "stable_output": true,
+        "unique_outputs": [
+          "suit"
+        ]
+      },
+      {
+        "all_correct": true,
+        "case_id": "gqa_study.12278875",
+        "correct_count": 2,
+        "incorrect_count": 0,
+        "latency_ms": {
+          "max": 5559.9207900086185,
+          "mean": 5550.498229000368,
+          "min": 5541.075667992118
+        },
+        "repeat_count": 2,
+        "stable_correctness": true,
+        "stable_output": true,
+        "unique_outputs": [
+          "no"
+        ]
+      },
+      {
+        "all_correct": true,
+        "case_id": "gqa_study.12603227",
+        "correct_count": 2,
+        "incorrect_count": 0,
+        "latency_ms": {
+          "max": 5543.371485997341,
+          "mean": 5542.197819995636,
+          "min": 5541.024153993931
+        },
+        "repeat_count": 2,
+        "stable_correctness": true,
+        "stable_output": true,
+        "unique_outputs": [
+          "green"
+        ]
+      },
+      {
+        "all_correct": false,
+        "case_id": "gqa_study.13326990",
+        "correct_count": 0,
+        "incorrect_count": 2,
+        "latency_ms": {
+          "max": 5541.470752010355,
+          "mean": 5523.89152750402,
+          "min": 5506.312302997685
+        },
+        "repeat_count": 2,
+        "stable_correctness": true,
+        "stable_output": true,
+        "unique_outputs": [
+          "Blue"
+        ]
+      },
+      {
+        "all_correct": false,
+        "case_id": "gqa_study.14146980",
+        "correct_count": 0,
+        "incorrect_count": 2,
+        "latency_ms": {
+          "max": 5540.514559004805,
+          "mean": 5526.060085503559,
+          "min": 5511.605612002313
+        },
+        "repeat_count": 2,
+        "stable_correctness": true,
+        "stable_output": true,
+        "unique_outputs": [
+          "car"
+        ]
+      },
+      {
+        "all_correct": true,
+        "case_id": "gqa_study.14195512",
+        "correct_count": 2,
+        "incorrect_count": 0,
+        "latency_ms": {
+          "max": 5507.6011329947505,
+          "mean": 5506.986456995946,
+          "min": 5506.371780997142
+        },
+        "repeat_count": 2,
+        "stable_correctness": true,
+        "stable_output": true,
+        "unique_outputs": [
+          "no"
+        ]
+      },
+      {
+        "all_correct": true,
+        "case_id": "gqa_study.16648936",
+        "correct_count": 2,
+        "incorrect_count": 0,
+        "latency_ms": {
+          "max": 5589.107662002789,
+          "mean": 5553.720038005849,
+          "min": 5518.33241400891
+        },
+        "repeat_count": 2,
+        "stable_correctness": true,
+        "stable_output": true,
+        "unique_outputs": [
+          "surfer"
+        ]
+      },
+      {
+        "all_correct": false,
+        "case_id": "gqa_study.18396952",
+        "correct_count": 0,
+        "incorrect_count": 2,
+        "latency_ms": {
+          "max": 5610.38625400397,
+          "mean": 5607.984280497476,
+          "min": 5605.582306990982
+        },
+        "repeat_count": 2,
+        "stable_correctness": true,
+        "stable_output": true,
+        "unique_outputs": [
+          "top"
+        ]
+      }
+    ],
+    "minimum_accuracy": 0.55,
+    "runs": [
+      {
+        "accuracy": 0.6,
+        "case_count": 20,
+        "correct_count": 12,
+        "run_id": "run_001",
+        "status": "pass"
+      },
+      {
+        "accuracy": 0.6,
+        "case_count": 20,
+        "correct_count": 12,
+        "run_id": "run_002",
+        "status": "pass"
+      }
+    ],
+    "status": "pass"
+  },
+  "pass_count": 2,
+  "quality_suite": {
+    "case_count": 9,
+    "cases": [
+      {
+        "all_pass": true,
+        "all_semantic_pass": false,
+        "case_id": "multimodal_rag.caption_mentions_dog",
+        "latency_ms": {
+          "max": 57.306,
+          "mean": 54.689,
+          "min": 52.072
+        },
+        "pass_count": 2,
+        "repeat_count": 2,
+        "semantic_pass_count": 0,
+        "stable_output": true,
+        "statuses": [
+          "pass",
+          "pass"
+        ],
+        "unique_outputs": [
+          "no"
+        ]
+      },
+      {
+        "all_pass": true,
+        "all_semantic_pass": false,
+        "case_id": "multimodal_rag.caption_mentions_man",
+        "latency_ms": {
+          "max": 52.706,
+          "mean": 52.3655,
+          "min": 52.025
+        },
+        "pass_count": 2,
+        "repeat_count": 2,
+        "semantic_pass_count": 0,
+        "stable_output": true,
+        "statuses": [
+          "pass",
+          "pass"
+        ],
+        "unique_outputs": [
+          "yes"
+        ]
+      },
+      {
+        "all_pass": true,
+        "all_semantic_pass": false,
+        "case_id": "multimodal_rag.vision_encoder_hardware",
+        "latency_ms": {
+          "max": 63.432,
+          "mean": 63.344,
+          "min": 63.256
+        },
+        "pass_count": 2,
+        "repeat_count": 2,
+        "semantic_pass_count": 0,
+        "stable_output": true,
+        "statuses": [
+          "pass",
+          "pass"
+        ],
+        "unique_outputs": [
+          "npu"
+        ]
+      },
+      {
+        "all_pass": true,
+        "all_semantic_pass": false,
+        "case_id": "vlm_one_shot.caption_mentions_dog",
+        "latency_ms": {
+          "max": 56.074,
+          "mean": 53.0635,
+          "min": 50.053
+        },
+        "pass_count": 2,
+        "repeat_count": 2,
+        "semantic_pass_count": 0,
+        "stable_output": true,
+        "statuses": [
+          "pass",
+          "pass"
+        ],
+        "unique_outputs": [
+          "no"
+        ]
+      },
+      {
+        "all_pass": true,
+        "all_semantic_pass": false,
+        "case_id": "vlm_one_shot.caption_mentions_man",
+        "latency_ms": {
+          "max": 52.313,
+          "mean": 51.205,
+          "min": 50.097
+        },
+        "pass_count": 2,
+        "repeat_count": 2,
+        "semantic_pass_count": 0,
+        "stable_output": true,
+        "statuses": [
+          "pass",
+          "pass"
+        ],
+        "unique_outputs": [
+          "yes"
+        ]
+      },
+      {
+        "all_pass": true,
+        "all_semantic_pass": false,
+        "case_id": "vlm_one_shot.caption_mentions_suit",
+        "latency_ms": {
+          "max": 55.208,
+          "mean": 54.388,
+          "min": 53.568
+        },
+        "pass_count": 2,
+        "repeat_count": 2,
+        "semantic_pass_count": 0,
+        "stable_output": true,
+        "statuses": [
+          "pass",
+          "pass"
+        ],
+        "unique_outputs": [
+          "yes"
+        ]
+      },
+      {
+        "all_pass": true,
+        "all_semantic_pass": false,
+        "case_id": "vlm_one_shot.caption_shirt_color",
+        "latency_ms": {
+          "max": 54.079,
+          "mean": 54.018,
+          "min": 53.957
+        },
+        "pass_count": 2,
+        "repeat_count": 2,
+        "semantic_pass_count": 0,
+        "stable_output": true,
+        "statuses": [
+          "pass",
+          "pass"
+        ],
+        "unique_outputs": [
+          "blue"
+        ]
+      },
+      {
+        "all_pass": true,
+        "all_semantic_pass": false,
+        "case_id": "voice_assistant.contains_begin",
+        "latency_ms": {
+          "max": 51.918,
+          "mean": 51.8755,
+          "min": 51.833
+        },
+        "pass_count": 2,
+        "repeat_count": 2,
+        "semantic_pass_count": 0,
+        "stable_output": true,
+        "statuses": [
+          "pass",
+          "pass"
+        ],
+        "unique_outputs": [
+          "no"
+        ]
+      },
+      {
+        "all_pass": true,
+        "all_semantic_pass": false,
+        "case_id": "voice_assistant.statement_ends_with_fella",
+        "latency_ms": {
+          "max": 56.098,
+          "mean": 55.818,
+          "min": 55.538
+        },
+        "pass_count": 2,
+        "repeat_count": 2,
+        "semantic_pass_count": 0,
+        "stable_output": true,
+        "statuses": [
+          "pass",
+          "pass"
+        ],
+        "unique_outputs": [
+          "yes"
+        ]
+      }
+    ],
+    "fail_count": 0,
+    "pass_count": 18,
+    "status": "pass"
+  },
+  "repeat_count": 2,
+  "runs": [
+    {
+      "device_serial": "b360f38e",
+      "run_id": "run_001",
+      "status": "pass"
+    },
+    {
+      "device_serial": "b360f38e",
+      "run_id": "run_002",
+      "status": "pass"
+    }
+  ],
+  "stage_probes": [
+    {
+      "all_pass": true,
+      "all_semantic_pass": false,
+      "latency_ms": {
+        "max": 639.619374,
+        "mean": 639.5220830000001,
+        "min": 639.424792
+      },
+      "pass_count": 2,
+      "repeat_count": 2,
+      "semantic_pass_count": 0,
+      "stable_output": true,
+      "stage_id": "embeddinggemma.cpu",
+      "statuses": [
+        "pass",
+        "pass"
+      ],
+      "unique_outputs": [
+        "FastVLM on Snapdragon SM8750 uses the LiteRT NPU path for the vision encoder while the small projection adapter can remain on the CPU path."
+      ]
+    },
+    {
+      "all_pass": true,
+      "all_semantic_pass": false,
+      "latency_ms": {
+        "max": 2407.508958,
+        "mean": 2379.580234,
+        "min": 2351.65151
+      },
+      "pass_count": 2,
+      "repeat_count": 2,
+      "semantic_pass_count": 0,
+      "stable_output": true,
+      "stage_id": "embeddinggemma.gpu",
+      "statuses": [
+        "pass",
+        "pass"
+      ],
+      "unique_outputs": [
+        "GraphPilot-Edge keeps a small plan bank with cool, warm, hot, and low-memory states so the runtime can switch plans without unstable continuous replanning."
+      ]
+    },
+    {
+      "all_pass": true,
+      "all_semantic_pass": false,
+      "latency_ms": {
+        "max": 5670.913342997665,
+        "mean": 5656.634999002563,
+        "min": 5642.356655007461
+      },
+      "pass_count": 2,
+      "repeat_count": 2,
+      "semantic_pass_count": 0,
+      "stable_output": true,
+      "stage_id": "fastvlm.npu",
+      "statuses": [
+        "pass",
+        "pass"
+      ],
+      "unique_outputs": [
+        "A man with short brown hair, dressed in a blue shirt and a dark suit"
+      ]
+    },
+    {
+      "all_pass": true,
+      "all_semantic_pass": false,
+      "latency_ms": {
+        "max": 749.8250969947549,
+        "mean": 742.392956999538,
+        "min": 734.9608170043211
+      },
+      "pass_count": 2,
+      "repeat_count": 2,
+      "semantic_pass_count": 0,
+      "stable_output": true,
+      "stage_id": "gemma270.cpu",
+      "statuses": [
+        "pass",
+        "pass"
+      ],
+      "unique_outputs": [
+        "OK."
+      ]
+    },
+    {
+      "all_pass": true,
+      "all_semantic_pass": false,
+      "latency_ms": {
+        "max": 55.519,
+        "mean": 53.5185,
+        "min": 51.518
+      },
+      "pass_count": 2,
+      "repeat_count": 2,
+      "semantic_pass_count": 0,
+      "stable_output": true,
+      "stage_id": "gemma270.npu",
+      "statuses": [
+        "pass",
+        "pass"
+      ],
+      "unique_outputs": [
+        "OK"
+      ]
+    },
+    {
+      "all_pass": true,
+      "all_semantic_pass": false,
+      "latency_ms": {
+        "max": 606.0,
+        "mean": 605.5,
+        "min": 605.0
+      },
+      "pass_count": 2,
+      "repeat_count": 2,
+      "semantic_pass_count": 0,
+      "stable_output": true,
+      "stage_id": "whisper.cpu",
+      "statuses": [
+        "pass",
+        "pass"
+      ],
+      "unique_outputs": [
+        "And so my fella"
+      ]
+    },
+    {
+      "all_pass": true,
+      "all_semantic_pass": false,
+      "latency_ms": {
+        "max": 4721.0,
+        "mean": 4717.0,
+        "min": 4713.0
+      },
+      "pass_count": 2,
+      "repeat_count": 2,
+      "semantic_pass_count": 0,
+      "stable_output": true,
+      "stage_id": "whisper.npu",
+      "statuses": [
+        "pass",
+        "pass"
+      ],
+      "unique_outputs": [
+        "And so my fella"
+      ]
+    }
+  ],
+  "status": "pass",
+  "workloads": [
+    {
+      "all_pass": true,
+      "all_semantic_pass": true,
+      "latency_ms": {
+        "max": 6380.031392992548,
+        "mean": 6369.888908495793,
+        "min": 6359.746423999038
+      },
+      "pass_count": 2,
+      "repeat_count": 2,
+      "semantic_pass_count": 2,
+      "stable_output": true,
+      "statuses": [
+        "pass",
+        "pass"
+      ],
+      "unique_outputs": [
+        "NPU"
+      ],
+      "workload_id": "multimodal_rag"
+    },
+    {
+      "all_pass": true,
+      "all_semantic_pass": true,
+      "latency_ms": {
+        "max": 5233.7413350032875,
+        "mean": 5187.448376498651,
+        "min": 5141.155417994014
+      },
+      "pass_count": 2,
+      "repeat_count": 2,
+      "semantic_pass_count": 2,
+      "stable_output": true,
+      "statuses": [
+        "pass",
+        "pass"
+      ],
+      "unique_outputs": [
+        "A man with short brown hair, dressed in a blue shirt and a dark suit"
+      ],
+      "workload_id": "vlm_one_shot"
+    },
+    {
+      "all_pass": true,
+      "all_semantic_pass": true,
+      "latency_ms": {
+        "max": 679.098,
+        "mean": 670.818,
+        "min": 662.538
+      },
+      "pass_count": 2,
+      "repeat_count": 2,
+      "semantic_pass_count": 2,
+      "stable_output": true,
+      "statuses": [
+        "pass",
+        "pass"
+      ],
+      "unique_outputs": [
+        "Yes"
+      ],
+      "workload_id": "voice_assistant"
+    }
+  ]
+}

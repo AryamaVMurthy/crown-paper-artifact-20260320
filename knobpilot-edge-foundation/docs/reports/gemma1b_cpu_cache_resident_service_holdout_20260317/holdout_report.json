@@ -1,0 +1,79 @@
+{
+  "repeat_count": 3,
+  "runs": [
+    {
+      "cold_then_warm_speedup_vs_nocache": 10.971653407945038,
+      "cold_then_warm_total_latency_ms": 10464.867808972485,
+      "nocache_total_latency_ms": 114816.9025600073,
+      "preloaded_warm_measured_total_latency_ms": 6965.313092980068,
+      "preloaded_warm_speedup_vs_nocache_including_preload": 9.456596698462638,
+      "preloaded_warm_speedup_vs_nocache_measured_only": 16.4840978470479,
+      "preloaded_warm_total_with_preload_latency_ms": 12141.461269959109,
+      "request_count": 4,
+      "run_id": "run_001",
+      "status": "pass"
+    },
+    {
+      "cold_then_warm_speedup_vs_nocache": 11.037810376744659,
+      "cold_then_warm_total_latency_ms": 10411.769172002096,
+      "nocache_total_latency_ms": 114923.13380699488,
+      "preloaded_warm_measured_total_latency_ms": 6848.427875054767,
+      "preloaded_warm_speedup_vs_nocache_including_preload": 9.511033944210896,
+      "preloaded_warm_speedup_vs_nocache_measured_only": 16.780951176488202,
+      "preloaded_warm_total_with_preload_latency_ms": 12083.137804060243,
+      "request_count": 4,
+      "run_id": "run_002",
+      "status": "pass"
+    },
+    {
+      "cold_then_warm_speedup_vs_nocache": 11.06070556409975,
+      "cold_then_warm_total_latency_ms": 10354.957775998628,
+      "nocache_total_latency_ms": 114533.139089006,
+      "preloaded_warm_measured_total_latency_ms": 6921.792573994026,
+      "preloaded_warm_speedup_vs_nocache_including_preload": 9.483914239509607,
+      "preloaded_warm_speedup_vs_nocache_measured_only": 16.546745350231994,
+      "preloaded_warm_total_with_preload_latency_ms": 12076.568407996092,
+      "request_count": 4,
+      "run_id": "run_003",
+      "status": "pass"
+    }
+  ],
+  "status": "pass",
+  "summary": {
+    "cold_then_warm_speedup_vs_nocache": {
+      "max": 11.06070556409975,
+      "mean": 11.023389782929817,
+      "min": 10.971653407945038
+    },
+    "cold_then_warm_total_latency_ms": {
+      "max": 10464.867808972485,
+      "mean": 10410.531585657736,
+      "min": 10354.957775998628
+    },
+    "nocache_total_latency_ms": {
+      "max": 114923.13380699488,
+      "mean": 114757.72515200272,
+      "min": 114533.139089006
+    },
+    "preloaded_warm_measured_total_latency_ms": {
+      "max": 6965.313092980068,
+      "mean": 6911.84451400962,
+      "min": 6848.427875054767
+    },
+    "preloaded_warm_speedup_vs_nocache_including_preload": {
+      "max": 9.511033944210896,
+      "mean": 9.483848294061048,
+      "min": 9.456596698462638
+    },
+    "preloaded_warm_speedup_vs_nocache_measured_only": {
+      "max": 16.780951176488202,
+      "mean": 16.603931457922698,
+      "min": 16.4840978470479
+    },
+    "preloaded_warm_total_with_preload_latency_ms": {
+      "max": 12141.461269959109,
+      "mean": 12100.389160671815,
+      "min": 12076.568407996092
+    }
+  }
+}

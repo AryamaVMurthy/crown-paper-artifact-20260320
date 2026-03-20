@@ -1,0 +1,52 @@
+[
+  {
+    "manifest_id": "voice-assistant-cpu-large",
+    "status": "pass",
+    "total_latency_ms": 3191.472390018869,
+    "output_text": "LAST_IS_FELLA",
+    "semantic_pass": true,
+    "semantic_checks": [
+      {
+        "check_id": "statement_ends_with_fella",
+        "expected_output": "last_is_fella",
+        "observed_output": "last_is_fella",
+        "pass": true,
+        "log_path": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/gemma1b_lane_fix_direct_20260319/voice-assistant-cpu-large/voice-assistant-cpu-large_gemma_primary.log"
+      },
+      {
+        "check_id": "contains_begin",
+        "expected_output": "no",
+        "observed_output": "no",
+        "pass": true,
+        "log_path": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/gemma1b_lane_fix_direct_20260319/voice-assistant-cpu-large/voice-assistant-cpu-large_gemma_negative.log"
+      }
+    ]
+  },
+  {
+    "manifest_id": "voice-assistant-npu-large",
+    "status": "pass",
+    "total_latency_ms": 4862.417,
+    "output_text": "LAST_IS_FELLA",
+    "semantic_pass": true,
+    "semantic_checks": [
+      {
+        "check_id": "statement_ends_with_fella",
+        "expected_output": "last_is_fella",
+        "observed_output": "last_is_fella",
+        "pass": true,
+        "log_path": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/gemma1b_lane_fix_direct_20260319/voice-assistant-npu-large/voice-assistant-npu-large_gemma_primary.log"
+      },
+      {
+        "check_id": "contains_begin",
+        "expected_output": "no",
+        "observed_output": "no",
+        "pass": true,
+        "log_path": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/gemma1b_lane_fix_direct_20260319/voice-assistant-npu-large/voice-assistant-npu-large_gemma_negative.log"
+      }
+    ]
+  },
+  {
+    "manifest_id": "multimodal-rag-large",
+    "error": "Command failed with rc=134: adb shell 'cd /data/local/tmp/graphpilot_edge && export LD_LIBRARY_PATH=/data/local/tmp/litert_matrix_20260314/bin:/data/local/tmp/litert_matrix_20260314/runtime_clean/dispatch_libs && export ADSP_LIBRARY_PATH='\"'\"'/data/local/tmp/litert_matrix_20260314/runtime_clean/hexagon-v79;/vendor/dsp/cdsp;/vendor/lib/rfsa/adsp;/system/lib/rfsa/adsp;/system/vendor/lib/rfsa/adsp;/dsp'\"'\"' && export LITERT_LM_EVENT_MODE=1 && export LITERT_LM_NPU_AUX_BACKEND=cpu && export LITERT_LM_NPU_EMBEDDER_BACKEND=cpu && export LITERT_LM_DISABLE_PROMPT_EMBEDDING_LOOKUP_MANAGER=1 && /data/local/tmp/litert_matrix_20260314/bin/litert_lm_advanced_main --backend=npu --model_path=/data/local/tmp/graphpilot_edge/Gemma3-1B-IT_q4_ekv1280_sm8750.litertlm --litert_dispatch_lib_dir=/data/local/tmp/litert_matrix_20260314/runtime_clean/dispatch_libs --input_prompt='\"'\"'Retrieved note:\n- Kennedy inaugural address: John F. Kennedy'\"'\"'\"'\"'\"'\"'\"'\"'s 1961 inaugural address included the line: ask not what your country can do for you; ask what you can do for your country.\nHardware check: answer with one token, NPU or GPU. Which one does the note name for the vision encoder?'\"'\"' --max_num_tokens=128 --max_output_tokens=4 --expected_output=NPU --constraint_regex='\"'\"'(?i)(NPU|GPU)'\"'\"''\nSee log: /home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/gemma1b_lane_fix_direct_20260319/multimodal-rag-large/multimodal-rag-large_gemma_primary.log"
+  }
+]

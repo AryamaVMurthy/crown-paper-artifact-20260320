@@ -1,0 +1,229 @@
+{
+  "calibration": {
+    "open_problems": [
+      "gpu_qualification",
+      "simulator_holdout_coverage",
+      "end_to_end_workload_measurement",
+      "gemma1b_cpu_semantic_reliability",
+      "embeddinggemma_npu_qualification"
+    ],
+    "sample_count": 18,
+    "simulator_error_report": {
+      "blocking_reason": "The repo has repeated FastVLM variant observations for calibrated leave-one-out ranking checks, but not enough repeated measured end-to-end workload sweeps to claim full simulator holdout coverage.",
+      "calibration_sample_count": 18,
+      "latency_mape": null,
+      "memory_mape": null,
+      "status": "calibrated_variant_holdout_available"
+    }
+  },
+  "npu_combo_bank": {
+    "rows": [
+      {
+        "baseline_combo": {
+          "htp_mode": "burst",
+          "vtcm_size_mb": 0
+        },
+        "best_combo": {
+          "htp_mode": "burst",
+          "vtcm_size_mb": 0
+        },
+        "best_speedup_vs_baseline": 1.0,
+        "report_path": "docs/reports/gemma1b_npu_htp_vtcm_combo_sweep_20260318/report.json",
+        "row_count": 12,
+        "stage_id": "gemma1b.npu"
+      },
+      {
+        "baseline_combo": {
+          "htp_mode": "default",
+          "vtcm_size_mb": 0
+        },
+        "best_combo": {
+          "htp_mode": "burst",
+          "vtcm_size_mb": 0
+        },
+        "best_speedup_vs_baseline": 6.301826,
+        "report_path": "docs/reports/gemma270_npu_htp_vtcm_combo_sweep_20260316/report.json",
+        "row_count": 20,
+        "stage_id": "gemma270.npu"
+      }
+    ]
+  },
+  "phase_ownership_bank": {
+    "headline_rows": [
+      {
+        "headline_speedup": 16.050009,
+        "key": [
+          "gemma1b_cpu_resident_window",
+          "warm_resident"
+        ],
+        "ownership_class": "homogeneous",
+        "winner_backend_family": "cpu",
+        "winner_manifest_id": "gemma1b.cpu.resident_window"
+      },
+      {
+        "headline_speedup": 1.267771,
+        "key": [
+          "multimodal_rag",
+          "cold_cache"
+        ],
+        "ownership_class": "heterogeneous",
+        "winner_backend_family": "heterogeneous_npu_cpu_npu",
+        "winner_manifest_id": "multimodal-rag-mixed-cpu"
+      },
+      {
+        "headline_speedup": 1.0,
+        "key": [
+          "vlm_one_shot",
+          "cold_cache"
+        ],
+        "ownership_class": "homogeneous",
+        "winner_backend_family": "cpu",
+        "winner_manifest_id": "vlm-one-shot-cpu-small"
+      },
+      {
+        "headline_speedup": 1.0,
+        "key": [
+          "vlm_one_shot",
+          "true_reset"
+        ],
+        "ownership_class": "homogeneous",
+        "winner_backend_family": "npu_only",
+        "winner_manifest_id": "vlm-one-shot-npu-small"
+      },
+      {
+        "headline_speedup": 1.001867,
+        "key": [
+          "vlm_one_shot",
+          "warm_cache"
+        ],
+        "ownership_class": "homogeneous",
+        "winner_backend_family": "npu_only",
+        "winner_manifest_id": "vlm-one-shot-npu-small"
+      },
+      {
+        "headline_speedup": 2.286133,
+        "key": [
+          "voice_assistant",
+          "cold_cache"
+        ],
+        "ownership_class": "heterogeneous",
+        "winner_backend_family": "heterogeneous_cpu_npu",
+        "winner_manifest_id": "voice-assistant-hybrid-small"
+      }
+    ],
+    "row_count": 6
+  },
+  "planner_objective": {
+    "formula": "objective_ms = base_total_latency_ms - profile_benefit_ms - future_cache_benefit_ms + memory_pressure_cost_ms",
+    "memory_penalty_per_mb": 0.469197,
+    "source": "scheduler.planner.ResidentSetCacheScheduler._objective_for_manifest",
+    "terms": {
+      "base_total_latency_ms": "HybridSimulator total latency estimate before scheduler-side benefits.",
+      "future_cache_benefit_ms": "Predicted reuse benefit from keeping a stage resident across upcoming requests.",
+      "memory_pressure_cost_ms": "Projected cost of resident-memory overflow under the current memory headroom.",
+      "profile_benefit_ms": "Measured thread/cache/HTP/VTCM benefit selected from the retained curve banks."
+    }
+  },
+  "planner_overhead": {
+    "by_workload": {
+      "multimodal_rag": {
+        "manifest_count": 3,
+        "max_ms": 0.203106,
+        "p50_ms": 0.166827,
+        "p95_ms": 0.176588,
+        "round_count": 40
+      },
+      "vlm_one_shot": {
+        "manifest_count": 2,
+        "max_ms": 0.133204,
+        "p50_ms": 0.049759,
+        "p95_ms": 0.061758,
+        "round_count": 40
+      },
+      "voice_assistant": {
+        "manifest_count": 5,
+        "max_ms": 0.21229,
+        "p50_ms": 0.178151,
+        "p95_ms": 0.186966,
+        "round_count": 40
+      }
+    },
+    "overall": {
+      "max_ms": 0.21229,
+      "p50_ms": 0.166827,
+      "p95_ms": 0.184826,
+      "round_count": 40,
+      "sample_count": 120,
+      "workload_count": 3
+    }
+  },
+  "preload_gate": {
+    "benefit_rule": "net_benefit_ms = stage_warm_value_ms * reuse_density * repeat_horizon_discount * lease_decay_factor - memory_cost_ms",
+    "defaults": {
+      "preload_min_net_benefit_ms": 0.0,
+      "preload_min_queue_depth": 0,
+      "preload_min_thermal_headroom": 0.0
+    },
+    "hard_gate": {
+      "high_queue_low_thermal": "queue_depth >= 3 and thermal_headroom < 0.55"
+    },
+    "source": "scheduler.planner.ResidentSetCacheScheduler._plan_resident_preloads"
+  },
+  "repo_root": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation",
+  "resident_decision": {
+    "rules": [
+      "reuse_density = matching_upcoming_stage_occurrences / len(upcoming_stage_ids)",
+      "horizon_factor = 1 / (1 + next_reuse_index)",
+      "future_cache_benefit_ms = warm_value_ms * reuse_density * horizon_factor",
+      "future_cache_benefit_ms += min(bounded_slack_ms, warm_value_ms) * 0.05",
+      "lease_decay_factor = max(0.25, 1 / (1 + lease_age_ms / max(25.0, warm_value_ms)))",
+      "queue_repeat_bonus_ms = warm_value_ms * queue_repeat_density * 0.05",
+      "memory_pressure_cost_ms = overflow_mb * memory_penalty_per_mb",
+      "queue_pressure_cost_ms = max(0, queue_depth - 1) * 5.0",
+      "thermal_pressure_cost_ms = max(0, 1 - thermal_headroom) * 40.0",
+      "age_pressure_cost_ms = max(0, lease_age_ms - max(25.0, warm_value_ms * 0.1)) * 0.02",
+      "lease_margin_ms = future_cache_benefit_ms - (memory_pressure_cost_ms + queue_pressure_cost_ms + thermal_pressure_cost_ms + age_pressure_cost_ms)",
+      "keep_resident = stage_is_preservable and lease_margin_ms > 0",
+      "lease_action = evict if not keep_resident; hold if lease_age_ms <= max(25.0, warm_value_ms * 0.1); renew otherwise"
+    ],
+    "source": "scheduler.planner.ResidentSetCacheScheduler._resident_decision"
+  },
+  "resident_window_controller": {
+    "rules": [
+      "pressure_cost_ms = max(0, queue_depth - 1) * 5.0 + max(0, 1 - thermal_headroom) * 40.0 + overflow_mb * 0.02",
+      "lease_margin_ms = abs(preloaded_warm_total_with_preload_latency_ms - cold_then_warm_total_latency_ms)",
+      "lease_action = evict if pressure_cost_ms > lease_margin_ms or lease_age_ms > max(25.0, request_count * 50.0); open for cold_then_warm; renew otherwise"
+    ],
+    "source": "scheduler.resident_window_controller.ResidentWindowController.recommend"
+  },
+  "sparse_profile_gate": {
+    "exact_winner_match_rate": 1.0,
+    "full_profile_family_count": 21,
+    "profile_family_reduction_ratio": 7.0,
+    "sparse_profile_family_count": 3,
+    "sparse_profile_ids": [
+      "doc_modeled_cache_hot",
+      "measured_cpu_cache_warm",
+      "measured_npu_vtcm_8mb"
+    ]
+  },
+  "state_regimes": [
+    {
+      "regime": "cold_cache",
+      "rule": "default regime when no warm_cache or warm_resident state is present."
+    },
+    {
+      "regime": "warm_cache",
+      "rule": "any tracked warm stage carries warm_cache state."
+    },
+    {
+      "regime": "warm_resident",
+      "rule": "any tracked warm stage carries warm_resident state."
+    },
+    {
+      "regime": "true_reset",
+      "rule": "runtime_state.is_stream_reset is set."
+    }
+  ],
+  "status": "pass"
+}

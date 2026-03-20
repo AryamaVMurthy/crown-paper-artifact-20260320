@@ -1,0 +1,7 @@
+lane_id,report_path,summary_status,best_cache_state,best_speedup_vs_baseline,warm_vs_cold_speedup,classification,interpretation
+fastvlm_cpu,docs/reports/fastvlm_cpu_cache_sweep_20260317/report.json,pass,warm_cache,1.332956,1.115323,observable_cache_supported,runtime accepted cache configuration and emitted both build/load markers
+fastvlm_npu,docs/reports/fastvlm_npu_cache_sweep_20260317/report.json,fail,cold_cache,1.008676,0.996946,accepted_but_opaque,runtime accepted cache_dir but emitted neither cache-build nor cache-load markers
+gemma1b_cpu,docs/reports/gemma1b_cpu_cache_sweep_20260317/report.json,pass,warm_cache,8.389624,1.94422,observable_cache_supported,runtime accepted cache configuration and emitted both build/load markers
+gemma1b_npu,docs/reports/gemma1b_npu_cache_sweep_20260317/report.json,pass,warm_cache,1.043866,1.023439,observable_cache_supported,runtime accepted cache configuration and emitted both build/load markers
+gemma270_cpu,docs/reports/gemma270_cpu_cache_sweep_20260316/report.json,pass,warm_cache,2.063372,1.372275,observable_cache_supported,runtime accepted cache configuration and emitted both build/load markers
+gemma270_npu,docs/reports/gemma270_npu_cache_sweep_20260316/report.json,pass,nocache,1.0,1.035907,observable_cache_supported,runtime accepted cache configuration and emitted both build/load markers

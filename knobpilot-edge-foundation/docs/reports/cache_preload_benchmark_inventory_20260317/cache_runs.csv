@@ -1,0 +1,7 @@
+stage_id,status,baseline_cache_state,baseline_latency_ms,best_cache_state,best_latency_ms,best_speedup_vs_baseline,warm_vs_cold_speedup,report_path
+fastvlm.cpu,pass,nocache,7053.9726199931465,warm_cache,5291.97828200995,1.332955700890362,1.115322957027662,docs/reports/fastvlm_cpu_cache_sweep_20260317/report.json
+fastvlm.npu,fail,nocache,6036.775149987079,cold_cache,5984.853458008729,1.0086755160076426,0.9969461686742802,docs/reports/fastvlm_npu_cache_sweep_20260317/report.json
+gemma1b.cpu,pass,nocache,11986.00898499717,warm_cache,1428.670499008149,8.389624474865569,1.9442195439190104,docs/reports/gemma1b_cpu_cache_sweep_20260317/report.json
+gemma1b.npu,pass,nocache,64.442,warm_cache,61.734,1.043865617001976,1.0234392717141283,docs/reports/gemma1b_npu_cache_sweep_20260317/report.json
+gemma270.cpu,pass,nocache,1546.9585300015751,warm_cache,749.7235250048107,2.0633720010208414,1.3722745808102268,docs/reports/gemma270_cpu_cache_sweep_20260316/report.json
+gemma270.npu,pass,nocache,51.589,nocache,51.589,1.0,1.035906573930371,docs/reports/gemma270_npu_cache_sweep_20260316/report.json

@@ -1,0 +1,166 @@
+{
+  "row_count": 6,
+  "rows": [
+    {
+      "backend_pattern": "cpu",
+      "manifest_id": "vlm-one-shot-cpu-small",
+      "ownership_class": "homogeneous",
+      "predicted_transfer_mb": 26.0,
+      "primary_latency_ms": 4958.310922986129,
+      "stage_count": 1,
+      "stage_ids": [
+        "fastvlm.cpu"
+      ],
+      "total_latency_ms": 4958.310922986129,
+      "validation_latency_ms": 104.155,
+      "validation_share_pct": 2.0573965649246975,
+      "validation_stage_ids": [
+        "gemma270.npu",
+        "gemma270.npu"
+      ],
+      "warm_preserved_stage_ids": [
+        "fastvlm.cpu"
+      ],
+      "workload_id": "vlm_one_shot"
+    },
+    {
+      "backend_pattern": "npu",
+      "manifest_id": "vlm-one-shot-npu-small",
+      "ownership_class": "homogeneous",
+      "predicted_transfer_mb": 26.0,
+      "primary_latency_ms": 5817.78421899071,
+      "stage_count": 1,
+      "stage_ids": [
+        "fastvlm.npu"
+      ],
+      "total_latency_ms": 5817.78421899071,
+      "validation_latency_ms": 99.543,
+      "validation_share_pct": 1.682229092900808,
+      "validation_stage_ids": [
+        "gemma270.npu",
+        "gemma270.npu"
+      ],
+      "warm_preserved_stage_ids": [
+        "fastvlm.npu"
+      ],
+      "workload_id": "vlm_one_shot"
+    },
+    {
+      "backend_pattern": "cpu->cpu",
+      "manifest_id": "voice-assistant-cpu-small",
+      "ownership_class": "homogeneous",
+      "predicted_transfer_mb": 4.0,
+      "primary_latency_ms": 1487.2722299969755,
+      "stage_count": 2,
+      "stage_ids": [
+        "whisper.cpu",
+        "gemma270.cpu"
+      ],
+      "total_latency_ms": 1487.2722299969755,
+      "validation_latency_ms": 754.139115975704,
+      "validation_share_pct": 33.64572582050703,
+      "validation_stage_ids": [
+        "gemma270.cpu"
+      ],
+      "warm_preserved_stage_ids": [
+        "gemma270.cpu"
+      ],
+      "workload_id": "voice_assistant"
+    },
+    {
+      "backend_pattern": "cpu->npu",
+      "manifest_id": "voice-assistant-hybrid-small",
+      "ownership_class": "heterogeneous",
+      "predicted_transfer_mb": 4.0,
+      "primary_latency_ms": 660.424,
+      "stage_count": 2,
+      "stage_ids": [
+        "whisper.cpu",
+        "gemma270.npu"
+      ],
+      "total_latency_ms": 660.424,
+      "validation_latency_ms": 49.419,
+      "validation_share_pct": 6.961962011317995,
+      "validation_stage_ids": [
+        "gemma270.npu"
+      ],
+      "warm_preserved_stage_ids": [
+        "gemma270.npu"
+      ],
+      "workload_id": "voice_assistant"
+    },
+    {
+      "backend_pattern": "npu->gpu->npu",
+      "manifest_id": "multimodal-rag-mixed-gpu",
+      "ownership_class": "heterogeneous",
+      "predicted_transfer_mb": 38.5,
+      "primary_latency_ms": 8226.392595986417,
+      "stage_count": 3,
+      "stage_ids": [
+        "fastvlm.npu",
+        "embeddinggemma.gpu",
+        "gemma270.npu"
+      ],
+      "total_latency_ms": 8226.392595986417,
+      "validation_latency_ms": 106.106,
+      "validation_share_pct": 1.2733995544998824,
+      "validation_stage_ids": [
+        "gemma270.npu",
+        "gemma270.npu"
+      ],
+      "warm_preserved_stage_ids": [
+        "fastvlm.npu",
+        "embeddinggemma.gpu",
+        "gemma270.npu"
+      ],
+      "workload_id": "multimodal_rag"
+    },
+    {
+      "backend_pattern": "npu->cpu->npu",
+      "manifest_id": "multimodal-rag-mixed-cpu",
+      "ownership_class": "heterogeneous",
+      "predicted_transfer_mb": 38.5,
+      "primary_latency_ms": 6423.993919985694,
+      "stage_count": 3,
+      "stage_ids": [
+        "fastvlm.npu",
+        "embeddinggemma.cpu",
+        "gemma270.npu"
+      ],
+      "total_latency_ms": 6423.993919985694,
+      "validation_latency_ms": 102.316,
+      "validation_share_pct": 1.5677465712542238,
+      "validation_stage_ids": [
+        "gemma270.npu",
+        "gemma270.npu"
+      ],
+      "warm_preserved_stage_ids": [
+        "fastvlm.npu",
+        "embeddinggemma.cpu",
+        "gemma270.npu"
+      ],
+      "workload_id": "multimodal_rag"
+    }
+  ],
+  "status": "pass",
+  "summary_by_workload": {
+    "multimodal_rag": {
+      "best_backend_pattern": "npu->cpu->npu",
+      "best_manifest_id": "multimodal-rag-mixed-cpu",
+      "best_total_latency_ms": 6423.993919985694,
+      "ownership_class": "heterogeneous"
+    },
+    "vlm_one_shot": {
+      "best_backend_pattern": "cpu",
+      "best_manifest_id": "vlm-one-shot-cpu-small",
+      "best_total_latency_ms": 4958.310922986129,
+      "ownership_class": "homogeneous"
+    },
+    "voice_assistant": {
+      "best_backend_pattern": "cpu->npu",
+      "best_manifest_id": "voice-assistant-hybrid-small",
+      "best_total_latency_ms": 660.424,
+      "ownership_class": "heterogeneous"
+    }
+  }
+}

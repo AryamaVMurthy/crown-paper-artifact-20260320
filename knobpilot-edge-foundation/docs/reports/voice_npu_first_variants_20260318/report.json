@@ -1,0 +1,63 @@
+{
+  "rows": [
+    {
+      "latency_ms": 664.362,
+      "logs_dir": "docs/reports/voice_npu_first_variants_20260318/logs/voice-default",
+      "manifest_id": "voice-assistant-hybrid-small-voice-default",
+      "primary_stage_ids": [
+        "whisper.cpu",
+        "gemma270.npu"
+      ],
+      "semantic_pass": true,
+      "status": "pass",
+      "variant_id": "voice-default"
+    },
+    {
+      "latency_ms": 662.206,
+      "logs_dir": "docs/reports/voice_npu_first_variants_20260318/logs/voice-vtcm-8mb",
+      "manifest_id": "voice-assistant-hybrid-small-voice-vtcm-8mb",
+      "primary_stage_ids": [
+        "whisper.cpu",
+        "gemma270.npu"
+      ],
+      "semantic_pass": true,
+      "status": "pass",
+      "variant_id": "voice-vtcm-8mb"
+    },
+    {
+      "latency_ms": 661.343,
+      "logs_dir": "docs/reports/voice_npu_first_variants_20260318/logs/voice-htp-burst",
+      "manifest_id": "voice-assistant-hybrid-small-voice-htp-burst",
+      "primary_stage_ids": [
+        "whisper.cpu",
+        "gemma270.npu"
+      ],
+      "semantic_pass": true,
+      "status": "pass",
+      "variant_id": "voice-htp-burst"
+    },
+    {
+      "latency_ms": 640.953,
+      "logs_dir": "docs/reports/voice_npu_first_variants_20260318/logs/voice-htp-burst-vtcm-8mb",
+      "manifest_id": "voice-assistant-hybrid-small-voice-htp-burst-vtcm-8mb",
+      "primary_stage_ids": [
+        "whisper.cpu",
+        "gemma270.npu"
+      ],
+      "semantic_pass": true,
+      "status": "pass",
+      "variant_id": "voice-htp-burst-vtcm-8mb"
+    }
+  ],
+  "status": "pass",
+  "summary": {
+    "baseline_latency_ms": 664.362,
+    "baseline_variant_id": "voice-default",
+    "best_latency_ms": 640.953,
+    "best_speedup_vs_baseline": 1.0365221786932894,
+    "best_variant_id": "voice-htp-burst-vtcm-8mb",
+    "pass_row_count": 4,
+    "row_count": 4,
+    "status": "pass"
+  }
+}

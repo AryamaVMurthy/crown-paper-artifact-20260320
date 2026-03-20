@@ -1,0 +1,147 @@
+{
+  "fail_count": 1,
+  "pass_count": 2,
+  "policies": [
+    {
+      "all_pass": false,
+      "cache_aware": true,
+      "description": "Support-aware scheduler with warm-state tracking and explicit serialized preload execution for predicted next-use stages.",
+      "fail_count": 1,
+      "failed_step_ids": [
+        "step-002-voice-repeat"
+      ],
+      "failure_reasons": [
+        "Policy scheduler_support_warmset_preload selected manifest voice-assistant-hybrid-small for step step-002-voice-repeat, and the device run failed with status error: Whisper instrumentation completed but did not emit both CPU and NPU transcript lines after explicit app-state reset. See log: /home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/voice_policy_isolated_holdout_20260318/scheduler_support_warmset_preload/runs/run_003/logs/scheduler_support_warmset_preload/step-002-voice-repeat/voice-assistant-hybrid-small/voice-assistant-hybrid-small_whisper_bundle.log. Remediation: inspect the captured logcat for partial execution, native crashes, or missing model seeds."
+      ],
+      "oracle_flip_count": 0,
+      "oracle_flip_rate": null,
+      "oracle_observation_count": 0,
+      "pass_count": 2,
+      "pass_rate": 0.6666666666666666,
+      "policy_id": "scheduler_support_warmset_preload",
+      "repeat_count": 3,
+      "selection_mode": "scheduler",
+      "steps": [
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 656.781,
+            "mean": 653.0733333333333,
+            "min": 650.4159999999999
+          },
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 3,
+          "prediction_error_ms": {
+            "max": 46.44800000000009,
+            "mean": 43.79066666666673,
+            "min": 40.083000000000084
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "voice-assistant-hybrid-small"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-001-voice-cold",
+          "unique_errors": [],
+          "workload_id": "voice_assistant"
+        },
+        {
+          "all_pass": false,
+          "fail_count": 1,
+          "measured_latency_ms": {
+            "max": 664.847,
+            "mean": 660.069,
+            "min": 655.2909999999999
+          },
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 2,
+          "prediction_error_ms": {
+            "max": 676.864,
+            "mean": 236.81800000000007,
+            "min": 12.017000000000053
+          },
+          "regret_ms": null,
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "voice-assistant-hybrid-small"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-002-voice-repeat",
+          "unique_errors": [
+            "Whisper instrumentation completed but did not emit both CPU and NPU transcript lines after explicit app-state reset. See log: /home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/voice_policy_isolated_holdout_20260318/scheduler_support_warmset_preload/runs/run_003/logs/scheduler_support_warmset_preload/step-002-voice-repeat/voice-assistant-hybrid-small/voice-assistant-hybrid-small_whisper_bundle.log. Remediation: inspect the captured logcat for partial execution, native crashes, or missing model seeds."
+          ],
+          "workload_id": "voice_assistant"
+        },
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 675.745,
+            "mean": 665.0795,
+            "min": 654.414
+          },
+          "oracle_best_manifest_counts": {},
+          "oracle_flip_count": 0,
+          "oracle_flip_rate": null,
+          "oracle_observation_count": 0,
+          "pass_count": 2,
+          "prediction_error_ms": {
+            "max": 22.450000000000045,
+            "mean": 11.784500000000037,
+            "min": 1.1190000000000282
+          },
+          "regret_ms": null,
+          "repeat_count": 2,
+          "selected_manifest_ids": [
+            "voice-assistant-hybrid-small"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-003-voice-repeat",
+          "unique_errors": [],
+          "workload_id": "voice_assistant"
+        }
+      ],
+      "total_latency_ms": {
+        "max": 1991.008,
+        "mean": 1978.747,
+        "min": 1966.486
+      },
+      "total_regret_ms": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0
+      }
+    }
+  ],
+  "policy_count": 1,
+  "repeat_count": 3,
+  "runs": [
+    {
+      "failing_policy_count": 0,
+      "policy_count": 1,
+      "run_id": "run_001",
+      "status": "pass"
+    },
+    {
+      "failing_policy_count": 0,
+      "policy_count": 1,
+      "run_id": "run_002",
+      "status": "pass"
+    },
+    {
+      "failing_policy_count": 1,
+      "policy_count": 1,
+      "run_id": "run_003",
+      "status": "fail"
+    }
+  ],
+  "status": "fail"
+}

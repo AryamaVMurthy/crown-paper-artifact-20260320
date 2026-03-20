@@ -1,0 +1,4 @@
+workload_id,measured_bundle_speedup,live_speedup
+vlm_one_shot,1.0,1.0
+voice_assistant,1.6720317126474598,2.28613335409497
+multimodal_rag,1.2490644701911413,1.267771160437528

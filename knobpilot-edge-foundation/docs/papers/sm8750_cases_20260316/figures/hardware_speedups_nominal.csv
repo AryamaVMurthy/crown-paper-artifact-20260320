@@ -1,0 +1,4 @@
+workload_id,best_speedup_vs_baseline,best_profile_id
+multimodal_rag,2.2044,measured_cpu_cache_warm
+vlm_one_shot,2.0634,measured_cpu_cache_warm
+voice_assistant,3.1838,measured_cpu_cache_warm

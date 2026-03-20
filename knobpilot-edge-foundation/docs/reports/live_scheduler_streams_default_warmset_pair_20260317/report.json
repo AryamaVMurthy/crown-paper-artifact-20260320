@@ -1,0 +1,794 @@
+{
+  "failing_policy_count": 0,
+  "policies": [
+    {
+      "cache_aware": true,
+      "description": "Support-aware scheduler using bounded-quality candidates and warm-state tracking.",
+      "failed_step_id": null,
+      "failure_reason": null,
+      "policy_id": "scheduler_support_cache_aware",
+      "selection_mode": "scheduler",
+      "status": "pass",
+      "step_count": 4,
+      "steps": [
+        {
+          "effective_hot_stage_ids_before": [],
+          "effective_warm_stage_states_before": [],
+          "energy_available": false,
+          "energy_mj": null,
+          "error": null,
+          "fallback_reason": null,
+          "hot_stage_ids_after": [
+            "fastvlm.npu",
+            "embeddinggemma.cpu",
+            "gemma270.npu"
+          ],
+          "mean_power_mw": null,
+          "measured_latency_ms": 12155.651896996553,
+          "oracle_best_latency_ms": null,
+          "oracle_best_manifest_id": null,
+          "planned_evictions": [],
+          "planned_preloads": [
+            "fastvlm.cpu"
+          ],
+          "predicted_latency_ms": 6794.3615,
+          "predicted_warm_stage_ids_after": [
+            "fastvlm.npu",
+            "embeddinggemma.cpu",
+            "gemma270.npu",
+            "fastvlm.cpu"
+          ],
+          "prediction_error_ms": 5361.290396996553,
+          "preload_results": [],
+          "preload_total_latency_ms": 0.0,
+          "queue_depth": 1,
+          "regret_ms": null,
+          "selected_bundle_kind": "serial_with_preload",
+          "selected_estimate": {
+            "evidence_sources": [
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/litert_matrix_20260315_status_workspace.md",
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/live_scheduler_baselines_vlm_20260316/report.json|/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/live_scheduler_baselines_vlm_20260316/logs/vlm_one_shot/vlm-one-shot-npu-small/vlm-one-shot-npu-small_fastvlm_npu.log|proxy:/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/2026-03-09-fastvlm-gqa-short-answer-results.md"
+            ],
+            "fully_calibrated": true,
+            "peak_memory_mb": 1143.2,
+            "quality_score": 0.8556,
+            "total_latency_ms": 6794.3615,
+            "total_transfer_mb": 38.5
+          },
+          "selected_manifest_id": "multimodal-rag-mixed-cpu",
+          "selected_policy_mode": "scheduler",
+          "status": "pass",
+          "step_id": "step-001-rag-cold",
+          "thermal_headroom": 0.8,
+          "tracked_hot_stage_ids_before": [],
+          "upcoming_stage_ids": [
+            "fastvlm.cpu",
+            "fastvlm.npu",
+            "whisper.cpu",
+            "gemma270.cpu",
+            "gemma270.npu",
+            "whisper.npu"
+          ],
+          "warm_stage_states_after": [
+            {
+              "stage_id": "fastvlm.npu",
+              "warm_state": "warm_resident"
+            },
+            {
+              "stage_id": "embeddinggemma.cpu",
+              "warm_state": "warm_resident"
+            },
+            {
+              "stage_id": "gemma270.npu",
+              "warm_state": "warm_resident"
+            }
+          ],
+          "workload_id": "multimodal_rag"
+        },
+        {
+          "effective_hot_stage_ids_before": [
+            "fastvlm.npu",
+            "embeddinggemma.cpu",
+            "gemma270.npu"
+          ],
+          "effective_warm_stage_states_before": [
+            {
+              "stage_id": "fastvlm.npu",
+              "warm_state": "warm_resident"
+            },
+            {
+              "stage_id": "embeddinggemma.cpu",
+              "warm_state": "warm_resident"
+            },
+            {
+              "stage_id": "gemma270.npu",
+              "warm_state": "warm_resident"
+            }
+          ],
+          "energy_available": false,
+          "energy_mj": null,
+          "error": null,
+          "fallback_reason": null,
+          "hot_stage_ids_after": [
+            "fastvlm.npu",
+            "embeddinggemma.cpu",
+            "gemma270.npu",
+            "fastvlm.cpu"
+          ],
+          "mean_power_mw": null,
+          "measured_latency_ms": 8776.252784009557,
+          "oracle_best_latency_ms": null,
+          "oracle_best_manifest_id": null,
+          "planned_evictions": [],
+          "planned_preloads": [
+            "whisper.npu"
+          ],
+          "predicted_latency_ms": 4855.4896,
+          "predicted_warm_stage_ids_after": [
+            "fastvlm.npu",
+            "embeddinggemma.cpu",
+            "gemma270.npu",
+            "fastvlm.cpu",
+            "whisper.npu"
+          ],
+          "prediction_error_ms": 3920.7631840095573,
+          "preload_results": [],
+          "preload_total_latency_ms": 0.0,
+          "queue_depth": 1,
+          "regret_ms": null,
+          "selected_bundle_kind": "serial_with_preload",
+          "selected_estimate": {
+            "evidence_sources": [
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/live_scheduler_baselines_vlm_20260316/report.json|/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/live_scheduler_baselines_vlm_20260316/logs/vlm_one_shot/vlm-one-shot-cpu-small/vlm-one-shot-cpu-small_fastvlm_cpu.log"
+            ],
+            "fully_calibrated": true,
+            "peak_memory_mb": 1143.2,
+            "quality_score": 0.9567,
+            "total_latency_ms": 4855.4896,
+            "total_transfer_mb": 26.0
+          },
+          "selected_manifest_id": "vlm-one-shot-cpu-small",
+          "selected_policy_mode": "scheduler",
+          "status": "pass",
+          "step_id": "step-002-vlm-after-rag",
+          "thermal_headroom": 0.8,
+          "tracked_hot_stage_ids_before": [
+            "fastvlm.npu",
+            "embeddinggemma.cpu",
+            "gemma270.npu"
+          ],
+          "upcoming_stage_ids": [
+            "whisper.cpu",
+            "gemma270.cpu",
+            "gemma270.npu",
+            "whisper.npu",
+            "fastvlm.cpu",
+            "fastvlm.npu"
+          ],
+          "warm_stage_states_after": [
+            {
+              "stage_id": "fastvlm.npu",
+              "warm_state": "warm_resident"
+            },
+            {
+              "stage_id": "embeddinggemma.cpu",
+              "warm_state": "warm_resident"
+            },
+            {
+              "stage_id": "gemma270.npu",
+              "warm_state": "warm_resident"
+            },
+            {
+              "stage_id": "fastvlm.cpu",
+              "warm_state": "warm_resident"
+            }
+          ],
+          "workload_id": "vlm_one_shot"
+        },
+        {
+          "effective_hot_stage_ids_before": [
+            "fastvlm.npu",
+            "embeddinggemma.cpu",
+            "gemma270.npu",
+            "fastvlm.cpu"
+          ],
+          "effective_warm_stage_states_before": [
+            {
+              "stage_id": "fastvlm.npu",
+              "warm_state": "warm_resident"
+            },
+            {
+              "stage_id": "embeddinggemma.cpu",
+              "warm_state": "warm_resident"
+            },
+            {
+              "stage_id": "gemma270.npu",
+              "warm_state": "warm_resident"
+            },
+            {
+              "stage_id": "fastvlm.cpu",
+              "warm_state": "warm_resident"
+            }
+          ],
+          "energy_available": false,
+          "energy_mj": null,
+          "error": null,
+          "fallback_reason": null,
+          "hot_stage_ids_after": [
+            "fastvlm.npu",
+            "embeddinggemma.cpu",
+            "gemma270.npu",
+            "fastvlm.cpu"
+          ],
+          "mean_power_mw": null,
+          "measured_latency_ms": 1279.965,
+          "oracle_best_latency_ms": null,
+          "oracle_best_manifest_id": null,
+          "planned_evictions": [],
+          "planned_preloads": [],
+          "predicted_latency_ms": 676.864,
+          "predicted_warm_stage_ids_after": [
+            "fastvlm.npu",
+            "embeddinggemma.cpu",
+            "gemma270.npu",
+            "fastvlm.cpu",
+            "whisper.cpu"
+          ],
+          "prediction_error_ms": 603.1009999999999,
+          "preload_results": [],
+          "preload_total_latency_ms": 0.0,
+          "queue_depth": 1,
+          "regret_ms": null,
+          "selected_bundle_kind": "serial",
+          "selected_estimate": {
+            "evidence_sources": [
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/benchmarks/stt_matrix_20260315/logs/whisperkit_cpu_connected_strict_20260315.log",
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/litert_matrix_20260315_status_workspace.md"
+            ],
+            "fully_calibrated": true,
+            "peak_memory_mb": 833.0,
+            "quality_score": 0.8556,
+            "total_latency_ms": 676.864,
+            "total_transfer_mb": 4.0
+          },
+          "selected_manifest_id": "voice-assistant-hybrid-small",
+          "selected_policy_mode": "scheduler",
+          "status": "pass",
+          "step_id": "step-003-voice-after-vlm",
+          "thermal_headroom": 0.8,
+          "tracked_hot_stage_ids_before": [
+            "fastvlm.npu",
+            "embeddinggemma.cpu",
+            "gemma270.npu",
+            "fastvlm.cpu"
+          ],
+          "upcoming_stage_ids": [
+            "fastvlm.cpu",
+            "fastvlm.npu"
+          ],
+          "warm_stage_states_after": [
+            {
+              "stage_id": "fastvlm.npu",
+              "warm_state": "warm_resident"
+            },
+            {
+              "stage_id": "embeddinggemma.cpu",
+              "warm_state": "warm_resident"
+            },
+            {
+              "stage_id": "gemma270.npu",
+              "warm_state": "warm_resident"
+            },
+            {
+              "stage_id": "fastvlm.cpu",
+              "warm_state": "warm_resident"
+            }
+          ],
+          "workload_id": "voice_assistant"
+        },
+        {
+          "effective_hot_stage_ids_before": [
+            "fastvlm.npu",
+            "embeddinggemma.cpu",
+            "gemma270.npu",
+            "fastvlm.cpu"
+          ],
+          "effective_warm_stage_states_before": [
+            {
+              "stage_id": "fastvlm.npu",
+              "warm_state": "warm_resident"
+            },
+            {
+              "stage_id": "embeddinggemma.cpu",
+              "warm_state": "warm_resident"
+            },
+            {
+              "stage_id": "gemma270.npu",
+              "warm_state": "warm_resident"
+            },
+            {
+              "stage_id": "fastvlm.cpu",
+              "warm_state": "warm_resident"
+            }
+          ],
+          "energy_available": false,
+          "energy_mj": null,
+          "error": null,
+          "fallback_reason": null,
+          "hot_stage_ids_after": [
+            "fastvlm.npu",
+            "embeddinggemma.cpu",
+            "gemma270.npu",
+            "fastvlm.cpu"
+          ],
+          "mean_power_mw": null,
+          "measured_latency_ms": 7885.4986489750445,
+          "oracle_best_latency_ms": null,
+          "oracle_best_manifest_id": null,
+          "planned_evictions": [],
+          "planned_preloads": [],
+          "predicted_latency_ms": 5012.6423,
+          "predicted_warm_stage_ids_after": [
+            "fastvlm.npu",
+            "embeddinggemma.cpu",
+            "gemma270.npu",
+            "fastvlm.cpu"
+          ],
+          "prediction_error_ms": 2872.856348975044,
+          "preload_results": [],
+          "preload_total_latency_ms": 0.0,
+          "queue_depth": 1,
+          "regret_ms": null,
+          "selected_bundle_kind": "serial",
+          "selected_estimate": {
+            "evidence_sources": [
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/fastvlm_warm_state_study_20260316/report.json"
+            ],
+            "fully_calibrated": true,
+            "peak_memory_mb": 1143.2,
+            "quality_score": 0.9567,
+            "total_latency_ms": 5012.6423,
+            "total_transfer_mb": 26.0
+          },
+          "selected_manifest_id": "vlm-one-shot-cpu-small",
+          "selected_policy_mode": "scheduler",
+          "status": "pass",
+          "step_id": "step-004-vlm-repeat",
+          "thermal_headroom": 0.8,
+          "tracked_hot_stage_ids_before": [
+            "fastvlm.npu",
+            "embeddinggemma.cpu",
+            "gemma270.npu",
+            "fastvlm.cpu"
+          ],
+          "upcoming_stage_ids": [],
+          "warm_stage_states_after": [
+            {
+              "stage_id": "fastvlm.npu",
+              "warm_state": "warm_resident"
+            },
+            {
+              "stage_id": "embeddinggemma.cpu",
+              "warm_state": "warm_resident"
+            },
+            {
+              "stage_id": "gemma270.npu",
+              "warm_state": "warm_resident"
+            },
+            {
+              "stage_id": "fastvlm.cpu",
+              "warm_state": "warm_resident"
+            }
+          ],
+          "workload_id": "vlm_one_shot"
+        }
+      ],
+      "total_latency_ms": 30097.3683,
+      "total_regret_ms": 0.0
+    },
+    {
+      "cache_aware": true,
+      "description": "Support-aware scheduler with warm-state tracking and serialized preload execution.",
+      "failed_step_id": null,
+      "failure_reason": null,
+      "policy_id": "scheduler_support_warmset_preload",
+      "selection_mode": "scheduler",
+      "status": "pass",
+      "step_count": 4,
+      "steps": [
+        {
+          "effective_hot_stage_ids_before": [],
+          "effective_warm_stage_states_before": [],
+          "energy_available": false,
+          "energy_mj": null,
+          "error": null,
+          "fallback_reason": null,
+          "hot_stage_ids_after": [
+            "fastvlm.npu",
+            "embeddinggemma.cpu",
+            "gemma270.npu"
+          ],
+          "mean_power_mw": null,
+          "measured_latency_ms": 11427.169472995682,
+          "oracle_best_latency_ms": null,
+          "oracle_best_manifest_id": null,
+          "planned_evictions": [],
+          "planned_preloads": [
+            "fastvlm.cpu"
+          ],
+          "predicted_latency_ms": 6794.3615,
+          "predicted_warm_stage_ids_after": [
+            "fastvlm.npu",
+            "embeddinggemma.cpu",
+            "gemma270.npu",
+            "fastvlm.cpu"
+          ],
+          "prediction_error_ms": 4632.807972995682,
+          "preload_results": [
+            {
+              "manifest_id": "vlm-one-shot-cpu-small",
+              "primary_latency_ms": 7941.470237012254,
+              "status": "pass",
+              "total_latency_ms": 7941.470237012254,
+              "workload_id": "vlm_one_shot"
+            }
+          ],
+          "preload_total_latency_ms": 7941.470237012254,
+          "queue_depth": 1,
+          "regret_ms": null,
+          "selected_bundle_kind": "serial_with_preload",
+          "selected_estimate": {
+            "evidence_sources": [
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/litert_matrix_20260315_status_workspace.md",
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/live_scheduler_baselines_vlm_20260316/report.json|/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/live_scheduler_baselines_vlm_20260316/logs/vlm_one_shot/vlm-one-shot-npu-small/vlm-one-shot-npu-small_fastvlm_npu.log|proxy:/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/2026-03-09-fastvlm-gqa-short-answer-results.md"
+            ],
+            "fully_calibrated": true,
+            "peak_memory_mb": 1143.2,
+            "quality_score": 0.8556,
+            "total_latency_ms": 6794.3615,
+            "total_transfer_mb": 38.5
+          },
+          "selected_manifest_id": "multimodal-rag-mixed-cpu",
+          "selected_policy_mode": "scheduler",
+          "status": "pass",
+          "step_id": "step-001-rag-cold",
+          "thermal_headroom": 0.8,
+          "tracked_hot_stage_ids_before": [],
+          "upcoming_stage_ids": [
+            "fastvlm.cpu",
+            "fastvlm.npu",
+            "whisper.cpu",
+            "gemma270.cpu",
+            "gemma270.npu",
+            "whisper.npu"
+          ],
+          "warm_stage_states_after": [
+            {
+              "stage_id": "fastvlm.npu",
+              "warm_state": "warm_resident"
+            },
+            {
+              "stage_id": "embeddinggemma.cpu",
+              "warm_state": "warm_resident"
+            },
+            {
+              "stage_id": "gemma270.npu",
+              "warm_state": "warm_resident"
+            }
+          ],
+          "workload_id": "multimodal_rag"
+        },
+        {
+          "effective_hot_stage_ids_before": [
+            "fastvlm.npu",
+            "embeddinggemma.cpu",
+            "gemma270.npu"
+          ],
+          "effective_warm_stage_states_before": [
+            {
+              "stage_id": "fastvlm.npu",
+              "warm_state": "warm_resident"
+            },
+            {
+              "stage_id": "embeddinggemma.cpu",
+              "warm_state": "warm_resident"
+            },
+            {
+              "stage_id": "gemma270.npu",
+              "warm_state": "warm_resident"
+            }
+          ],
+          "energy_available": false,
+          "energy_mj": null,
+          "error": null,
+          "fallback_reason": null,
+          "hot_stage_ids_after": [
+            "fastvlm.npu",
+            "embeddinggemma.cpu",
+            "gemma270.npu",
+            "fastvlm.cpu"
+          ],
+          "mean_power_mw": null,
+          "measured_latency_ms": 7960.812183009693,
+          "oracle_best_latency_ms": null,
+          "oracle_best_manifest_id": null,
+          "planned_evictions": [],
+          "planned_preloads": [
+            "whisper.npu"
+          ],
+          "predicted_latency_ms": 4855.4896,
+          "predicted_warm_stage_ids_after": [
+            "fastvlm.npu",
+            "embeddinggemma.cpu",
+            "gemma270.npu",
+            "fastvlm.cpu",
+            "whisper.npu"
+          ],
+          "prediction_error_ms": 3105.3225830096935,
+          "preload_results": [
+            {
+              "manifest_id": "voice-assistant-npu-small",
+              "primary_latency_ms": 8849.916,
+              "status": "pass",
+              "total_latency_ms": 8849.916,
+              "workload_id": "voice_assistant"
+            }
+          ],
+          "preload_total_latency_ms": 8849.916,
+          "queue_depth": 1,
+          "regret_ms": null,
+          "selected_bundle_kind": "serial_with_preload",
+          "selected_estimate": {
+            "evidence_sources": [
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/live_scheduler_baselines_vlm_20260316/report.json|/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/live_scheduler_baselines_vlm_20260316/logs/vlm_one_shot/vlm-one-shot-cpu-small/vlm-one-shot-cpu-small_fastvlm_cpu.log"
+            ],
+            "fully_calibrated": true,
+            "peak_memory_mb": 1143.2,
+            "quality_score": 0.9567,
+            "total_latency_ms": 4855.4896,
+            "total_transfer_mb": 26.0
+          },
+          "selected_manifest_id": "vlm-one-shot-cpu-small",
+          "selected_policy_mode": "scheduler",
+          "status": "pass",
+          "step_id": "step-002-vlm-after-rag",
+          "thermal_headroom": 0.8,
+          "tracked_hot_stage_ids_before": [
+            "fastvlm.npu",
+            "embeddinggemma.cpu",
+            "gemma270.npu"
+          ],
+          "upcoming_stage_ids": [
+            "whisper.cpu",
+            "gemma270.cpu",
+            "gemma270.npu",
+            "whisper.npu",
+            "fastvlm.cpu",
+            "fastvlm.npu"
+          ],
+          "warm_stage_states_after": [
+            {
+              "stage_id": "fastvlm.npu",
+              "warm_state": "warm_resident"
+            },
+            {
+              "stage_id": "embeddinggemma.cpu",
+              "warm_state": "warm_resident"
+            },
+            {
+              "stage_id": "gemma270.npu",
+              "warm_state": "warm_resident"
+            },
+            {
+              "stage_id": "fastvlm.cpu",
+              "warm_state": "warm_resident"
+            }
+          ],
+          "workload_id": "vlm_one_shot"
+        },
+        {
+          "effective_hot_stage_ids_before": [
+            "fastvlm.npu",
+            "embeddinggemma.cpu",
+            "gemma270.npu",
+            "fastvlm.cpu"
+          ],
+          "effective_warm_stage_states_before": [
+            {
+              "stage_id": "fastvlm.npu",
+              "warm_state": "warm_resident"
+            },
+            {
+              "stage_id": "embeddinggemma.cpu",
+              "warm_state": "warm_resident"
+            },
+            {
+              "stage_id": "gemma270.npu",
+              "warm_state": "warm_resident"
+            },
+            {
+              "stage_id": "fastvlm.cpu",
+              "warm_state": "warm_resident"
+            }
+          ],
+          "energy_available": false,
+          "energy_mj": null,
+          "error": null,
+          "fallback_reason": null,
+          "hot_stage_ids_after": [
+            "fastvlm.npu",
+            "embeddinggemma.cpu",
+            "gemma270.npu",
+            "fastvlm.cpu"
+          ],
+          "mean_power_mw": null,
+          "measured_latency_ms": 1291.078,
+          "oracle_best_latency_ms": null,
+          "oracle_best_manifest_id": null,
+          "planned_evictions": [],
+          "planned_preloads": [],
+          "predicted_latency_ms": 676.864,
+          "predicted_warm_stage_ids_after": [
+            "fastvlm.npu",
+            "embeddinggemma.cpu",
+            "gemma270.npu",
+            "fastvlm.cpu",
+            "whisper.cpu"
+          ],
+          "prediction_error_ms": 614.2139999999999,
+          "preload_results": [],
+          "preload_total_latency_ms": 0.0,
+          "queue_depth": 1,
+          "regret_ms": null,
+          "selected_bundle_kind": "serial",
+          "selected_estimate": {
+            "evidence_sources": [
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/benchmarks/stt_matrix_20260315/logs/whisperkit_cpu_connected_strict_20260315.log",
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/litert_matrix_20260315_status_workspace.md"
+            ],
+            "fully_calibrated": true,
+            "peak_memory_mb": 833.0,
+            "quality_score": 0.8556,
+            "total_latency_ms": 676.864,
+            "total_transfer_mb": 4.0
+          },
+          "selected_manifest_id": "voice-assistant-hybrid-small",
+          "selected_policy_mode": "scheduler",
+          "status": "pass",
+          "step_id": "step-003-voice-after-vlm",
+          "thermal_headroom": 0.8,
+          "tracked_hot_stage_ids_before": [
+            "fastvlm.npu",
+            "embeddinggemma.cpu",
+            "gemma270.npu",
+            "fastvlm.cpu"
+          ],
+          "upcoming_stage_ids": [
+            "fastvlm.cpu",
+            "fastvlm.npu"
+          ],
+          "warm_stage_states_after": [
+            {
+              "stage_id": "fastvlm.npu",
+              "warm_state": "warm_resident"
+            },
+            {
+              "stage_id": "embeddinggemma.cpu",
+              "warm_state": "warm_resident"
+            },
+            {
+              "stage_id": "gemma270.npu",
+              "warm_state": "warm_resident"
+            },
+            {
+              "stage_id": "fastvlm.cpu",
+              "warm_state": "warm_resident"
+            }
+          ],
+          "workload_id": "voice_assistant"
+        },
+        {
+          "effective_hot_stage_ids_before": [
+            "fastvlm.npu",
+            "embeddinggemma.cpu",
+            "gemma270.npu",
+            "fastvlm.cpu"
+          ],
+          "effective_warm_stage_states_before": [
+            {
+              "stage_id": "fastvlm.npu",
+              "warm_state": "warm_resident"
+            },
+            {
+              "stage_id": "embeddinggemma.cpu",
+              "warm_state": "warm_resident"
+            },
+            {
+              "stage_id": "gemma270.npu",
+              "warm_state": "warm_resident"
+            },
+            {
+              "stage_id": "fastvlm.cpu",
+              "warm_state": "warm_resident"
+            }
+          ],
+          "energy_available": false,
+          "energy_mj": null,
+          "error": null,
+          "fallback_reason": null,
+          "hot_stage_ids_after": [
+            "fastvlm.npu",
+            "embeddinggemma.cpu",
+            "gemma270.npu",
+            "fastvlm.cpu"
+          ],
+          "mean_power_mw": null,
+          "measured_latency_ms": 7813.798657007283,
+          "oracle_best_latency_ms": null,
+          "oracle_best_manifest_id": null,
+          "planned_evictions": [],
+          "planned_preloads": [],
+          "predicted_latency_ms": 5012.6423,
+          "predicted_warm_stage_ids_after": [
+            "fastvlm.npu",
+            "embeddinggemma.cpu",
+            "gemma270.npu",
+            "fastvlm.cpu"
+          ],
+          "prediction_error_ms": 2801.156357007282,
+          "preload_results": [],
+          "preload_total_latency_ms": 0.0,
+          "queue_depth": 1,
+          "regret_ms": null,
+          "selected_bundle_kind": "serial",
+          "selected_estimate": {
+            "evidence_sources": [
+              "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/fastvlm_warm_state_study_20260316/report.json"
+            ],
+            "fully_calibrated": true,
+            "peak_memory_mb": 1143.2,
+            "quality_score": 0.9567,
+            "total_latency_ms": 5012.6423,
+            "total_transfer_mb": 26.0
+          },
+          "selected_manifest_id": "vlm-one-shot-cpu-small",
+          "selected_policy_mode": "scheduler",
+          "status": "pass",
+          "step_id": "step-004-vlm-repeat",
+          "thermal_headroom": 0.8,
+          "tracked_hot_stage_ids_before": [
+            "fastvlm.npu",
+            "embeddinggemma.cpu",
+            "gemma270.npu",
+            "fastvlm.cpu"
+          ],
+          "upcoming_stage_ids": [],
+          "warm_stage_states_after": [
+            {
+              "stage_id": "fastvlm.npu",
+              "warm_state": "warm_resident"
+            },
+            {
+              "stage_id": "embeddinggemma.cpu",
+              "warm_state": "warm_resident"
+            },
+            {
+              "stage_id": "gemma270.npu",
+              "warm_state": "warm_resident"
+            },
+            {
+              "stage_id": "fastvlm.cpu",
+              "warm_state": "warm_resident"
+            }
+          ],
+          "workload_id": "vlm_one_shot"
+        }
+      ],
+      "total_latency_ms": 45284.2446,
+      "total_regret_ms": 0.0
+    }
+  ],
+  "policy_count": 2,
+  "status": "pass",
+  "stream_length": 4
+}

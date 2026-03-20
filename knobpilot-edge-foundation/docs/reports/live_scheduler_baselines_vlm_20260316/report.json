@@ -1,0 +1,77 @@
+{
+  "runtime_state": {
+    "hot_stage_ids": [],
+    "queue_depth": 1,
+    "thermal_headroom": 0.8
+  },
+  "status": "pass",
+  "workload_count": 1,
+  "workloads": [
+    {
+      "candidates": [
+        {
+          "manifest_id": "vlm-one-shot-cpu-small",
+          "measured_best": true,
+          "measured_latency_ms": 4847.489641993889,
+          "policy": "static_cpu",
+          "predicted_evidence_sources": [
+            "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/live_scheduler_baselines_vlm_20260316/report.json|/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/live_scheduler_baselines_vlm_20260316/logs/vlm_one_shot/vlm-one-shot-cpu-small/vlm-one-shot-cpu-small_fastvlm_cpu.log"
+          ],
+          "predicted_fully_calibrated": true,
+          "predicted_latency_ms": 4883.267,
+          "predicted_peak_memory_mb": 1143.2,
+          "predicted_quality_score": 0.9567,
+          "predicted_transfer_mb": 26.0,
+          "ranking_score": -161.92535,
+          "selected_by_scheduler": true,
+          "stage_ids": [
+            "fastvlm.cpu"
+          ]
+        },
+        {
+          "manifest_id": "vlm-one-shot-npu-small",
+          "measured_best": false,
+          "measured_latency_ms": 5803.170202998444,
+          "policy": "support_aware",
+          "predicted_evidence_sources": [
+            "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/live_scheduler_baselines_vlm_20260316/report.json|/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/live_scheduler_baselines_vlm_20260316/logs/vlm_one_shot/vlm-one-shot-npu-small/vlm-one-shot-npu-small_fastvlm_npu.log|proxy:/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/2026-03-09-fastvlm-gqa-short-answer-results.md"
+          ],
+          "predicted_fully_calibrated": true,
+          "predicted_latency_ms": 5869.1915,
+          "predicted_peak_memory_mb": 1143.2,
+          "predicted_quality_score": 0.9567,
+          "predicted_transfer_mb": 26.0,
+          "ranking_score": -211.221575,
+          "selected_by_scheduler": false,
+          "stage_ids": [
+            "fastvlm.npu"
+          ]
+        }
+      ],
+      "measured_best_manifest_id": "vlm-one-shot-cpu-small",
+      "scheduler_fallback_reason": null,
+      "scheduler_prediction_error_ms": 35.77735800611117,
+      "scheduler_regret_ms": 0.0,
+      "scheduler_score": -161.92535,
+      "scheduler_selected_manifest_id": "vlm-one-shot-cpu-small",
+      "selected_estimate": {
+        "evidence_sources": [
+          "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/live_scheduler_baselines_vlm_20260316/report.json|/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/live_scheduler_baselines_vlm_20260316/logs/vlm_one_shot/vlm-one-shot-cpu-small/vlm-one-shot-cpu-small_fastvlm_cpu.log"
+        ],
+        "fully_calibrated": true,
+        "peak_memory_mb": 1143.2,
+        "quality_score": 0.9567,
+        "total_latency_ms": 4883.267,
+        "total_transfer_mb": 26.0
+      },
+      "static_baselines": {
+        "static_cpu": {
+          "latency_ms": 4847.489641993889,
+          "manifest_id": "vlm-one-shot-cpu-small",
+          "speedup_vs_scheduler": 1.0
+        }
+      },
+      "workload_id": "vlm_one_shot"
+    }
+  ]
+}

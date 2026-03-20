@@ -1,0 +1,4 @@
+workload_id,baseline_latency_ms,selected_latency_ms,difference_ms
+vlm_one_shot,4847.489642,4847.489642,0.000000
+voice_assistant,1474.343403,644.907000,829.436403
+multimodal_rag,8248.276717,6506.124271,1742.152446

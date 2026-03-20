@@ -1,0 +1,4 @@
+workload_id,baseline_latency_ms,warm_cache_latency_ms,difference_ms
+VLM,4847.489642,251.473371,4596.016271
+Voice,1138.426161,342.650150,795.776011
+RAG,6260.243146,733.522542,5526.720604

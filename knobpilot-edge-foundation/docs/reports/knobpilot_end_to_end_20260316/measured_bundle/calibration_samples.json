@@ -1,0 +1,178 @@
+[
+  {
+    "backend": "cpu",
+    "cold_load_penalty_ms": 1687.94,
+    "latency_ms": 863.6507799999999,
+    "peak_memory_mb": 1840.7,
+    "quality_score": null,
+    "source": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/litert_matrix_20260315_status_workspace.md",
+    "stage_id": "gemma1b.cpu",
+    "transfer_mb": null,
+    "variant_id": "__stage_default__"
+  },
+  {
+    "backend": "npu",
+    "cold_load_penalty_ms": null,
+    "latency_ms": 46.787,
+    "peak_memory_mb": null,
+    "quality_score": null,
+    "source": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/litert_matrix_20260315_status_workspace.md",
+    "stage_id": "gemma1b.npu",
+    "transfer_mb": null,
+    "variant_id": "__stage_default__"
+  },
+  {
+    "backend": "cpu",
+    "cold_load_penalty_ms": null,
+    "latency_ms": 854.327343,
+    "peak_memory_mb": null,
+    "quality_score": null,
+    "source": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/litert_matrix_20260315_status_workspace.md",
+    "stage_id": "embeddinggemma.cpu",
+    "transfer_mb": null,
+    "variant_id": "__stage_default__"
+  },
+  {
+    "backend": "gpu",
+    "cold_load_penalty_ms": null,
+    "latency_ms": 2540.583749,
+    "peak_memory_mb": null,
+    "quality_score": null,
+    "source": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/litert_matrix_20260315_status_workspace.md",
+    "stage_id": "embeddinggemma.gpu",
+    "transfer_mb": null,
+    "variant_id": "__stage_default__"
+  },
+  {
+    "backend": "npu",
+    "cold_load_penalty_ms": null,
+    "latency_ms": 51.864,
+    "peak_memory_mb": null,
+    "quality_score": null,
+    "source": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/litert_matrix_20260315_status_workspace.md",
+    "stage_id": "gemma270.npu",
+    "transfer_mb": null,
+    "variant_id": "__stage_default__"
+  },
+  {
+    "backend": "cpu",
+    "cold_load_penalty_ms": 247.0,
+    "latency_ms": 353.0,
+    "peak_memory_mb": null,
+    "quality_score": null,
+    "source": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/benchmarks/stt_matrix_20260315/logs/whisperkit_cpu_connected_strict_20260315.log",
+    "stage_id": "whisper.cpu",
+    "transfer_mb": null,
+    "variant_id": "__stage_default__"
+  },
+  {
+    "backend": "npu",
+    "cold_load_penalty_ms": 4355.0,
+    "latency_ms": 321.0,
+    "peak_memory_mb": null,
+    "quality_score": null,
+    "source": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/benchmarks/stt_matrix_20260315/logs/whisperkit_npu_connected_strict_20260315.log",
+    "stage_id": "whisper.npu",
+    "transfer_mb": null,
+    "variant_id": "__stage_default__"
+  },
+  {
+    "backend": "cpu",
+    "cold_load_penalty_ms": 416.4299964904785,
+    "latency_ms": 121.99616432189941,
+    "peak_memory_mb": null,
+    "quality_score": null,
+    "source": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/benchmarks/litert_matrix_20260314/logs/gemma270_cpu_probe_20260315.log",
+    "stage_id": "gemma270.cpu",
+    "transfer_mb": null,
+    "variant_id": "__stage_default__"
+  },
+  {
+    "backend": "cpu",
+    "cold_load_penalty_ms": 4518.601152993889,
+    "latency_ms": 328.88848900000005,
+    "peak_memory_mb": null,
+    "quality_score": null,
+    "source": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/live_scheduler_baselines_vlm_20260316/report.json|/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/live_scheduler_baselines_vlm_20260316/logs/vlm_one_shot/vlm-one-shot-cpu-small/vlm-one-shot-cpu-small_fastvlm_cpu.log",
+    "stage_id": "fastvlm.cpu",
+    "transfer_mb": null,
+    "variant_id": "__stage_default__"
+  },
+  {
+    "backend": "npu",
+    "cold_load_penalty_ms": 5545.248796998444,
+    "latency_ms": 257.921406,
+    "peak_memory_mb": null,
+    "quality_score": null,
+    "source": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/live_scheduler_baselines_vlm_20260316/report.json|/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/live_scheduler_baselines_vlm_20260316/logs/vlm_one_shot/vlm-one-shot-npu-small/vlm-one-shot-npu-small_fastvlm_npu.log",
+    "stage_id": "fastvlm.npu",
+    "transfer_mb": null,
+    "variant_id": "__stage_default__"
+  },
+  {
+    "backend": "npu",
+    "cold_load_penalty_ms": null,
+    "latency_ms": 101.029,
+    "peak_memory_mb": null,
+    "quality_score": 0.31,
+    "source": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/2026-03-09-fastvlm-gqa-short-answer-results.md",
+    "stage_id": "fastvlm.npu",
+    "transfer_mb": null,
+    "variant_id": "fastvlm.img512.tokens96.frames1"
+  },
+  {
+    "backend": "npu",
+    "cold_load_penalty_ms": null,
+    "latency_ms": 190.511,
+    "peak_memory_mb": null,
+    "quality_score": null,
+    "source": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/2026-03-08-fastvlm-budget-sweep.md",
+    "stage_id": "fastvlm.npu",
+    "transfer_mb": null,
+    "variant_id": "fastvlm.img512.tokens128.frames1"
+  },
+  {
+    "backend": "npu",
+    "cold_load_penalty_ms": null,
+    "latency_ms": 189.917,
+    "peak_memory_mb": null,
+    "quality_score": 0.2885,
+    "source": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/2026-03-09-fastvlm-gqa-short-answer-results.md",
+    "stage_id": "fastvlm.npu",
+    "transfer_mb": null,
+    "variant_id": "fastvlm.img512.tokens160.frames1"
+  },
+  {
+    "backend": "npu",
+    "cold_load_penalty_ms": null,
+    "latency_ms": 190.882,
+    "peak_memory_mb": null,
+    "quality_score": null,
+    "source": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/2026-03-08-fastvlm-budget-sweep.md",
+    "stage_id": "fastvlm.npu",
+    "transfer_mb": null,
+    "variant_id": "fastvlm.img512.tokens192.frames1"
+  },
+  {
+    "backend": "npu",
+    "cold_load_penalty_ms": null,
+    "latency_ms": 190.756,
+    "peak_memory_mb": null,
+    "quality_score": null,
+    "source": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/2026-03-08-fastvlm-budget-sweep.md",
+    "stage_id": "fastvlm.npu",
+    "transfer_mb": null,
+    "variant_id": "fastvlm.img512.tokens224.frames1"
+  },
+  {
+    "backend": "npu",
+    "cold_load_penalty_ms": null,
+    "latency_ms": 280.211,
+    "peak_memory_mb": null,
+    "quality_score": 0.32,
+    "source": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/2026-03-09-fastvlm-gqa-short-answer-results.md",
+    "stage_id": "fastvlm.npu",
+    "transfer_mb": null,
+    "variant_id": "fastvlm.img512.tokens256.frames1"
+  }
+]

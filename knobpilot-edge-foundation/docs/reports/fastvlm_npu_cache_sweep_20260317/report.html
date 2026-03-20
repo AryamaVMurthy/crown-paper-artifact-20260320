@@ -1,0 +1,16 @@
+<html><body>
+<h1>FastVLM NPU Cache Sweep</h1>
+<ul>
+<li>baseline_cache_state: <code>nocache</code></li>
+<li>best_cache_state: <code>cold_cache</code></li>
+<li>best_latency_ms: <code>5984.853458008729</code></li>
+<li>best_speedup_vs_baseline: <code>1.008676</code></li>
+<li>warm_vs_cold_speedup: <code>0.996946</code></li>
+</ul>
+<table border='1'>
+<tr><th>cache_state</th><th>status</th><th>latency_ms</th><th>energy_mj</th><th>mean_power_mw</th><th>response_text</th><th>log_path</th></tr>
+<tr><td>nocache</td><td>pass</td><td>6036.775149987079</td><td>38.795</td><td>6.426</td><td>A man with a beard and mustache, wearing a hoodie, sits on a</td><td>docs/reports/fastvlm_npu_cache_sweep_20260317/logs/fastvlm_npu_nocache.log</td></tr>
+<tr><td>cold_cache</td><td>fail</td><td>5984.853458008729</td><td>0.0</td><td>0.0</td><td>A man with a beard and mustache, wearing a hoodie, sits on a</td><td>docs/reports/fastvlm_npu_cache_sweep_20260317/logs/fastvlm_npu_cold_cache.log</td></tr>
+<tr><td>warm_cache</td><td>fail</td><td>6003.186176007148</td><td>0.0</td><td>0.0</td><td>A man with a beard and mustache, wearing a hoodie, sits on a</td><td>docs/reports/fastvlm_npu_cache_sweep_20260317/logs/fastvlm_npu_warm_cache.log</td></tr>
+</table>
+</body></html>

@@ -1,0 +1,101 @@
+{
+  "rows": [
+    {
+      "cache_state": "nocache",
+      "energy_available": false,
+      "energy_mj": null,
+      "latency_ms": 64.442,
+      "log_path": "docs/reports/gemma1b_npu_cache_sweep_20260317/logs/gemma1b_npu_nocache.log",
+      "mean_power_mw": null,
+      "metadata": {
+        "benchmark": null,
+        "cache": {
+          "cache_build_detected": false,
+          "cache_dir": ":nocache",
+          "cache_load_detected": false,
+          "cache_messages": [],
+          "cache_paths": []
+        },
+        "decode_us": 42556.0,
+        "env_exports": {},
+        "error_messages": [],
+        "prefill_us": 21886.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 64.442
+      },
+      "response_text": "OK",
+      "status": "pass"
+    },
+    {
+      "cache_state": "cold_cache",
+      "energy_available": false,
+      "energy_mj": null,
+      "latency_ms": 63.181,
+      "log_path": "docs/reports/gemma1b_npu_cache_sweep_20260317/logs/gemma1b_npu_cold_cache.log",
+      "mean_power_mw": null,
+      "metadata": {
+        "benchmark": null,
+        "cache": {
+          "cache_build_detected": true,
+          "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_npu",
+          "cache_load_detected": false,
+          "cache_messages": [],
+          "cache_paths": [
+            "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_npu/Gemma3-1B-IT_q4_ekv1280_sm8750.litertlm.tf_lite_aux.xnnpack_cache",
+            "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_npu/Gemma3-1B-IT_q4_ekv1280_sm8750.litertlm.tf_lite_embedder.xnnpack_cache"
+          ]
+        },
+        "decode_us": 39545.0,
+        "env_exports": {},
+        "error_messages": [],
+        "prefill_us": 23636.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 63.181
+      },
+      "response_text": "OK",
+      "status": "pass"
+    },
+    {
+      "cache_state": "warm_cache",
+      "energy_available": false,
+      "energy_mj": null,
+      "latency_ms": 61.734,
+      "log_path": "docs/reports/gemma1b_npu_cache_sweep_20260317/logs/gemma1b_npu_warm_cache.log",
+      "mean_power_mw": null,
+      "metadata": {
+        "benchmark": null,
+        "cache": {
+          "cache_build_detected": false,
+          "cache_dir": "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_npu",
+          "cache_load_detected": true,
+          "cache_messages": [],
+          "cache_paths": [
+            "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_npu/Gemma3-1B-IT_q4_ekv1280_sm8750.litertlm.tf_lite_aux.xnnpack_cache",
+            "/data/local/tmp/litert_matrix_20260314/cache/gemma1b_npu/Gemma3-1B-IT_q4_ekv1280_sm8750.litertlm.tf_lite_embedder.xnnpack_cache"
+          ]
+        },
+        "decode_us": 40066.0,
+        "env_exports": {},
+        "error_messages": [],
+        "prefill_us": 21668.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 61.734
+      },
+      "response_text": "OK",
+      "status": "pass"
+    }
+  ],
+  "summary": {
+    "baseline_cache_state": "nocache",
+    "baseline_latency_ms": 64.442,
+    "best_cache_state": "warm_cache",
+    "best_latency_ms": 61.734,
+    "best_speedup_vs_baseline": 1.043865617001976,
+    "row_count": 3,
+    "status": "pass",
+    "warm_vs_cold_speedup": 1.0234392717141283
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "num_cpu_threads": 8,
+  "repeat_count": 2,
+  "request_count": 8,
+  "runs": [
+    {
+      "cold_then_warm_speedup_vs_nocache": 13.629526619811312,
+      "cold_then_warm_total_latency_ms": 16833.92910598195,
+      "nocache_total_latency_ms": 229438.48486599745,
+      "num_cpu_threads": 8,
+      "preloaded_warm_measured_total_latency_ms": 13721.503061940894,
+      "preloaded_warm_speedup_vs_nocache_including_preload": 12.178264955873457,
+      "preloaded_warm_speedup_vs_nocache_measured_only": 16.721089798273425,
+      "preloaded_warm_total_with_preload_latency_ms": 18839.997790928464,
+      "request_count": 8,
+      "run_id": "run_001",
+      "status": "pass"
+    },
+    {
+      "cold_then_warm_speedup_vs_nocache": 13.6541266665477,
+      "cold_then_warm_total_latency_ms": 16804.760655999416,
+      "nocache_total_latency_ms": 229454.33059803327,
+      "num_cpu_threads": 8,
+      "preloaded_warm_measured_total_latency_ms": 13743.983084044885,
+      "preloaded_warm_speedup_vs_nocache_including_preload": 12.09426380259249,
+      "preloaded_warm_speedup_vs_nocache_measured_only": 16.69489326310378,
+      "preloaded_warm_total_with_preload_latency_ms": 18972.161873040022,
+      "request_count": 8,
+      "run_id": "run_002",
+      "status": "pass"
+    }
+  ],
+  "status": "pass",
+  "summary": {
+    "cold_then_warm_speedup_vs_nocache": {
+      "max": 13.6541266665477,
+      "mean": 13.641826643179506,
+      "min": 13.629526619811312
+    },
+    "cold_then_warm_total_latency_ms": {
+      "max": 16833.92910598195,
+      "mean": 16819.344880990684,
+      "min": 16804.760655999416
+    },
+    "nocache_total_latency_ms": {
+      "max": 229454.33059803327,
+      "mean": 229446.40773201536,
+      "min": 229438.48486599745
+    },
+    "preloaded_warm_measured_total_latency_ms": {
+      "max": 13743.983084044885,
+      "mean": 13732.74307299289,
+      "min": 13721.503061940894
+    },
+    "preloaded_warm_speedup_vs_nocache_including_preload": {
+      "max": 12.178264955873457,
+      "mean": 12.136264379232973,
+      "min": 12.09426380259249
+    },
+    "preloaded_warm_speedup_vs_nocache_measured_only": {
+      "max": 16.721089798273425,
+      "mean": 16.707991530688602,
+      "min": 16.69489326310378
+    },
+    "preloaded_warm_total_with_preload_latency_ms": {
+      "max": 18972.161873040022,
+      "mean": 18906.079831984243,
+      "min": 18839.997790928464
+    }
+  }
+}

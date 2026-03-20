@@ -1,0 +1,46 @@
+{
+  "rows": [
+    {
+      "backend_pattern": "cpu -> cpu -> npu",
+      "is_multi_model": true,
+      "manifest_id": "multimodal_rag__fastvlm.cpu@fastvlm.img384.tokens96.frames1__embeddinggemma.cpu@embedding.topk16.rerank8.chunk256__gemma1b.npu@gemma.beam4.ctx1024.out128",
+      "report_path": "docs/reports/knobpilot_hardware_profile_sweep_measured_htp_20260316/report.json",
+      "response_model_family": "gemma1b",
+      "response_stage_id": "gemma1b.npu",
+      "source_kind": "summary.scenarios.nominal.multimodal_rag",
+      "stage_count": 3,
+      "stage_ids": "fastvlm.cpu|embeddinggemma.cpu|gemma1b.npu",
+      "workload_id": "multimodal_rag"
+    },
+    {
+      "backend_pattern": "cpu -> npu",
+      "is_multi_model": true,
+      "manifest_id": "voice_assistant__whisper.cpu@whisper.chunk2.overlap_medium__gemma1b.npu@gemma.beam2.ctx1024.out128",
+      "report_path": "docs/reports/knobpilot_hardware_profile_sweep_measured_htp_20260316/report.json",
+      "response_model_family": "gemma1b",
+      "response_stage_id": "gemma1b.npu",
+      "source_kind": "summary.scenarios.nominal.voice_assistant",
+      "stage_count": 2,
+      "stage_ids": "whisper.cpu|gemma1b.npu",
+      "workload_id": "voice_assistant"
+    }
+  ],
+  "summary": [
+    {
+      "backend_patterns": "cpu -> cpu -> npu",
+      "gemma1b_manifest_count": 1,
+      "multi_model_manifest_count": 1,
+      "response_stage_ids": "gemma1b.npu",
+      "sources": "docs/reports/knobpilot_hardware_profile_sweep_measured_htp_20260316/report.json",
+      "workload_id": "multimodal_rag"
+    },
+    {
+      "backend_patterns": "cpu -> npu",
+      "gemma1b_manifest_count": 1,
+      "multi_model_manifest_count": 1,
+      "response_stage_ids": "gemma1b.npu",
+      "sources": "docs/reports/knobpilot_hardware_profile_sweep_measured_htp_20260316/report.json",
+      "workload_id": "voice_assistant"
+    }
+  ]
+}

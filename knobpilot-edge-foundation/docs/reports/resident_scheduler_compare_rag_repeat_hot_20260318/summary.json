@@ -1,0 +1,8 @@
+{
+  "legacy_status": "pass",
+  "legacy_total_latency_ms": 18710.0148,
+  "resident_status": "pass",
+  "resident_total_latency_ms": 18736.0348,
+  "scenario": "rag_repeat_hot",
+  "speedup_vs_legacy": 0.9986112322976685
+}

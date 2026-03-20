@@ -1,0 +1,89 @@
+{
+  "preload_rows": [
+    {
+      "manifest_id": "vlm-one-shot-cpu-small",
+      "primary_latency_ms": 5697.723022982245,
+      "status": "pass",
+      "total_latency_ms": 5697.723022982245,
+      "workload_id": "vlm_one_shot"
+    },
+    {
+      "manifest_id": "voice-assistant-hybrid-small",
+      "primary_latency_ms": 742.236,
+      "status": "pass",
+      "total_latency_ms": 742.236,
+      "workload_id": "voice_assistant"
+    },
+    {
+      "manifest_id": "multimodal-rag-mixed-cpu",
+      "primary_latency_ms": 6763.991105019831,
+      "status": "pass",
+      "total_latency_ms": 6763.991105019831,
+      "workload_id": "multimodal_rag"
+    }
+  ],
+  "rows": [
+    {
+      "manifest_id": "vlm-one-shot-cpu-small",
+      "request_kind": "first_request",
+      "status": "pass",
+      "total_latency_ms": 5102.764606999699,
+      "workload_id": "vlm_one_shot"
+    },
+    {
+      "manifest_id": "vlm-one-shot-cpu-small",
+      "request_kind": "followup_request",
+      "status": "pass",
+      "total_latency_ms": 5236.373769992497,
+      "workload_id": "vlm_one_shot"
+    },
+    {
+      "manifest_id": "voice-assistant-hybrid-small",
+      "request_kind": "first_request",
+      "status": "pass",
+      "total_latency_ms": 662.2139999999999,
+      "workload_id": "voice_assistant"
+    },
+    {
+      "manifest_id": "voice-assistant-hybrid-small",
+      "request_kind": "followup_request",
+      "status": "pass",
+      "total_latency_ms": 650.719,
+      "workload_id": "voice_assistant"
+    },
+    {
+      "manifest_id": "multimodal-rag-mixed-cpu",
+      "request_kind": "first_request",
+      "status": "pass",
+      "total_latency_ms": 6626.60604401174,
+      "workload_id": "multimodal_rag"
+    },
+    {
+      "manifest_id": "multimodal-rag-mixed-cpu",
+      "request_kind": "followup_request",
+      "status": "pass",
+      "total_latency_ms": 6676.858592007082,
+      "workload_id": "multimodal_rag"
+    }
+  ],
+  "summary": {
+    "mode": "smart_preload",
+    "workloads": {
+      "multimodal_rag": {
+        "first_request_latency_ms": 6626.60604401174,
+        "followup_request_latency_ms": 6676.858592007082,
+        "speedup_followup_vs_first": 0.992473624039979
+      },
+      "vlm_one_shot": {
+        "first_request_latency_ms": 5102.764606999699,
+        "followup_request_latency_ms": 5236.373769992497,
+        "speedup_followup_vs_first": 0.974484410612845
+      },
+      "voice_assistant": {
+        "first_request_latency_ms": 662.2139999999999,
+        "followup_request_latency_ms": 650.719,
+        "speedup_followup_vs_first": 1.0176650750938576
+      }
+    }
+  }
+}

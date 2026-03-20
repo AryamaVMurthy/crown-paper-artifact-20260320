@@ -1,0 +1,92 @@
+{
+  "embeddinggemma.cpu": {
+    "backend": "cpu",
+    "description": "EmbeddingGemma retrieval on CPU",
+    "family": "embedding_retrieval",
+    "hybrid_allowed": false,
+    "notes": "",
+    "stage_id": "embeddinggemma.cpu",
+    "verified": true
+  },
+  "embeddinggemma.gpu": {
+    "backend": "gpu",
+    "description": "EmbeddingGemma retrieval on GPU",
+    "family": "embedding_retrieval",
+    "hybrid_allowed": false,
+    "notes": "",
+    "stage_id": "embeddinggemma.gpu",
+    "verified": true
+  },
+  "fastvlm.cpu": {
+    "backend": "cpu",
+    "description": "FastVLM end-to-end on CPU",
+    "family": "fastvlm",
+    "hybrid_allowed": false,
+    "notes": "",
+    "stage_id": "fastvlm.cpu",
+    "verified": true
+  },
+  "fastvlm.npu": {
+    "backend": "npu",
+    "description": "FastVLM end-to-end on NPU with accepted hybrid helpers",
+    "family": "fastvlm",
+    "hybrid_allowed": true,
+    "notes": "",
+    "stage_id": "fastvlm.npu",
+    "verified": true
+  },
+  "gemma1b.cpu": {
+    "backend": "cpu",
+    "description": "Gemma 1B on CPU",
+    "family": "gemma",
+    "hybrid_allowed": false,
+    "notes": "Semantically caveated but executable",
+    "stage_id": "gemma1b.cpu",
+    "verified": true
+  },
+  "gemma1b.npu": {
+    "backend": "npu",
+    "description": "Gemma 1B on hybrid NPU path",
+    "family": "gemma",
+    "hybrid_allowed": true,
+    "notes": "",
+    "stage_id": "gemma1b.npu",
+    "verified": true
+  },
+  "gemma270.cpu": {
+    "backend": "cpu",
+    "description": "Gemma 270M on CPU",
+    "family": "gemma",
+    "hybrid_allowed": false,
+    "notes": "",
+    "stage_id": "gemma270.cpu",
+    "verified": true
+  },
+  "gemma270.npu": {
+    "backend": "npu",
+    "description": "Gemma 270M on hybrid NPU path",
+    "family": "gemma",
+    "hybrid_allowed": true,
+    "notes": "",
+    "stage_id": "gemma270.npu",
+    "verified": true
+  },
+  "whisper.cpu": {
+    "backend": "cpu",
+    "description": "Whisper Tiny STT on CPU",
+    "family": "whisper",
+    "hybrid_allowed": false,
+    "notes": "",
+    "stage_id": "whisper.cpu",
+    "verified": true
+  },
+  "whisper.npu": {
+    "backend": "npu",
+    "description": "Whisper Tiny STT on hybrid NPU path",
+    "family": "whisper",
+    "hybrid_allowed": true,
+    "notes": "",
+    "stage_id": "whisper.npu",
+    "verified": true
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "embeddinggemma": [
+    "cpu",
+    "gpu"
+  ],
+  "fastvlm": [
+    "cpu",
+    "npu"
+  ],
+  "gemma1b": [
+    "cpu",
+    "npu_hybrid"
+  ],
+  "gemma270": [
+    "cpu",
+    "npu_hybrid"
+  ],
+  "whisper": [
+    "cpu",
+    "npu_hybrid"
+  ]
+}

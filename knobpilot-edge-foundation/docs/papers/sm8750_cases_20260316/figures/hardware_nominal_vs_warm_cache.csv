@@ -1,0 +1,4 @@
+workload_id,nominal_speedup,warm_cache_speedup
+vlm_one_shot,2.0634,19.2764
+voice_assistant,3.1838,3.3224
+multimodal_rag,2.2044,8.5345

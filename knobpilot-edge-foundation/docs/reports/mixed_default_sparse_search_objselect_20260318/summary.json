@@ -1,0 +1,15 @@
+{
+  "best_policy_id": "scheduler_support_cache_aware",
+  "best_policy_mean_latency_ms": 17072.9627,
+  "fail_count": 0,
+  "family": "mixed_sparse_search",
+  "pass_count": 3,
+  "promotion_speedup_threshold": 1.1,
+  "repeat_count": 3,
+  "scenario": "mixed_default",
+  "secondary_speedup_threshold": 1.02,
+  "speedup_vs_strongest_baseline": 1.1286603584039927,
+  "strongest_baseline_mean_latency_ms": 19269.5762,
+  "strongest_baseline_policy_id": "static_isolated_best",
+  "verdict": "promote"
+}

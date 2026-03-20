@@ -1,0 +1,7 @@
+state,manifest_id,backend,latency_ms
+warm,vlm-one-shot-cpu-small,cpu,5004.642251005862
+cold,vlm-one-shot-cpu-small,cpu,4819.388359988807
+warm,vlm-one-shot-npu-small,npu,5661.060233498574
+cold,vlm-one-shot-npu-small,npu,5671.631943012471
+true_reset,vlm-one-shot-cpu-small,cpu,5640.6114792014705
+true_reset,vlm-one-shot-npu-small,npu,5637.013664803817

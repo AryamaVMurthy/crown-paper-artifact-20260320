@@ -1,0 +1,401 @@
+{
+  "adaptive_budget_160_ttft_ms": 189.316,
+  "adaptive_budget_96_ttft_ms": 98.177,
+  "adaptive_selected_budgets": [
+    "160",
+    "96",
+    "160"
+  ],
+  "adaptive_vs_160_ttft_speedup": 1.9283131487008158,
+  "best_scheduler_gain": 1.6720317126474598,
+  "best_visual_ttft_speedup": 2.773569965059538,
+  "budget_256_prefill_us": 269592.0,
+  "budget_256_ttft_ms": 280.211,
+  "budget_96_prefill_us": 90218.0,
+  "budget_96_ttft_ms": 101.029,
+  "budget_96_vs_256_ttft_speedup": 2.773569965059538,
+  "fastvlm_variant_observations": [
+    {
+      "accuracy": 0.31,
+      "budget": 96,
+      "decode_tps": 93.6998,
+      "prefill_latency_us": 90218.0,
+      "prefill_tps": 1418.79,
+      "sample_count": 500,
+      "source": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/2026-03-09-fastvlm-gqa-short-answer-results.md",
+      "ttft_ms": 101.029,
+      "variant_id": "fastvlm.img512.tokens96.frames1"
+    },
+    {
+      "budget": 128,
+      "decode_tps": 95.0221,
+      "prefill_latency_us": 179875.0,
+      "prefill_tps": 1423.21,
+      "source": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/2026-03-08-fastvlm-budget-sweep.md",
+      "ttft_ms": 190.511,
+      "variant_id": "fastvlm.img512.tokens128.frames1"
+    },
+    {
+      "accuracy": 0.2885,
+      "budget": 160,
+      "decode_tps": 92.8665,
+      "prefill_latency_us": 179515.0,
+      "prefill_tps": 1426.06,
+      "sample_count": 104,
+      "source": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/2026-03-09-fastvlm-gqa-short-answer-results.md",
+      "ttft_ms": 189.917,
+      "variant_id": "fastvlm.img512.tokens160.frames1"
+    },
+    {
+      "budget": 192,
+      "decode_tps": 93.0103,
+      "prefill_latency_us": 180050.0,
+      "prefill_tps": 1421.83,
+      "source": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/2026-03-08-fastvlm-budget-sweep.md",
+      "ttft_ms": 190.882,
+      "variant_id": "fastvlm.img512.tokens192.frames1"
+    },
+    {
+      "budget": 224,
+      "decode_tps": 93.7583,
+      "prefill_latency_us": 180041.0,
+      "prefill_tps": 1421.9,
+      "source": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/2026-03-08-fastvlm-budget-sweep.md",
+      "ttft_ms": 190.756,
+      "variant_id": "fastvlm.img512.tokens224.frames1"
+    },
+    {
+      "accuracy": 0.32,
+      "budget": 256,
+      "decode_tps": 94.0174,
+      "prefill_latency_us": 269592.0,
+      "prefill_tps": 1424.37,
+      "sample_count": 50,
+      "source": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/2026-03-09-fastvlm-gqa-short-answer-results.md",
+      "ttft_ms": 280.211,
+      "variant_id": "fastvlm.img512.tokens256.frames1"
+    }
+  ],
+  "gqa_accuracy_budget_96": 0.31,
+  "gqa_accuracy_by_variant": {
+    "fastvlm.img512.tokens160.frames1": {
+      "accuracy": 0.2885,
+      "sample_count": 104,
+      "source": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/2026-03-09-fastvlm-gqa-short-answer-results.md"
+    },
+    "fastvlm.img512.tokens256.frames1": {
+      "accuracy": 0.32,
+      "sample_count": 50,
+      "source": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/2026-03-09-fastvlm-gqa-short-answer-results.md"
+    },
+    "fastvlm.img512.tokens96.frames1": {
+      "accuracy": 0.31,
+      "sample_count": 500,
+      "source": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/2026-03-09-fastvlm-gqa-short-answer-results.md"
+    }
+  },
+  "gqa_accuracy_delta": 0.248,
+  "gqa_accuracy_earlier_contract": 0.062,
+  "gqa_budget_256_ttft_ms": 285.8,
+  "gqa_budget_96_ttft_ms": 176.1,
+  "gqa_budget_96_vs_256_ttft_speedup": 1.6229415105053946,
+  "measured_findings": [
+    {
+      "category": "latency",
+      "finding_id": "fastvlm_budget_96_ttft",
+      "metric": 2.773569965059538,
+      "source": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/2026-03-08-fastvlm-budget-sweep.md",
+      "summary": "FastVLM budget 96 materially reduces TTFT versus budget 256."
+    },
+    {
+      "category": "controller",
+      "finding_id": "fastvlm_adaptive_policy",
+      "metric": 1.9283131487008158,
+      "source": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/2026-03-08-fastvlm-intelligent-pruning.md",
+      "summary": "Adaptive pruning picks the 96-token bucket when the prefill window dominates."
+    },
+    {
+      "category": "quality",
+      "finding_id": "fastvlm_gqa_contract",
+      "metric": 0.248,
+      "source": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/2026-03-09-fastvlm-gqa-short-answer-results.md",
+      "summary": "The constrained Answer: contract improves exact-match GQA accuracy over the earlier decode contract."
+    },
+    {
+      "category": "cache_state",
+      "finding_id": "fastvlm_warm_state_no_flip",
+      "metric": 1.1311618192810449,
+      "source": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/fastvlm_warm_state_study_20260316/report.json",
+      "summary": "Measured warm FastVLM NPU remains slower than the retained FastVLM CPU manifest, so a cache-aware scheduler must not assume a warm NPU win."
+    }
+  ],
+  "robustness_scenarios": [
+    {
+      "decisions": [
+        {
+          "latency_ms": 4847.4896,
+          "peak_memory_mb": 1143.2,
+          "quality_score": 0.9567,
+          "score": -159.33648,
+          "selected_manifest_id": "vlm-one-shot-cpu-small",
+          "workload_id": "vlm_one_shot"
+        },
+        {
+          "latency_ms": 680.864,
+          "peak_memory_mb": 833.0,
+          "quality_score": 0.8556,
+          "score": 46.3868,
+          "selected_manifest_id": "voice-assistant-hybrid-small",
+          "workload_id": "voice_assistant"
+        },
+        {
+          "latency_ms": 6770.3615,
+          "peak_memory_mb": 1143.2,
+          "quality_score": 0.8556,
+          "score": -268.090075,
+          "selected_manifest_id": "multimodal-rag-mixed-cpu",
+          "workload_id": "multimodal_rag"
+        }
+      ],
+      "runtime_state": {
+        "hot_stage_ids": [],
+        "queue_depth": 0,
+        "thermal_headroom": 1.0
+      },
+      "scenario_id": "nominal"
+    },
+    {
+      "decisions": [
+        {
+          "latency_ms": 4847.4896,
+          "peak_memory_mb": 1143.2,
+          "quality_score": 0.9567,
+          "score": -159.33648,
+          "selected_manifest_id": "vlm-one-shot-cpu-small",
+          "workload_id": "vlm_one_shot"
+        },
+        {
+          "latency_ms": 660.864,
+          "peak_memory_mb": 833.0,
+          "quality_score": 0.8556,
+          "score": 47.3868,
+          "selected_manifest_id": "voice-assistant-hybrid-small",
+          "workload_id": "voice_assistant"
+        },
+        {
+          "latency_ms": 6608.2516,
+          "peak_memory_mb": 1143.2,
+          "quality_score": 0.8556,
+          "score": -259.98458,
+          "selected_manifest_id": "multimodal-rag-mixed-cpu",
+          "workload_id": "multimodal_rag"
+        }
+      ],
+      "runtime_state": {
+        "hot_stage_ids": [
+          "fastvlm.npu",
+          "gemma270.npu",
+          "embeddinggemma.gpu"
+        ],
+        "queue_depth": 0,
+        "thermal_headroom": 1.0
+      },
+      "scenario_id": "warm_cache"
+    },
+    {
+      "decisions": [
+        {
+          "latency_ms": 4869.4896,
+          "peak_memory_mb": 1143.2,
+          "quality_score": 0.9567,
+          "score": -162.63648,
+          "selected_manifest_id": "vlm-one-shot-cpu-small",
+          "workload_id": "vlm_one_shot"
+        },
+        {
+          "latency_ms": 724.864,
+          "peak_memory_mb": 833.0,
+          "quality_score": 0.8556,
+          "score": 41.9868,
+          "selected_manifest_id": "voice-assistant-hybrid-small",
+          "workload_id": "voice_assistant"
+        },
+        {
+          "latency_ms": 6836.3615,
+          "peak_memory_mb": 1143.2,
+          "quality_score": 0.8556,
+          "score": -273.590075,
+          "selected_manifest_id": "multimodal-rag-mixed-cpu",
+          "workload_id": "multimodal_rag"
+        }
+      ],
+      "runtime_state": {
+        "hot_stage_ids": [],
+        "queue_depth": 1,
+        "thermal_headroom": 0.45
+      },
+      "scenario_id": "thermal_pressure"
+    },
+    {
+      "decisions": [
+        {
+          "latency_ms": 4867.4896,
+          "peak_memory_mb": 1143.2,
+          "quality_score": 0.9567,
+          "score": -161.33648,
+          "selected_manifest_id": "vlm-one-shot-cpu-small",
+          "workload_id": "vlm_one_shot"
+        },
+        {
+          "latency_ms": 720.864,
+          "peak_memory_mb": 833.0,
+          "quality_score": 0.8556,
+          "score": 43.3868,
+          "selected_manifest_id": "voice-assistant-hybrid-small",
+          "workload_id": "voice_assistant"
+        },
+        {
+          "latency_ms": 6830.3615,
+          "peak_memory_mb": 1143.2,
+          "quality_score": 0.8556,
+          "score": -272.090075,
+          "selected_manifest_id": "multimodal-rag-mixed-cpu",
+          "workload_id": "multimodal_rag"
+        }
+      ],
+      "runtime_state": {
+        "hot_stage_ids": [],
+        "queue_depth": 3,
+        "thermal_headroom": 0.75
+      },
+      "scenario_id": "queue_backlog"
+    }
+  ],
+  "variant_rows": [
+    {
+      "budget": 96,
+      "decode_tps": 93.6998,
+      "prefill_latency_us": 90218.0,
+      "prefill_tps": 1418.79,
+      "source": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/2026-03-08-fastvlm-budget-sweep.md",
+      "ttft_ms": 101.029,
+      "variant_id": "fastvlm.img512.tokens96.frames1"
+    },
+    {
+      "budget": 128,
+      "decode_tps": 95.0221,
+      "prefill_latency_us": 179875.0,
+      "prefill_tps": 1423.21,
+      "source": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/2026-03-08-fastvlm-budget-sweep.md",
+      "ttft_ms": 190.511,
+      "variant_id": "fastvlm.img512.tokens128.frames1"
+    },
+    {
+      "budget": 160,
+      "decode_tps": 92.8665,
+      "prefill_latency_us": 179515.0,
+      "prefill_tps": 1426.06,
+      "source": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/2026-03-08-fastvlm-budget-sweep.md",
+      "ttft_ms": 189.917,
+      "variant_id": "fastvlm.img512.tokens160.frames1"
+    },
+    {
+      "budget": 192,
+      "decode_tps": 93.0103,
+      "prefill_latency_us": 180050.0,
+      "prefill_tps": 1421.83,
+      "source": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/2026-03-08-fastvlm-budget-sweep.md",
+      "ttft_ms": 190.882,
+      "variant_id": "fastvlm.img512.tokens192.frames1"
+    },
+    {
+      "budget": 224,
+      "decode_tps": 93.7583,
+      "prefill_latency_us": 180041.0,
+      "prefill_tps": 1421.9,
+      "source": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/2026-03-08-fastvlm-budget-sweep.md",
+      "ttft_ms": 190.756,
+      "variant_id": "fastvlm.img512.tokens224.frames1"
+    },
+    {
+      "budget": 256,
+      "decode_tps": 94.0174,
+      "prefill_latency_us": 269592.0,
+      "prefill_tps": 1424.37,
+      "source": "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/2026-03-08-fastvlm-budget-sweep.md",
+      "ttft_ms": 280.211,
+      "variant_id": "fastvlm.img512.tokens256.frames1"
+    }
+  ],
+  "workload_comparisons": [
+    {
+      "baseline_failure_count": 0,
+      "baseline_label": "vlm-one-shot-cpu-small",
+      "baseline_latency_ms": 4847.4896,
+      "baseline_peak_memory_mb": 1143.2,
+      "baseline_quality_score": 0.9567,
+      "candidate_failure_count": 0,
+      "candidate_label": "vlm-one-shot-cpu-small",
+      "candidate_latency_ms": 4847.4896,
+      "candidate_peak_memory_mb": 1143.2,
+      "candidate_quality_score": 0.9567,
+      "comparison_type": "calibrated_stage_composed_from_measured_lanes",
+      "evidence_sources": [
+        "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/live_scheduler_baselines_vlm_20260316/report.json|/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/live_scheduler_baselines_vlm_20260316/logs/vlm_one_shot/vlm-one-shot-cpu-small/vlm-one-shot-cpu-small_fastvlm_cpu.log"
+      ],
+      "latency_delta_ms": 0.0,
+      "latency_speedup": 1.0,
+      "memory_delta_mb": 0.0,
+      "quality_delta": 0.0,
+      "uncalibrated_stage_ids": [],
+      "workload_id": "vlm_one_shot"
+    },
+    {
+      "baseline_failure_count": 0,
+      "baseline_label": "voice-assistant-cpu-small",
+      "baseline_latency_ms": 1138.4262,
+      "baseline_peak_memory_mb": 833.0,
+      "baseline_quality_score": 0.8556,
+      "candidate_failure_count": 0,
+      "candidate_label": "voice-assistant-hybrid-small",
+      "candidate_latency_ms": 680.864,
+      "candidate_peak_memory_mb": 833.0,
+      "candidate_quality_score": 0.8556,
+      "comparison_type": "calibrated_stage_composed_from_measured_lanes",
+      "evidence_sources": [
+        "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/benchmarks/litert_matrix_20260314/logs/gemma270_cpu_probe_20260315.log",
+        "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/benchmarks/stt_matrix_20260315/logs/whisperkit_cpu_connected_strict_20260315.log",
+        "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/litert_matrix_20260315_status_workspace.md"
+      ],
+      "latency_delta_ms": 457.5622000000001,
+      "latency_speedup": 1.6720317126474598,
+      "memory_delta_mb": 0.0,
+      "quality_delta": 0.0,
+      "uncalibrated_stage_ids": [],
+      "workload_id": "voice_assistant"
+    },
+    {
+      "baseline_failure_count": 0,
+      "baseline_label": "multimodal-rag-mixed-gpu",
+      "baseline_latency_ms": 8456.618,
+      "baseline_peak_memory_mb": 1143.2,
+      "baseline_quality_score": 0.8556,
+      "candidate_failure_count": 0,
+      "candidate_label": "multimodal-rag-mixed-cpu",
+      "candidate_latency_ms": 6770.3615,
+      "candidate_peak_memory_mb": 1143.2,
+      "candidate_quality_score": 0.8556,
+      "comparison_type": "calibrated_stage_composed_from_measured_lanes",
+      "evidence_sources": [
+        "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/litert_matrix_20260315_status_workspace.md",
+        "/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/live_scheduler_baselines_vlm_20260316/report.json|/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/live_scheduler_baselines_vlm_20260316/logs/vlm_one_shot/vlm-one-shot-npu-small/vlm-one-shot-npu-small_fastvlm_npu.log|proxy:/home/aryamavmurthy/.config/superpowers/worktrees/sm8750-edge-ai-lab/knobpilot-edge-foundation/docs/reports/2026-03-09-fastvlm-gqa-short-answer-results.md"
+      ],
+      "latency_delta_ms": 1686.2565000000004,
+      "latency_speedup": 1.2490644701911413,
+      "memory_delta_mb": 0.0,
+      "quality_delta": 0.0,
+      "uncalibrated_stage_ids": [],
+      "workload_id": "multimodal_rag"
+    }
+  ]
+}

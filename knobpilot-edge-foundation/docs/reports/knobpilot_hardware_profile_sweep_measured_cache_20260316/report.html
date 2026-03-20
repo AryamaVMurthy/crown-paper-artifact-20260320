@@ -1,0 +1,33 @@
+<html><body>
+<h1>Hardware Profile Sweep</h1>
+<p>scenarios: <code>4</code></p>
+<p>evaluated rows: <code>864432</code></p>
+<h2>Scenario <code>nominal</code></h2>
+<table border='1'>
+<tr><th>workload</th><th>best_profile</th><th>latency_ms</th><th>quality_score</th><th>speedup_vs_baseline</th></tr>
+<tr><td>vlm_one_shot</td><td>measured_cpu_cache_warm</td><td>2349.30475</td><td>0.99</td><td>2.063372000588685</td></tr>
+<tr><td>voice_assistant</td><td>measured_cpu_cache_warm</td><td>357.57315</td><td>0.92</td><td>3.1837573962138936</td></tr>
+<tr><td>multimodal_rag</td><td>measured_cpu_cache_warm</td><td>2839.828886</td><td>0.9363</td><td>2.2044437877444705</td></tr>
+</table>
+<h2>Scenario <code>warm_cache</code></h2>
+<table border='1'>
+<tr><th>workload</th><th>best_profile</th><th>latency_ms</th><th>quality_score</th><th>speedup_vs_baseline</th></tr>
+<tr><td>vlm_one_shot</td><td>doc_modeled_cache_hot</td><td>251.473371</td><td>0.9567</td><td>19.276353685973373</td></tr>
+<tr><td>voice_assistant</td><td>measured_cpu_cache_warm</td><td>342.65015</td><td>0.92</td><td>3.32241547537627</td></tr>
+<tr><td>multimodal_rag</td><td>measured_cpu_cache_warm</td><td>733.522542</td><td>0.9363</td><td>8.534493198983379</td></tr>
+</table>
+<h2>Scenario <code>thermal_pressure</code></h2>
+<table border='1'>
+<tr><th>workload</th><th>best_profile</th><th>latency_ms</th><th>quality_score</th><th>speedup_vs_baseline</th></tr>
+<tr><td>vlm_one_shot</td><td>measured_cpu_cache_warm</td><td>2359.966908</td><td>0.99</td><td>2.063372001316215</td></tr>
+<tr><td>voice_assistant</td><td>measured_cpu_cache_warm</td><td>390.235309</td><td>0.92</td><td>3.0300337609890655</td></tr>
+<tr><td>multimodal_rag</td><td>measured_cpu_cache_warm</td><td>2883.153204</td><td>0.9363</td><td>2.194209845395368</td></tr>
+</table>
+<h2>Scenario <code>queue_backlog</code></h2>
+<table border='1'>
+<tr><th>workload</th><th>best_profile</th><th>latency_ms</th><th>quality_score</th><th>speedup_vs_baseline</th></tr>
+<tr><td>vlm_one_shot</td><td>measured_cpu_cache_warm</td><td>2358.997621</td><td>0.99</td><td>2.063372001170831</td></tr>
+<tr><td>voice_assistant</td><td>measured_cpu_cache_warm</td><td>387.266022</td><td>0.92</td><td>3.0429371389571584</td></tr>
+<tr><td>multimodal_rag</td><td>measured_cpu_cache_warm</td><td>2879.214629</td><td>0.9363</td><td>2.1951274775910425</td></tr>
+</table>
+</body></html>

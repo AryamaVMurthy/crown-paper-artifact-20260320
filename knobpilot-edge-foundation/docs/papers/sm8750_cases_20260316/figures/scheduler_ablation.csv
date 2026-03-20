@@ -1,0 +1,7 @@
+all_step_manifests_stable,latency_spread_ms,mean_total_latency_ms,pass_rate,policy_id,repeat_count,scenario_id,speedup_vs_cache_aware
+True,24.922899999997753,28521.1026,1.0,scheduler_support_cache_aware,3,mixed_default,1.0
+True,88.51870000000054,28555.189499999997,1.0,scheduler_support_warmset_budgeted,3,mixed_default,0.998806280028364
+True,112.63739999999962,37729.627466666665,1.0,scheduler_support_warmset_preload,3,mixed_default,0.7559338513267271
+True,52.164999999999964,3894.493,1.0,scheduler_support_cache_aware,3,voice_repeat_hot,1.0
+True,27.557999999999993,3873.2146666666667,1.0,scheduler_support_warmset_budgeted,3,voice_repeat_hot,1.0054937139210116
+True,41.597999999999956,12746.459,1.0,scheduler_support_warmset_preload,3,voice_repeat_hot,0.30553528630971155

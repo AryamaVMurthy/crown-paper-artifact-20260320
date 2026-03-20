@@ -1,0 +1,129 @@
+{
+  "rows": [
+    {
+      "latency_ms": 93.176,
+      "log_path": "docs/reports/gemma1b_npu_vtcm_sweep_20260317/logs/gemma1b_npu_vtcm_0mb.log",
+      "metadata": {
+        "benchmark": null,
+        "cache": {
+          "cache_build_detected": false,
+          "cache_dir": "",
+          "cache_load_detected": true,
+          "cache_messages": [],
+          "cache_paths": [
+            "/data/local/tmp/graphpilot_edge/Gemma3-1B-IT_q4_ekv1280_sm8750.litertlm.tf_lite_aux.xnnpack_cache",
+            "/data/local/tmp/graphpilot_edge/Gemma3-1B-IT_q4_ekv1280_sm8750.litertlm.tf_lite_embedder.xnnpack_cache"
+          ]
+        },
+        "decode_us": 50036.0,
+        "env_exports": {
+          "LITERT_LM_QNN_VTCM_SIZE_MB": "0"
+        },
+        "error_messages": [],
+        "prefill_us": 43140.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 93.176
+      },
+      "response_text": "OK",
+      "status": "pass",
+      "vtcm_size_mb": 0
+    },
+    {
+      "latency_ms": 75.623,
+      "log_path": "docs/reports/gemma1b_npu_vtcm_sweep_20260317/logs/gemma1b_npu_vtcm_2mb.log",
+      "metadata": {
+        "benchmark": null,
+        "cache": {
+          "cache_build_detected": false,
+          "cache_dir": "",
+          "cache_load_detected": true,
+          "cache_messages": [],
+          "cache_paths": [
+            "/data/local/tmp/graphpilot_edge/Gemma3-1B-IT_q4_ekv1280_sm8750.litertlm.tf_lite_aux.xnnpack_cache",
+            "/data/local/tmp/graphpilot_edge/Gemma3-1B-IT_q4_ekv1280_sm8750.litertlm.tf_lite_embedder.xnnpack_cache"
+          ]
+        },
+        "decode_us": 48116.0,
+        "env_exports": {
+          "LITERT_LM_QNN_VTCM_SIZE_MB": "2"
+        },
+        "error_messages": [],
+        "prefill_us": 27507.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 75.623
+      },
+      "response_text": "OK",
+      "status": "pass",
+      "vtcm_size_mb": 2
+    },
+    {
+      "latency_ms": 81.136,
+      "log_path": "docs/reports/gemma1b_npu_vtcm_sweep_20260317/logs/gemma1b_npu_vtcm_4mb.log",
+      "metadata": {
+        "benchmark": null,
+        "cache": {
+          "cache_build_detected": false,
+          "cache_dir": "",
+          "cache_load_detected": true,
+          "cache_messages": [],
+          "cache_paths": [
+            "/data/local/tmp/graphpilot_edge/Gemma3-1B-IT_q4_ekv1280_sm8750.litertlm.tf_lite_aux.xnnpack_cache",
+            "/data/local/tmp/graphpilot_edge/Gemma3-1B-IT_q4_ekv1280_sm8750.litertlm.tf_lite_embedder.xnnpack_cache"
+          ]
+        },
+        "decode_us": 51356.0,
+        "env_exports": {
+          "LITERT_LM_QNN_VTCM_SIZE_MB": "4"
+        },
+        "error_messages": [],
+        "prefill_us": 29780.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 81.136
+      },
+      "response_text": "OK",
+      "status": "pass",
+      "vtcm_size_mb": 4
+    },
+    {
+      "latency_ms": 72.496,
+      "log_path": "docs/reports/gemma1b_npu_vtcm_sweep_20260317/logs/gemma1b_npu_vtcm_8mb.log",
+      "metadata": {
+        "benchmark": null,
+        "cache": {
+          "cache_build_detected": false,
+          "cache_dir": "",
+          "cache_load_detected": true,
+          "cache_messages": [],
+          "cache_paths": [
+            "/data/local/tmp/graphpilot_edge/Gemma3-1B-IT_q4_ekv1280_sm8750.litertlm.tf_lite_aux.xnnpack_cache",
+            "/data/local/tmp/graphpilot_edge/Gemma3-1B-IT_q4_ekv1280_sm8750.litertlm.tf_lite_embedder.xnnpack_cache"
+          ]
+        },
+        "decode_us": 45072.0,
+        "env_exports": {
+          "LITERT_LM_QNN_VTCM_SIZE_MB": "8"
+        },
+        "error_messages": [],
+        "prefill_us": 27424.0,
+        "response_text": "OK",
+        "token_count": 2,
+        "total_latency_ms": 72.496
+      },
+      "response_text": "OK",
+      "status": "pass",
+      "vtcm_size_mb": 8
+    }
+  ],
+  "summary": {
+    "baseline_latency_ms": 93.176,
+    "baseline_vtcm_size_mb": 0,
+    "best_latency_ms": 72.496,
+    "best_speedup_vs_baseline": 1.2852571176340766,
+    "best_vtcm_size_mb": 8,
+    "row_count": 4,
+    "status": "pass"
+  }
+}

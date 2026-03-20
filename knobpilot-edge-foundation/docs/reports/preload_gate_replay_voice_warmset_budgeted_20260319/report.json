@@ -1,0 +1,56 @@
+{
+  "baseline_total_latency_ms": 12652.533,
+  "counterfactual_total_latency_ms": 3900.579,
+  "evaluation_mode": "replay",
+  "policy_id": "scheduler_support_warmset_budgeted",
+  "source_report_policy_total_latency_ms": 12652.533,
+  "speedup_vs_baseline": 3.243758,
+  "status": "pass",
+  "steps": [
+    {
+      "recorded_measured_latency_ms": 1298.702,
+      "recorded_preload_latency_ms": 8751.954,
+      "recorded_preloads": [
+        "voice-assistant-npu-small"
+      ],
+      "recorded_selected_manifest_id": "voice-assistant-hybrid-small",
+      "recorded_total_latency_ms": 10050.655999999999,
+      "replayed_preloads": [],
+      "replayed_selected_manifest_id": "voice-assistant-hybrid-small",
+      "replayed_total_latency_ms": 1298.702,
+      "selected_bundle_kind": "resident_set",
+      "step_id": "step-001-voice-cold",
+      "suppressed_preloads": true,
+      "workload_id": "voice_assistant"
+    },
+    {
+      "recorded_measured_latency_ms": 1308.096,
+      "recorded_preload_latency_ms": 0.0,
+      "recorded_preloads": [],
+      "recorded_selected_manifest_id": "voice-assistant-hybrid-small",
+      "recorded_total_latency_ms": 1308.096,
+      "replayed_preloads": [],
+      "replayed_selected_manifest_id": "voice-assistant-hybrid-small",
+      "replayed_total_latency_ms": 1308.096,
+      "selected_bundle_kind": "resident_set",
+      "step_id": "step-002-voice-repeat",
+      "suppressed_preloads": false,
+      "workload_id": "voice_assistant"
+    },
+    {
+      "recorded_measured_latency_ms": 1293.781,
+      "recorded_preload_latency_ms": 0.0,
+      "recorded_preloads": [],
+      "recorded_selected_manifest_id": "voice-assistant-hybrid-small",
+      "recorded_total_latency_ms": 1293.781,
+      "replayed_preloads": [],
+      "replayed_selected_manifest_id": "voice-assistant-hybrid-small",
+      "replayed_total_latency_ms": 1293.781,
+      "selected_bundle_kind": "resident_set",
+      "step_id": "step-003-voice-repeat",
+      "suppressed_preloads": false,
+      "workload_id": "voice_assistant"
+    }
+  ],
+  "suppressed_preload_count": 1
+}

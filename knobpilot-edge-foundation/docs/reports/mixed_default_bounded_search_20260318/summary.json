@@ -1,0 +1,15 @@
+{
+  "best_policy_id": "scheduler_support_cache_aware",
+  "best_policy_mean_latency_ms": 17501.249133333335,
+  "fail_count": 0,
+  "family": "baseline_core",
+  "pass_count": 3,
+  "promotion_speedup_threshold": 1.1,
+  "repeat_count": 3,
+  "scenario": "mixed_default",
+  "secondary_speedup_threshold": 1.02,
+  "speedup_vs_strongest_baseline": 0.996589731040798,
+  "strongest_baseline_mean_latency_ms": 17441.565166666667,
+  "strongest_baseline_policy_id": "scheduler_support_cache_oblivious",
+  "verdict": "reject"
+}

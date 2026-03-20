@@ -1,0 +1,42 @@
+[
+  {
+    "manifest_id": "voice-assistant-hybrid-small",
+    "status": "pass",
+    "total_latency_ms": 657.8389999999999,
+    "output_text": "Yes",
+    "semantic_pass": true,
+    "retrieval_top_hit_title": null
+  },
+  {
+    "manifest_id": "voice-assistant-cpu-large",
+    "status": "pass",
+    "total_latency_ms": 3206.0585840251297,
+    "output_text": "LAST_IS_FELLA",
+    "semantic_pass": true,
+    "retrieval_top_hit_title": null
+  },
+  {
+    "manifest_id": "voice-assistant-npu-large",
+    "status": "pass",
+    "total_latency_ms": 4878.135,
+    "output_text": "LAST_IS_FELLA",
+    "semantic_pass": true,
+    "retrieval_top_hit_title": null
+  },
+  {
+    "manifest_id": "multimodal-rag-mixed-cpu",
+    "status": "pass",
+    "total_latency_ms": 6360.88114402431,
+    "output_text": "NPU",
+    "semantic_pass": true,
+    "retrieval_top_hit_title": "Vision pipeline note"
+  },
+  {
+    "manifest_id": "multimodal-rag-large",
+    "status": "pass",
+    "total_latency_ms": 6372.604129981685,
+    "output_text": "NPU",
+    "semantic_pass": true,
+    "retrieval_top_hit_title": "Vision pipeline note"
+  }
+]

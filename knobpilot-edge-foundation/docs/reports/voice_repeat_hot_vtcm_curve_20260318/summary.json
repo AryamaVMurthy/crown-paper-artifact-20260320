@@ -1,0 +1,29 @@
+{
+  "best": {
+    "status": "pass",
+    "total_latency_ms": 1949.729,
+    "vtcm_size_mb": 8
+  },
+  "rows": [
+    {
+      "status": "pass",
+      "total_latency_ms": 1967.793,
+      "vtcm_size_mb": 0
+    },
+    {
+      "status": "pass",
+      "total_latency_ms": 1967.543,
+      "vtcm_size_mb": 2
+    },
+    {
+      "status": "pass",
+      "total_latency_ms": 1966.78,
+      "vtcm_size_mb": 4
+    },
+    {
+      "status": "pass",
+      "total_latency_ms": 1949.729,
+      "vtcm_size_mb": 8
+    }
+  ]
+}

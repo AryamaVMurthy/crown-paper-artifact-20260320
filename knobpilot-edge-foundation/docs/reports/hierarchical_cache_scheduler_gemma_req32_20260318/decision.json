@@ -1,0 +1,23 @@
+{
+  "decision": {
+    "predicted_speedup_vs_baseline": 15.859579640563236,
+    "rationale": "Measured resident-window opportunity for gemma1b.cpu meets threshold 1.100x.",
+    "recommendation": {
+      "nocache_total_latency_ms": 919269.8842279497,
+      "num_cpu_threads": 8,
+      "recommended_policy": "cold_then_warm",
+      "recommended_speedup_vs_nocache": 15.859579640563236,
+      "recommended_total_latency_ms": 57963.06743696914,
+      "request_count": 32,
+      "source_report_path": "docs/reports/gemma1b_cpu_cache_resident_service_threads8_req32_20260317/report.json"
+    },
+    "recommended_policy": "cold_then_warm",
+    "scheduler_kind": "resident_window"
+  },
+  "request": {
+    "num_cpu_threads": 8,
+    "repeated_stage_id": "gemma1b.cpu",
+    "request_count": 32,
+    "workflow_kind": "repeated_service_window"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "rows": [
+    {
+      "best_cache_state": "warm_cache",
+      "best_speedup_vs_baseline": 1.332956,
+      "classification": "observable_cache_supported",
+      "interpretation": "runtime accepted cache configuration and emitted both build/load markers",
+      "lane_id": "fastvlm_cpu",
+      "report_path": "docs/reports/fastvlm_cpu_cache_sweep_20260317/report.json",
+      "summary_status": "pass",
+      "warm_vs_cold_speedup": 1.115323
+    },
+    {
+      "best_cache_state": "cold_cache",
+      "best_speedup_vs_baseline": 1.008676,
+      "classification": "accepted_but_opaque",
+      "interpretation": "runtime accepted cache_dir but emitted neither cache-build nor cache-load markers",
+      "lane_id": "fastvlm_npu",
+      "report_path": "docs/reports/fastvlm_npu_cache_sweep_20260317/report.json",
+      "summary_status": "fail",
+      "warm_vs_cold_speedup": 0.996946
+    },
+    {
+      "best_cache_state": "warm_cache",
+      "best_speedup_vs_baseline": 8.389624,
+      "classification": "observable_cache_supported",
+      "interpretation": "runtime accepted cache configuration and emitted both build/load markers",
+      "lane_id": "gemma1b_cpu",
+      "report_path": "docs/reports/gemma1b_cpu_cache_sweep_20260317/report.json",
+      "summary_status": "pass",
+      "warm_vs_cold_speedup": 1.94422
+    },
+    {
+      "best_cache_state": "warm_cache",
+      "best_speedup_vs_baseline": 1.043866,
+      "classification": "observable_cache_supported",
+      "interpretation": "runtime accepted cache configuration and emitted both build/load markers",
+      "lane_id": "gemma1b_npu",
+      "report_path": "docs/reports/gemma1b_npu_cache_sweep_20260317/report.json",
+      "summary_status": "pass",
+      "warm_vs_cold_speedup": 1.023439
+    },
+    {
+      "best_cache_state": "warm_cache",
+      "best_speedup_vs_baseline": 2.063372,
+      "classification": "observable_cache_supported",
+      "interpretation": "runtime accepted cache configuration and emitted both build/load markers",
+      "lane_id": "gemma270_cpu",
+      "report_path": "docs/reports/gemma270_cpu_cache_sweep_20260316/report.json",
+      "summary_status": "pass",
+      "warm_vs_cold_speedup": 1.372275
+    },
+    {
+      "best_cache_state": "nocache",
+      "best_speedup_vs_baseline": 1.0,
+      "classification": "observable_cache_supported",
+      "interpretation": "runtime accepted cache configuration and emitted both build/load markers",
+      "lane_id": "gemma270_npu",
+      "report_path": "docs/reports/gemma270_npu_cache_sweep_20260316/report.json",
+      "summary_status": "pass",
+      "warm_vs_cold_speedup": 1.035907
+    }
+  ],
+  "summary": {
+    "accepted_but_opaque_count": 1,
+    "explicit_failure_count": 0,
+    "headline_case": "fastvlm_npu",
+    "lane_count": 6,
+    "observable_cache_supported_count": 5,
+    "silent_invalid_config_detected": true
+  }
+}

@@ -1,0 +1,7 @@
+mode,workload_id,first_request_latency_ms,followup_request_latency_ms,speedup_followup_vs_first,report_path
+no_preload,multimodal_rag,6697.407507011292,6411.653724018084,1.0445678751993066,docs/reports/preload_vs_no_preload_20260317/no_preload/report.json
+no_preload,vlm_one_shot,5622.560809017159,5118.796658993233,1.098414565684859,docs/reports/preload_vs_no_preload_20260317/no_preload/report.json
+no_preload,voice_assistant,671.169,642.141,1.0452050250645886,docs/reports/preload_vs_no_preload_20260317/no_preload/report.json
+smart_preload,multimodal_rag,6626.60604401174,6676.858592007082,0.992473624039979,docs/reports/preload_vs_no_preload_20260317/smart_preload/report.json
+smart_preload,vlm_one_shot,5102.764606999699,5236.373769992497,0.974484410612845,docs/reports/preload_vs_no_preload_20260317/smart_preload/report.json
+smart_preload,voice_assistant,662.2139999999999,650.719,1.0176650750938576,docs/reports/preload_vs_no_preload_20260317/smart_preload/report.json

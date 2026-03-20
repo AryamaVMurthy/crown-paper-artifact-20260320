@@ -1,0 +1,67 @@
+{
+  "preload_rows": [],
+  "rows": [
+    {
+      "manifest_id": "vlm-one-shot-cpu-small",
+      "request_kind": "first_request",
+      "status": "pass",
+      "total_latency_ms": 5622.560809017159,
+      "workload_id": "vlm_one_shot"
+    },
+    {
+      "manifest_id": "vlm-one-shot-cpu-small",
+      "request_kind": "followup_request",
+      "status": "pass",
+      "total_latency_ms": 5118.796658993233,
+      "workload_id": "vlm_one_shot"
+    },
+    {
+      "manifest_id": "voice-assistant-hybrid-small",
+      "request_kind": "first_request",
+      "status": "pass",
+      "total_latency_ms": 671.169,
+      "workload_id": "voice_assistant"
+    },
+    {
+      "manifest_id": "voice-assistant-hybrid-small",
+      "request_kind": "followup_request",
+      "status": "pass",
+      "total_latency_ms": 642.141,
+      "workload_id": "voice_assistant"
+    },
+    {
+      "manifest_id": "multimodal-rag-mixed-cpu",
+      "request_kind": "first_request",
+      "status": "pass",
+      "total_latency_ms": 6697.407507011292,
+      "workload_id": "multimodal_rag"
+    },
+    {
+      "manifest_id": "multimodal-rag-mixed-cpu",
+      "request_kind": "followup_request",
+      "status": "pass",
+      "total_latency_ms": 6411.653724018084,
+      "workload_id": "multimodal_rag"
+    }
+  ],
+  "summary": {
+    "mode": "no_preload",
+    "workloads": {
+      "multimodal_rag": {
+        "first_request_latency_ms": 6697.407507011292,
+        "followup_request_latency_ms": 6411.653724018084,
+        "speedup_followup_vs_first": 1.0445678751993066
+      },
+      "vlm_one_shot": {
+        "first_request_latency_ms": 5622.560809017159,
+        "followup_request_latency_ms": 5118.796658993233,
+        "speedup_followup_vs_first": 1.098414565684859
+      },
+      "voice_assistant": {
+        "first_request_latency_ms": 671.169,
+        "followup_request_latency_ms": 642.141,
+        "speedup_followup_vs_first": 1.0452050250645886
+      }
+    }
+  }
+}

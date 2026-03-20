@@ -1,0 +1,166 @@
+{
+  "fail_count": 1,
+  "pass_count": 2,
+  "policies": [
+    {
+      "all_pass": false,
+      "cache_aware": true,
+      "description": "Support-aware scheduler using bounded-quality candidates and warm-state tracking.",
+      "fail_count": 1,
+      "failed_step_ids": [
+        "step-001-vlm-cold"
+      ],
+      "failure_reasons": [
+        "Policy scheduler_support_cache_aware selected manifest vlm-one-shot-cpu-small for step step-001-vlm-cold, and the device run failed with status error: Command failed with rc=134: adb shell 'cd /data/local/tmp/vlm_phase1 && export LD_LIBRARY_PATH=/data/local/tmp/vlm_phase1:/data/local/tmp/vlm_phase1/dispatch_libs && export LITERT_LM_EVENT_MODE=1 && ./litert_lm_advanced_main --backend=cpu --vision_backend=cpu --model_path=/data/local/tmp/vlm_phase1/FastVLM-0.5B.litertlm --input_prompt='\"'\"'Describe the person in one sentence. [image:/data/local/tmp/vlm_phase1/image.jpg]'\"'\"' --max_num_tokens=384 --max_output_tokens=16 --max_visual_tokens=96 --visual_token_pruning_strategy=prompt_conditioned_v1 --benchmark=1 '\nSee log: docs/reports/live_scheduler_streams_vlm_reset_cold_h1_repeat_20260318/runs/run_001/logs/scheduler_support_cache_aware/step-001-vlm-cold/oracle/vlm-one-shot-cpu-small/vlm-one-shot-cpu-small_fastvlm_cpu.log"
+      ],
+      "oracle_flip_count": 5,
+      "oracle_flip_rate": 0.7142857142857143,
+      "oracle_observation_count": 7,
+      "pass_count": 2,
+      "pass_rate": 0.6666666666666666,
+      "policy_id": "scheduler_support_cache_aware",
+      "repeat_count": 3,
+      "selection_mode": "scheduler",
+      "steps": [
+        {
+          "all_pass": false,
+          "fail_count": 1,
+          "measured_latency_ms": {
+            "max": 7727.194430975942,
+            "mean": 7449.913823991665,
+            "min": 7172.633217007387
+          },
+          "oracle_best_manifest_counts": {
+            "vlm-one-shot-cpu-small": 2,
+            "vlm-one-shot-npu-small": 1
+          },
+          "oracle_flip_count": 1,
+          "oracle_flip_rate": 0.3333333333333333,
+          "oracle_observation_count": 3,
+          "pass_count": 2,
+          "prediction_error_ms": {
+            "max": 4855.4896,
+            "mean": 3348.1126826611094,
+            "min": 2317.1436170073875
+          },
+          "regret_ms": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0
+          },
+          "repeat_count": 3,
+          "selected_manifest_ids": [
+            "vlm-one-shot-cpu-small"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-001-vlm-cold",
+          "unique_errors": [
+            "Command failed with rc=134: adb shell 'cd /data/local/tmp/vlm_phase1 && export LD_LIBRARY_PATH=/data/local/tmp/vlm_phase1:/data/local/tmp/vlm_phase1/dispatch_libs && export LITERT_LM_EVENT_MODE=1 && ./litert_lm_advanced_main --backend=cpu --vision_backend=cpu --model_path=/data/local/tmp/vlm_phase1/FastVLM-0.5B.litertlm --input_prompt='\"'\"'Describe the person in one sentence. [image:/data/local/tmp/vlm_phase1/image.jpg]'\"'\"' --max_num_tokens=384 --max_output_tokens=16 --max_visual_tokens=96 --visual_token_pruning_strategy=prompt_conditioned_v1 --benchmark=1 '\nSee log: docs/reports/live_scheduler_streams_vlm_reset_cold_h1_repeat_20260318/runs/run_001/logs/scheduler_support_cache_aware/step-001-vlm-cold/oracle/vlm-one-shot-cpu-small/vlm-one-shot-cpu-small_fastvlm_cpu.log"
+          ],
+          "workload_id": "vlm_one_shot"
+        },
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 8423.748531000456,
+            "mean": 8200.022938006441,
+            "min": 7976.297345012426
+          },
+          "oracle_best_manifest_counts": {
+            "vlm-one-shot-cpu-small": 2
+          },
+          "oracle_flip_count": 2,
+          "oracle_flip_rate": 1.0,
+          "oracle_observation_count": 2,
+          "pass_count": 2,
+          "prediction_error_ms": {
+            "max": 2612.5783310004563,
+            "mean": 2388.8527380064415,
+            "min": 2165.127145012427
+          },
+          "regret_ms": {
+            "max": 540.3429800353479,
+            "mean": 498.816176521359,
+            "min": 457.28937300737016
+          },
+          "repeat_count": 2,
+          "selected_manifest_ids": [
+            "vlm-one-shot-npu-small"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-002-vlm-reset",
+          "unique_errors": [],
+          "workload_id": "vlm_one_shot"
+        },
+        {
+          "all_pass": true,
+          "fail_count": 0,
+          "measured_latency_ms": {
+            "max": 8380.746659997385,
+            "mean": 8305.26242898486,
+            "min": 8229.778197972337
+          },
+          "oracle_best_manifest_counts": {
+            "vlm-one-shot-cpu-small": 2
+          },
+          "oracle_flip_count": 2,
+          "oracle_flip_rate": 1.0,
+          "oracle_observation_count": 2,
+          "pass_count": 2,
+          "prediction_error_ms": {
+            "max": 2569.5764599973854,
+            "mean": 2494.0922289848613,
+            "min": 2418.607997972337
+          },
+          "regret_ms": {
+            "max": 742.9767360154074,
+            "mean": 497.89060300099663,
+            "min": 252.8044699865859
+          },
+          "repeat_count": 2,
+          "selected_manifest_ids": [
+            "vlm-one-shot-npu-small"
+          ],
+          "stable_selected_manifest": true,
+          "step_id": "step-003-vlm-reset",
+          "unique_errors": [],
+          "workload_id": "vlm_one_shot"
+        }
+      ],
+      "total_latency_ms": {
+        "max": 24380.7212,
+        "mean": 23955.1992,
+        "min": 23529.6772
+      },
+      "total_regret_ms": {
+        "max": 1283.3197,
+        "mean": 996.70675,
+        "min": 710.0938
+      }
+    }
+  ],
+  "policy_count": 1,
+  "repeat_count": 3,
+  "runs": [
+    {
+      "failing_policy_count": 1,
+      "policy_count": 1,
+      "run_id": "run_001",
+      "status": "fail"
+    },
+    {
+      "failing_policy_count": 0,
+      "policy_count": 1,
+      "run_id": "run_002",
+      "status": "pass"
+    },
+    {
+      "failing_policy_count": 0,
+      "policy_count": 1,
+      "run_id": "run_003",
+      "status": "pass"
+    }
+  ],
+  "status": "fail"
+}
